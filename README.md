@@ -9,7 +9,7 @@ The project started as a driver for a 4-digit 7-segment display. After that work
 use the rest of what a Cortex-M0+ part offers (timers, ADC, DMA, EXTI, watchdog) and to see how they
 fit together when nothing is hidden behind a library.
 
-![NUCLEO-G031K8 running the sensor node, temperature on the display](Docs/board.jpg)
+![NUCLEO-G031K8 running the sensor node, temperature on the display](Docs/board.png)
 
 ## What it does
 
