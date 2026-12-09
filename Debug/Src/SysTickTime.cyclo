@@ -1,0 +1,6 @@
+C:/Users/enesg/Documents/Fork/STM32-Projects/STM32-7segment4display-Project/include/core_cm0plus.h:848:22:__NVIC_SetPriority	2
+C:/Users/enesg/Documents/Fork/STM32-Projects/STM32-7segment4display-Project/include/core_cm0plus.h:1054:26:SysTick_Config	2
+../Src/SysTickTime.c:21:6:SysTick_Handler	1
+../Src/SysTickTime.c:26:6:TimeInit	1
+../Src/SysTickTime.c:32:10:MillisGet	1
+../Src/SysTickTime.c:37:6:DelayMs	2

@@ -1,0 +1,3 @@
+../Src/WatchdogController.c:15:5:WatchdogResetCheck	16	static
+../Src/WatchdogController.c:26:6:WatchdogInit	8	static
+../Src/WatchdogController.c:44:6:WatchdogKick	8	static

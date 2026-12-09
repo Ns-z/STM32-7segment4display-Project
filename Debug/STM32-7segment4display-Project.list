@@ -5,47 +5,47 @@ Sections:
 Idx Name          Size      VMA       LMA       File off  Algn
   0 .isr_vector   000000bc  08000000  08000000  00001000  2**0
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
-  1 .text         00000764  080000bc  080000bc  000010bc  2**2
+  1 .text         0000173c  080000bc  080000bc  000010bc  2**2
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
-  2 .rodata       00000158  08000820  08000820  00001820  2**2
+  2 .rodata       0000007c  080017f8  080017f8  000027f8  2**2
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
-  3 .ARM.extab    00000000  08000978  08000978  00001980  2**0
+  3 .ARM.extab    00000000  08001874  08001874  00003004  2**0
                   CONTENTS, READONLY
-  4 .ARM          00000000  08000978  08000978  00001980  2**0
+  4 .ARM          00000000  08001874  08001874  00003004  2**0
                   CONTENTS, READONLY
-  5 .preinit_array 00000000  08000978  08000980  00001980  2**0
+  5 .preinit_array 00000000  08001874  08001874  00003004  2**0
                   CONTENTS, ALLOC, LOAD, DATA
-  6 .init_array   00000004  08000978  08000978  00001978  2**2
+  6 .init_array   00000004  08001874  08001874  00002874  2**2
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
-  7 .fini_array   00000004  0800097c  0800097c  0000197c  2**2
+  7 .fini_array   00000004  08001878  08001878  00002878  2**2
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
-  8 .data         00000000  20000000  20000000  00001980  2**0
+  8 .data         00000004  20000000  0800187c  00003000  2**2
                   CONTENTS, ALLOC, LOAD, DATA
-  9 .bss          0000001c  20000000  08000980  00002000  2**2
+  9 .bss          00000070  20000004  08001880  00003004  2**2
                   ALLOC
- 10 ._user_heap_stack 00000604  2000001c  08000980  0000201c  2**0
+ 10 ._user_heap_stack 00000604  20000074  08001880  00003074  2**0
                   ALLOC
- 11 .ARM.attributes 00000028  00000000  00000000  00001980  2**0
+ 11 .ARM.attributes 00000028  00000000  00000000  00003004  2**0
                   CONTENTS, READONLY
- 12 .debug_info   00000515  00000000  00000000  000019a8  2**0
+ 12 .debug_info   00002f92  00000000  00000000  0000302c  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 13 .debug_abbrev 00000224  00000000  00000000  00001ebd  2**0
+ 13 .debug_abbrev 00000e60  00000000  00000000  00005fbe  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 14 .debug_aranges 000000b0  00000000  00000000  000020e8  2**3
+ 14 .debug_aranges 00000260  00000000  00000000  00006e20  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 15 .debug_rnglists 00000072  00000000  00000000  00002198  2**0
+ 15 .debug_rnglists 000001a6  00000000  00000000  00007080  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 16 .debug_macro  0000c3cd  00000000  00000000  0000220a  2**0
+ 16 .debug_macro  0000c905  00000000  00000000  00007226  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_line   000011fb  00000000  00000000  0000e5d7  2**0
+ 17 .debug_line   000035b0  00000000  00000000  00013b2b  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    00044434  00000000  00000000  0000f7d2  2**0
+ 18 .debug_str    00045100  00000000  00000000  000170db  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000043  00000000  00000000  00053c06  2**0
+ 19 .comment      00000043  00000000  00000000  0005c1db  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  00000158  00000000  00000000  00053c4c  2**2
+ 20 .debug_frame  00000640  00000000  00000000  0005c220  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 21 .debug_line_str 00000075  00000000  00000000  00053da4  2**0
+ 21 .debug_line_str 00000075  00000000  00000000  0005c860  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -65,9 +65,9 @@ Disassembly of section .text:
  80000d2:	2301      	movs	r3, #1
  80000d4:	7023      	strb	r3, [r4, #0]
  80000d6:	bd10      	pop	{r4, pc}
- 80000d8:	20000000 	.word	0x20000000
+ 80000d8:	20000004 	.word	0x20000004
  80000dc:	00000000 	.word	0x00000000
- 80000e0:	08000808 	.word	0x08000808
+ 80000e0:	080017e0 	.word	0x080017e0
 
 080000e4 <frame_dummy>:
  80000e4:	4b04      	ldr	r3, [pc, #16]	@ (80000f8 <frame_dummy+0x14>)
@@ -81,1247 +81,3710 @@ Disassembly of section .text:
  80000f4:	bd10      	pop	{r4, pc}
  80000f6:	46c0      	nop			@ (mov r8, r8)
  80000f8:	00000000 	.word	0x00000000
- 80000fc:	20000004 	.word	0x20000004
- 8000100:	08000808 	.word	0x08000808
-
-08000104 <CharacterShower>:
-
-#include "stm32g031xx.h"
-#include "stm32g0xx.h"
-#include "SegmentDigitController.h"
-
-void CharacterShower(char character) {
- 8000104:	b580      	push	{r7, lr}
- 8000106:	b082      	sub	sp, #8
- 8000108:	af00      	add	r7, sp, #0
- 800010a:	0002      	movs	r2, r0
- 800010c:	1dfb      	adds	r3, r7, #7
- 800010e:	701a      	strb	r2, [r3, #0]
-
-	switch (character) {
- 8000110:	1dfb      	adds	r3, r7, #7
- 8000112:	781b      	ldrb	r3, [r3, #0]
- 8000114:	3b2e      	subs	r3, #46	@ 0x2e
- 8000116:	2b3b      	cmp	r3, #59	@ 0x3b
- 8000118:	d900      	bls.n	800011c <CharacterShower+0x18>
- 800011a:	e1e2      	b.n	80004e2 <CharacterShower+0x3de>
- 800011c:	009a      	lsls	r2, r3, #2
- 800011e:	4be6      	ldr	r3, [pc, #920]	@ (80004b8 <CharacterShower+0x3b4>)
- 8000120:	18d3      	adds	r3, r2, r3
- 8000122:	681b      	ldr	r3, [r3, #0]
- 8000124:	469f      	mov	pc, r3
-
-	case 'A':
-		SegmentController('A');
- 8000126:	2041      	movs	r0, #65	@ 0x41
- 8000128:	f000 f9e0 	bl	80004ec <SegmentController>
-		SegmentController('B');
- 800012c:	2042      	movs	r0, #66	@ 0x42
- 800012e:	f000 f9dd 	bl	80004ec <SegmentController>
-		SegmentController('C');
- 8000132:	2043      	movs	r0, #67	@ 0x43
- 8000134:	f000 f9da 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 8000138:	2045      	movs	r0, #69	@ 0x45
- 800013a:	f000 f9d7 	bl	80004ec <SegmentController>
-		SegmentController('F');
- 800013e:	2046      	movs	r0, #70	@ 0x46
- 8000140:	f000 f9d4 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 8000144:	2047      	movs	r0, #71	@ 0x47
- 8000146:	f000 f9d1 	bl	80004ec <SegmentController>
-		break;
- 800014a:	e1ca      	b.n	80004e2 <CharacterShower+0x3de>
-	case 'B':
-		SegmentController('A');
- 800014c:	2041      	movs	r0, #65	@ 0x41
- 800014e:	f000 f9cd 	bl	80004ec <SegmentController>
-		SegmentController('B');
- 8000152:	2042      	movs	r0, #66	@ 0x42
- 8000154:	f000 f9ca 	bl	80004ec <SegmentController>
-		SegmentController('C');
- 8000158:	2043      	movs	r0, #67	@ 0x43
- 800015a:	f000 f9c7 	bl	80004ec <SegmentController>
-		SegmentController('D');
- 800015e:	2044      	movs	r0, #68	@ 0x44
- 8000160:	f000 f9c4 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 8000164:	2045      	movs	r0, #69	@ 0x45
- 8000166:	f000 f9c1 	bl	80004ec <SegmentController>
-		SegmentController('F');
- 800016a:	2046      	movs	r0, #70	@ 0x46
- 800016c:	f000 f9be 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 8000170:	2047      	movs	r0, #71	@ 0x47
- 8000172:	f000 f9bb 	bl	80004ec <SegmentController>
-		break;
- 8000176:	e1b4      	b.n	80004e2 <CharacterShower+0x3de>
-
-	case 'C':
-		SegmentController('A');
- 8000178:	2041      	movs	r0, #65	@ 0x41
- 800017a:	f000 f9b7 	bl	80004ec <SegmentController>
-
-		SegmentController('D');
- 800017e:	2044      	movs	r0, #68	@ 0x44
- 8000180:	f000 f9b4 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 8000184:	2045      	movs	r0, #69	@ 0x45
- 8000186:	f000 f9b1 	bl	80004ec <SegmentController>
-		SegmentController('F');
- 800018a:	2046      	movs	r0, #70	@ 0x46
- 800018c:	f000 f9ae 	bl	80004ec <SegmentController>
-		break;
- 8000190:	e1a7      	b.n	80004e2 <CharacterShower+0x3de>
-
-	case 'D':
-
-		SegmentController('B');
- 8000192:	2042      	movs	r0, #66	@ 0x42
- 8000194:	f000 f9aa 	bl	80004ec <SegmentController>
-		SegmentController('C');
- 8000198:	2043      	movs	r0, #67	@ 0x43
- 800019a:	f000 f9a7 	bl	80004ec <SegmentController>
-		SegmentController('D');
- 800019e:	2044      	movs	r0, #68	@ 0x44
- 80001a0:	f000 f9a4 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 80001a4:	2045      	movs	r0, #69	@ 0x45
- 80001a6:	f000 f9a1 	bl	80004ec <SegmentController>
-
-		SegmentController('G');
- 80001aa:	2047      	movs	r0, #71	@ 0x47
- 80001ac:	f000 f99e 	bl	80004ec <SegmentController>
-		break;
- 80001b0:	e197      	b.n	80004e2 <CharacterShower+0x3de>
-
-	case 'E':
-		SegmentController('A');
- 80001b2:	2041      	movs	r0, #65	@ 0x41
- 80001b4:	f000 f99a 	bl	80004ec <SegmentController>
-
-		SegmentController('D');
- 80001b8:	2044      	movs	r0, #68	@ 0x44
- 80001ba:	f000 f997 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 80001be:	2045      	movs	r0, #69	@ 0x45
- 80001c0:	f000 f994 	bl	80004ec <SegmentController>
-		SegmentController('F');
- 80001c4:	2046      	movs	r0, #70	@ 0x46
- 80001c6:	f000 f991 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 80001ca:	2047      	movs	r0, #71	@ 0x47
- 80001cc:	f000 f98e 	bl	80004ec <SegmentController>
-		break;
- 80001d0:	e187      	b.n	80004e2 <CharacterShower+0x3de>
-	case 'F':
-		SegmentController('A');
- 80001d2:	2041      	movs	r0, #65	@ 0x41
- 80001d4:	f000 f98a 	bl	80004ec <SegmentController>
-
-		SegmentController('E');
- 80001d8:	2045      	movs	r0, #69	@ 0x45
- 80001da:	f000 f987 	bl	80004ec <SegmentController>
-		SegmentController('F');
- 80001de:	2046      	movs	r0, #70	@ 0x46
- 80001e0:	f000 f984 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 80001e4:	2047      	movs	r0, #71	@ 0x47
- 80001e6:	f000 f981 	bl	80004ec <SegmentController>
-		break;
- 80001ea:	e17a      	b.n	80004e2 <CharacterShower+0x3de>
-	case 'G':
-		SegmentController('A');
- 80001ec:	2041      	movs	r0, #65	@ 0x41
- 80001ee:	f000 f97d 	bl	80004ec <SegmentController>
-
-		SegmentController('C');
- 80001f2:	2043      	movs	r0, #67	@ 0x43
- 80001f4:	f000 f97a 	bl	80004ec <SegmentController>
-		SegmentController('D');
- 80001f8:	2044      	movs	r0, #68	@ 0x44
- 80001fa:	f000 f977 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 80001fe:	2045      	movs	r0, #69	@ 0x45
- 8000200:	f000 f974 	bl	80004ec <SegmentController>
-		SegmentController('F');
- 8000204:	2046      	movs	r0, #70	@ 0x46
- 8000206:	f000 f971 	bl	80004ec <SegmentController>
-		break;
- 800020a:	e16a      	b.n	80004e2 <CharacterShower+0x3de>
-
-	case 'H':
-
-		SegmentController('C');
- 800020c:	2043      	movs	r0, #67	@ 0x43
- 800020e:	f000 f96d 	bl	80004ec <SegmentController>
-
-		SegmentController('E');
- 8000212:	2045      	movs	r0, #69	@ 0x45
- 8000214:	f000 f96a 	bl	80004ec <SegmentController>
-		SegmentController('F');
- 8000218:	2046      	movs	r0, #70	@ 0x46
- 800021a:	f000 f967 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 800021e:	2047      	movs	r0, #71	@ 0x47
- 8000220:	f000 f964 	bl	80004ec <SegmentController>
-		break;
- 8000224:	e15d      	b.n	80004e2 <CharacterShower+0x3de>
-	case 'I':
-
-		SegmentController('B');
- 8000226:	2042      	movs	r0, #66	@ 0x42
- 8000228:	f000 f960 	bl	80004ec <SegmentController>
-		SegmentController('C');
- 800022c:	2043      	movs	r0, #67	@ 0x43
- 800022e:	f000 f95d 	bl	80004ec <SegmentController>
-		break;
- 8000232:	e156      	b.n	80004e2 <CharacterShower+0x3de>
-	case 'i':
-
-		SegmentController('A');
- 8000234:	2041      	movs	r0, #65	@ 0x41
- 8000236:	f000 f959 	bl	80004ec <SegmentController>
-		SegmentController('C');
- 800023a:	2043      	movs	r0, #67	@ 0x43
- 800023c:	f000 f956 	bl	80004ec <SegmentController>
-		break;
- 8000240:	e14f      	b.n	80004e2 <CharacterShower+0x3de>
-
-	case 'J':
-
-		SegmentController('A');
- 8000242:	2041      	movs	r0, #65	@ 0x41
- 8000244:	f000 f952 	bl	80004ec <SegmentController>
-		SegmentController('C');
- 8000248:	2043      	movs	r0, #67	@ 0x43
- 800024a:	f000 f94f 	bl	80004ec <SegmentController>
-		SegmentController('D');
- 800024e:	2044      	movs	r0, #68	@ 0x44
- 8000250:	f000 f94c 	bl	80004ec <SegmentController>
-		break;
- 8000254:	e145      	b.n	80004e2 <CharacterShower+0x3de>
-
-	case 'K':
-		SegmentController('A');
- 8000256:	2041      	movs	r0, #65	@ 0x41
- 8000258:	f000 f948 	bl	80004ec <SegmentController>
-
-		SegmentController('C');
- 800025c:	2043      	movs	r0, #67	@ 0x43
- 800025e:	f000 f945 	bl	80004ec <SegmentController>
-
-		SegmentController('E');
- 8000262:	2045      	movs	r0, #69	@ 0x45
- 8000264:	f000 f942 	bl	80004ec <SegmentController>
-		SegmentController('F');
- 8000268:	2046      	movs	r0, #70	@ 0x46
- 800026a:	f000 f93f 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 800026e:	2047      	movs	r0, #71	@ 0x47
- 8000270:	f000 f93c 	bl	80004ec <SegmentController>
-		break;
- 8000274:	e135      	b.n	80004e2 <CharacterShower+0x3de>
-	case 'L':
-
-		SegmentController('D');
- 8000276:	2044      	movs	r0, #68	@ 0x44
- 8000278:	f000 f938 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 800027c:	2045      	movs	r0, #69	@ 0x45
- 800027e:	f000 f935 	bl	80004ec <SegmentController>
-		SegmentController('F');
- 8000282:	2046      	movs	r0, #70	@ 0x46
- 8000284:	f000 f932 	bl	80004ec <SegmentController>
-		break;
- 8000288:	e12b      	b.n	80004e2 <CharacterShower+0x3de>
-
-	case 'M':
-		SegmentController('A');
- 800028a:	2041      	movs	r0, #65	@ 0x41
- 800028c:	f000 f92e 	bl	80004ec <SegmentController>
-
-		SegmentController('C');
- 8000290:	2043      	movs	r0, #67	@ 0x43
- 8000292:	f000 f92b 	bl	80004ec <SegmentController>
-
-		SegmentController('E');
- 8000296:	2045      	movs	r0, #69	@ 0x45
- 8000298:	f000 f928 	bl	80004ec <SegmentController>
-
-		SegmentController('G');
- 800029c:	2047      	movs	r0, #71	@ 0x47
- 800029e:	f000 f925 	bl	80004ec <SegmentController>
-		break;
- 80002a2:	e11e      	b.n	80004e2 <CharacterShower+0x3de>
-	case 'N':
-
-		SegmentController('C');
- 80002a4:	2043      	movs	r0, #67	@ 0x43
- 80002a6:	f000 f921 	bl	80004ec <SegmentController>
-
-		SegmentController('E');
- 80002aa:	2045      	movs	r0, #69	@ 0x45
- 80002ac:	f000 f91e 	bl	80004ec <SegmentController>
-
-		SegmentController('G');
- 80002b0:	2047      	movs	r0, #71	@ 0x47
- 80002b2:	f000 f91b 	bl	80004ec <SegmentController>
-		break;
- 80002b6:	e114      	b.n	80004e2 <CharacterShower+0x3de>
-	case 'O':
-
-		SegmentController('C');
- 80002b8:	2043      	movs	r0, #67	@ 0x43
- 80002ba:	f000 f917 	bl	80004ec <SegmentController>
-		SegmentController('D');
- 80002be:	2044      	movs	r0, #68	@ 0x44
- 80002c0:	f000 f914 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 80002c4:	2045      	movs	r0, #69	@ 0x45
- 80002c6:	f000 f911 	bl	80004ec <SegmentController>
-
-		SegmentController('G');
- 80002ca:	2047      	movs	r0, #71	@ 0x47
- 80002cc:	f000 f90e 	bl	80004ec <SegmentController>
-		break;
- 80002d0:	e107      	b.n	80004e2 <CharacterShower+0x3de>
-	case 'U':
-
-		SegmentController('C');
- 80002d2:	2043      	movs	r0, #67	@ 0x43
- 80002d4:	f000 f90a 	bl	80004ec <SegmentController>
-		SegmentController('D');
- 80002d8:	2044      	movs	r0, #68	@ 0x44
- 80002da:	f000 f907 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 80002de:	2045      	movs	r0, #69	@ 0x45
- 80002e0:	f000 f904 	bl	80004ec <SegmentController>
-		break;
- 80002e4:	e0fd      	b.n	80004e2 <CharacterShower+0x3de>
-	case 'P':
-		SegmentController('A');
- 80002e6:	2041      	movs	r0, #65	@ 0x41
- 80002e8:	f000 f900 	bl	80004ec <SegmentController>
-		SegmentController('B');
- 80002ec:	2042      	movs	r0, #66	@ 0x42
- 80002ee:	f000 f8fd 	bl	80004ec <SegmentController>
-
-		SegmentController('E');
- 80002f2:	2045      	movs	r0, #69	@ 0x45
- 80002f4:	f000 f8fa 	bl	80004ec <SegmentController>
-		SegmentController('F');
- 80002f8:	2046      	movs	r0, #70	@ 0x46
- 80002fa:	f000 f8f7 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 80002fe:	2047      	movs	r0, #71	@ 0x47
- 8000300:	f000 f8f4 	bl	80004ec <SegmentController>
-		break;
- 8000304:	e0ed      	b.n	80004e2 <CharacterShower+0x3de>
-	case 'R':
-
-		SegmentController('E');
- 8000306:	2045      	movs	r0, #69	@ 0x45
- 8000308:	f000 f8f0 	bl	80004ec <SegmentController>
-
-		SegmentController('G');
- 800030c:	2047      	movs	r0, #71	@ 0x47
- 800030e:	f000 f8ed 	bl	80004ec <SegmentController>
-		break;
- 8000312:	e0e6      	b.n	80004e2 <CharacterShower+0x3de>
-	case 'S':
-		SegmentController('A');
- 8000314:	2041      	movs	r0, #65	@ 0x41
- 8000316:	f000 f8e9 	bl	80004ec <SegmentController>
-
-		SegmentController('C');
- 800031a:	2043      	movs	r0, #67	@ 0x43
- 800031c:	f000 f8e6 	bl	80004ec <SegmentController>
-		SegmentController('D');
- 8000320:	2044      	movs	r0, #68	@ 0x44
- 8000322:	f000 f8e3 	bl	80004ec <SegmentController>
-
-		SegmentController('F');
- 8000326:	2046      	movs	r0, #70	@ 0x46
- 8000328:	f000 f8e0 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 800032c:	2047      	movs	r0, #71	@ 0x47
- 800032e:	f000 f8dd 	bl	80004ec <SegmentController>
-		break;
- 8000332:	e0d6      	b.n	80004e2 <CharacterShower+0x3de>
-
-	case 'T':
-
-		SegmentController('D');
- 8000334:	2044      	movs	r0, #68	@ 0x44
- 8000336:	f000 f8d9 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 800033a:	2045      	movs	r0, #69	@ 0x45
- 800033c:	f000 f8d6 	bl	80004ec <SegmentController>
-		SegmentController('F');
- 8000340:	2046      	movs	r0, #70	@ 0x46
- 8000342:	f000 f8d3 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 8000346:	2047      	movs	r0, #71	@ 0x47
- 8000348:	f000 f8d0 	bl	80004ec <SegmentController>
-		break;
- 800034c:	e0c9      	b.n	80004e2 <CharacterShower+0x3de>
-	case 'V':
-		SegmentController('A');
- 800034e:	2041      	movs	r0, #65	@ 0x41
- 8000350:	f000 f8cc 	bl	80004ec <SegmentController>
-		SegmentController('B');
- 8000354:	2042      	movs	r0, #66	@ 0x42
- 8000356:	f000 f8c9 	bl	80004ec <SegmentController>
-
-		SegmentController('D');
- 800035a:	2044      	movs	r0, #68	@ 0x44
- 800035c:	f000 f8c6 	bl	80004ec <SegmentController>
-		break;
- 8000360:	e0bf      	b.n	80004e2 <CharacterShower+0x3de>
-
-	case 'Y':
-
-		SegmentController('B');
- 8000362:	2042      	movs	r0, #66	@ 0x42
- 8000364:	f000 f8c2 	bl	80004ec <SegmentController>
-		SegmentController('C');
- 8000368:	2043      	movs	r0, #67	@ 0x43
- 800036a:	f000 f8bf 	bl	80004ec <SegmentController>
-		SegmentController('D');
- 800036e:	2044      	movs	r0, #68	@ 0x44
- 8000370:	f000 f8bc 	bl	80004ec <SegmentController>
-
-		SegmentController('F');
- 8000374:	2046      	movs	r0, #70	@ 0x46
- 8000376:	f000 f8b9 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 800037a:	2047      	movs	r0, #71	@ 0x47
- 800037c:	f000 f8b6 	bl	80004ec <SegmentController>
-		break;
- 8000380:	e0af      	b.n	80004e2 <CharacterShower+0x3de>
-	case 'Z':
-		SegmentController('A');
- 8000382:	2041      	movs	r0, #65	@ 0x41
- 8000384:	f000 f8b2 	bl	80004ec <SegmentController>
-		SegmentController('B');
- 8000388:	2042      	movs	r0, #66	@ 0x42
- 800038a:	f000 f8af 	bl	80004ec <SegmentController>
-
-		SegmentController('D');
- 800038e:	2044      	movs	r0, #68	@ 0x44
- 8000390:	f000 f8ac 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 8000394:	2045      	movs	r0, #69	@ 0x45
- 8000396:	f000 f8a9 	bl	80004ec <SegmentController>
-
-		break;
- 800039a:	e0a2      	b.n	80004e2 <CharacterShower+0x3de>
-
-	case '.':
-		SegmentController('.');
- 800039c:	202e      	movs	r0, #46	@ 0x2e
- 800039e:	f000 f8a5 	bl	80004ec <SegmentController>
-		break;
- 80003a2:	e09e      	b.n	80004e2 <CharacterShower+0x3de>
-
-	case '0':
-		SegmentController('A');
- 80003a4:	2041      	movs	r0, #65	@ 0x41
- 80003a6:	f000 f8a1 	bl	80004ec <SegmentController>
-		SegmentController('B');
- 80003aa:	2042      	movs	r0, #66	@ 0x42
- 80003ac:	f000 f89e 	bl	80004ec <SegmentController>
-		SegmentController('C');
- 80003b0:	2043      	movs	r0, #67	@ 0x43
- 80003b2:	f000 f89b 	bl	80004ec <SegmentController>
-		SegmentController('D');
- 80003b6:	2044      	movs	r0, #68	@ 0x44
- 80003b8:	f000 f898 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 80003bc:	2045      	movs	r0, #69	@ 0x45
- 80003be:	f000 f895 	bl	80004ec <SegmentController>
-		SegmentController('F');
- 80003c2:	2046      	movs	r0, #70	@ 0x46
- 80003c4:	f000 f892 	bl	80004ec <SegmentController>
-		break;
- 80003c8:	e08b      	b.n	80004e2 <CharacterShower+0x3de>
-
-	case '1':
-
-		SegmentController('B');
- 80003ca:	2042      	movs	r0, #66	@ 0x42
- 80003cc:	f000 f88e 	bl	80004ec <SegmentController>
-		SegmentController('C');
- 80003d0:	2043      	movs	r0, #67	@ 0x43
- 80003d2:	f000 f88b 	bl	80004ec <SegmentController>
-		break;
- 80003d6:	e084      	b.n	80004e2 <CharacterShower+0x3de>
-
-	case '2':
-		SegmentController('A');
- 80003d8:	2041      	movs	r0, #65	@ 0x41
- 80003da:	f000 f887 	bl	80004ec <SegmentController>
-		SegmentController('B');
- 80003de:	2042      	movs	r0, #66	@ 0x42
- 80003e0:	f000 f884 	bl	80004ec <SegmentController>
-
-		SegmentController('D');
- 80003e4:	2044      	movs	r0, #68	@ 0x44
- 80003e6:	f000 f881 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 80003ea:	2045      	movs	r0, #69	@ 0x45
- 80003ec:	f000 f87e 	bl	80004ec <SegmentController>
-
-		SegmentController('G');
- 80003f0:	2047      	movs	r0, #71	@ 0x47
- 80003f2:	f000 f87b 	bl	80004ec <SegmentController>
-		break;
- 80003f6:	e074      	b.n	80004e2 <CharacterShower+0x3de>
-	case '3':
-		SegmentController('A');
- 80003f8:	2041      	movs	r0, #65	@ 0x41
- 80003fa:	f000 f877 	bl	80004ec <SegmentController>
-		SegmentController('B');
- 80003fe:	2042      	movs	r0, #66	@ 0x42
- 8000400:	f000 f874 	bl	80004ec <SegmentController>
-		SegmentController('C');
- 8000404:	2043      	movs	r0, #67	@ 0x43
- 8000406:	f000 f871 	bl	80004ec <SegmentController>
-		SegmentController('D');
- 800040a:	2044      	movs	r0, #68	@ 0x44
- 800040c:	f000 f86e 	bl	80004ec <SegmentController>
-
-		SegmentController('G');
- 8000410:	2047      	movs	r0, #71	@ 0x47
- 8000412:	f000 f86b 	bl	80004ec <SegmentController>
-		break;
- 8000416:	e064      	b.n	80004e2 <CharacterShower+0x3de>
-	case '4':
-
-		SegmentController('B');
- 8000418:	2042      	movs	r0, #66	@ 0x42
- 800041a:	f000 f867 	bl	80004ec <SegmentController>
-		SegmentController('C');
- 800041e:	2043      	movs	r0, #67	@ 0x43
- 8000420:	f000 f864 	bl	80004ec <SegmentController>
-
-		SegmentController('F');
- 8000424:	2046      	movs	r0, #70	@ 0x46
- 8000426:	f000 f861 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 800042a:	2047      	movs	r0, #71	@ 0x47
- 800042c:	f000 f85e 	bl	80004ec <SegmentController>
-		break;
- 8000430:	e057      	b.n	80004e2 <CharacterShower+0x3de>
-	case '5':
-		SegmentController('A');
- 8000432:	2041      	movs	r0, #65	@ 0x41
- 8000434:	f000 f85a 	bl	80004ec <SegmentController>
-
-		SegmentController('C');
- 8000438:	2043      	movs	r0, #67	@ 0x43
- 800043a:	f000 f857 	bl	80004ec <SegmentController>
-		SegmentController('D');
- 800043e:	2044      	movs	r0, #68	@ 0x44
- 8000440:	f000 f854 	bl	80004ec <SegmentController>
-
-		SegmentController('F');
- 8000444:	2046      	movs	r0, #70	@ 0x46
- 8000446:	f000 f851 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 800044a:	2047      	movs	r0, #71	@ 0x47
- 800044c:	f000 f84e 	bl	80004ec <SegmentController>
-		break;
- 8000450:	e047      	b.n	80004e2 <CharacterShower+0x3de>
-	case '6':
-		SegmentController('A');
- 8000452:	2041      	movs	r0, #65	@ 0x41
- 8000454:	f000 f84a 	bl	80004ec <SegmentController>
-
-		SegmentController('D');
- 8000458:	2044      	movs	r0, #68	@ 0x44
- 800045a:	f000 f847 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 800045e:	2045      	movs	r0, #69	@ 0x45
- 8000460:	f000 f844 	bl	80004ec <SegmentController>
-		SegmentController('F');
- 8000464:	2046      	movs	r0, #70	@ 0x46
- 8000466:	f000 f841 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 800046a:	2047      	movs	r0, #71	@ 0x47
- 800046c:	f000 f83e 	bl	80004ec <SegmentController>
-		break;
- 8000470:	e037      	b.n	80004e2 <CharacterShower+0x3de>
-	case '7':
-		SegmentController('A');
- 8000472:	2041      	movs	r0, #65	@ 0x41
- 8000474:	f000 f83a 	bl	80004ec <SegmentController>
-		SegmentController('B');
- 8000478:	2042      	movs	r0, #66	@ 0x42
- 800047a:	f000 f837 	bl	80004ec <SegmentController>
-		SegmentController('C');
- 800047e:	2043      	movs	r0, #67	@ 0x43
- 8000480:	f000 f834 	bl	80004ec <SegmentController>
-
-		SegmentController('G');
- 8000484:	2047      	movs	r0, #71	@ 0x47
- 8000486:	f000 f831 	bl	80004ec <SegmentController>
-		break;
- 800048a:	e02a      	b.n	80004e2 <CharacterShower+0x3de>
-	case '8':
-		SegmentController('A');
- 800048c:	2041      	movs	r0, #65	@ 0x41
- 800048e:	f000 f82d 	bl	80004ec <SegmentController>
-		SegmentController('B');
- 8000492:	2042      	movs	r0, #66	@ 0x42
- 8000494:	f000 f82a 	bl	80004ec <SegmentController>
-		SegmentController('C');
- 8000498:	2043      	movs	r0, #67	@ 0x43
- 800049a:	f000 f827 	bl	80004ec <SegmentController>
-		SegmentController('D');
- 800049e:	2044      	movs	r0, #68	@ 0x44
- 80004a0:	f000 f824 	bl	80004ec <SegmentController>
-		SegmentController('E');
- 80004a4:	2045      	movs	r0, #69	@ 0x45
- 80004a6:	f000 f821 	bl	80004ec <SegmentController>
-		SegmentController('F');
- 80004aa:	2046      	movs	r0, #70	@ 0x46
- 80004ac:	f000 f81e 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 80004b0:	2047      	movs	r0, #71	@ 0x47
- 80004b2:	f000 f81b 	bl	80004ec <SegmentController>
-		break;
- 80004b6:	e014      	b.n	80004e2 <CharacterShower+0x3de>
- 80004b8:	08000820 	.word	0x08000820
-	case '9':
-		SegmentController('A');
- 80004bc:	2041      	movs	r0, #65	@ 0x41
- 80004be:	f000 f815 	bl	80004ec <SegmentController>
-		SegmentController('B');
- 80004c2:	2042      	movs	r0, #66	@ 0x42
- 80004c4:	f000 f812 	bl	80004ec <SegmentController>
-		SegmentController('C');
- 80004c8:	2043      	movs	r0, #67	@ 0x43
- 80004ca:	f000 f80f 	bl	80004ec <SegmentController>
-		SegmentController('D');
- 80004ce:	2044      	movs	r0, #68	@ 0x44
- 80004d0:	f000 f80c 	bl	80004ec <SegmentController>
-
-		SegmentController('F');
- 80004d4:	2046      	movs	r0, #70	@ 0x46
- 80004d6:	f000 f809 	bl	80004ec <SegmentController>
-		SegmentController('G');
- 80004da:	2047      	movs	r0, #71	@ 0x47
- 80004dc:	f000 f806 	bl	80004ec <SegmentController>
-		break;
- 80004e0:	46c0      	nop			@ (mov r8, r8)
-
+ 80000fc:	20000008 	.word	0x20000008
+ 8000100:	080017e0 	.word	0x080017e0
+
+08000104 <__udivsi3>:
+ 8000104:	2200      	movs	r2, #0
+ 8000106:	0843      	lsrs	r3, r0, #1
+ 8000108:	428b      	cmp	r3, r1
+ 800010a:	d374      	bcc.n	80001f6 <__udivsi3+0xf2>
+ 800010c:	0903      	lsrs	r3, r0, #4
+ 800010e:	428b      	cmp	r3, r1
+ 8000110:	d35f      	bcc.n	80001d2 <__udivsi3+0xce>
+ 8000112:	0a03      	lsrs	r3, r0, #8
+ 8000114:	428b      	cmp	r3, r1
+ 8000116:	d344      	bcc.n	80001a2 <__udivsi3+0x9e>
+ 8000118:	0b03      	lsrs	r3, r0, #12
+ 800011a:	428b      	cmp	r3, r1
+ 800011c:	d328      	bcc.n	8000170 <__udivsi3+0x6c>
+ 800011e:	0c03      	lsrs	r3, r0, #16
+ 8000120:	428b      	cmp	r3, r1
+ 8000122:	d30d      	bcc.n	8000140 <__udivsi3+0x3c>
+ 8000124:	22ff      	movs	r2, #255	@ 0xff
+ 8000126:	0209      	lsls	r1, r1, #8
+ 8000128:	ba12      	rev	r2, r2
+ 800012a:	0c03      	lsrs	r3, r0, #16
+ 800012c:	428b      	cmp	r3, r1
+ 800012e:	d302      	bcc.n	8000136 <__udivsi3+0x32>
+ 8000130:	1212      	asrs	r2, r2, #8
+ 8000132:	0209      	lsls	r1, r1, #8
+ 8000134:	d065      	beq.n	8000202 <__udivsi3+0xfe>
+ 8000136:	0b03      	lsrs	r3, r0, #12
+ 8000138:	428b      	cmp	r3, r1
+ 800013a:	d319      	bcc.n	8000170 <__udivsi3+0x6c>
+ 800013c:	e000      	b.n	8000140 <__udivsi3+0x3c>
+ 800013e:	0a09      	lsrs	r1, r1, #8
+ 8000140:	0bc3      	lsrs	r3, r0, #15
+ 8000142:	428b      	cmp	r3, r1
+ 8000144:	d301      	bcc.n	800014a <__udivsi3+0x46>
+ 8000146:	03cb      	lsls	r3, r1, #15
+ 8000148:	1ac0      	subs	r0, r0, r3
+ 800014a:	4152      	adcs	r2, r2
+ 800014c:	0b83      	lsrs	r3, r0, #14
+ 800014e:	428b      	cmp	r3, r1
+ 8000150:	d301      	bcc.n	8000156 <__udivsi3+0x52>
+ 8000152:	038b      	lsls	r3, r1, #14
+ 8000154:	1ac0      	subs	r0, r0, r3
+ 8000156:	4152      	adcs	r2, r2
+ 8000158:	0b43      	lsrs	r3, r0, #13
+ 800015a:	428b      	cmp	r3, r1
+ 800015c:	d301      	bcc.n	8000162 <__udivsi3+0x5e>
+ 800015e:	034b      	lsls	r3, r1, #13
+ 8000160:	1ac0      	subs	r0, r0, r3
+ 8000162:	4152      	adcs	r2, r2
+ 8000164:	0b03      	lsrs	r3, r0, #12
+ 8000166:	428b      	cmp	r3, r1
+ 8000168:	d301      	bcc.n	800016e <__udivsi3+0x6a>
+ 800016a:	030b      	lsls	r3, r1, #12
+ 800016c:	1ac0      	subs	r0, r0, r3
+ 800016e:	4152      	adcs	r2, r2
+ 8000170:	0ac3      	lsrs	r3, r0, #11
+ 8000172:	428b      	cmp	r3, r1
+ 8000174:	d301      	bcc.n	800017a <__udivsi3+0x76>
+ 8000176:	02cb      	lsls	r3, r1, #11
+ 8000178:	1ac0      	subs	r0, r0, r3
+ 800017a:	4152      	adcs	r2, r2
+ 800017c:	0a83      	lsrs	r3, r0, #10
+ 800017e:	428b      	cmp	r3, r1
+ 8000180:	d301      	bcc.n	8000186 <__udivsi3+0x82>
+ 8000182:	028b      	lsls	r3, r1, #10
+ 8000184:	1ac0      	subs	r0, r0, r3
+ 8000186:	4152      	adcs	r2, r2
+ 8000188:	0a43      	lsrs	r3, r0, #9
+ 800018a:	428b      	cmp	r3, r1
+ 800018c:	d301      	bcc.n	8000192 <__udivsi3+0x8e>
+ 800018e:	024b      	lsls	r3, r1, #9
+ 8000190:	1ac0      	subs	r0, r0, r3
+ 8000192:	4152      	adcs	r2, r2
+ 8000194:	0a03      	lsrs	r3, r0, #8
+ 8000196:	428b      	cmp	r3, r1
+ 8000198:	d301      	bcc.n	800019e <__udivsi3+0x9a>
+ 800019a:	020b      	lsls	r3, r1, #8
+ 800019c:	1ac0      	subs	r0, r0, r3
+ 800019e:	4152      	adcs	r2, r2
+ 80001a0:	d2cd      	bcs.n	800013e <__udivsi3+0x3a>
+ 80001a2:	09c3      	lsrs	r3, r0, #7
+ 80001a4:	428b      	cmp	r3, r1
+ 80001a6:	d301      	bcc.n	80001ac <__udivsi3+0xa8>
+ 80001a8:	01cb      	lsls	r3, r1, #7
+ 80001aa:	1ac0      	subs	r0, r0, r3
+ 80001ac:	4152      	adcs	r2, r2
+ 80001ae:	0983      	lsrs	r3, r0, #6
+ 80001b0:	428b      	cmp	r3, r1
+ 80001b2:	d301      	bcc.n	80001b8 <__udivsi3+0xb4>
+ 80001b4:	018b      	lsls	r3, r1, #6
+ 80001b6:	1ac0      	subs	r0, r0, r3
+ 80001b8:	4152      	adcs	r2, r2
+ 80001ba:	0943      	lsrs	r3, r0, #5
+ 80001bc:	428b      	cmp	r3, r1
+ 80001be:	d301      	bcc.n	80001c4 <__udivsi3+0xc0>
+ 80001c0:	014b      	lsls	r3, r1, #5
+ 80001c2:	1ac0      	subs	r0, r0, r3
+ 80001c4:	4152      	adcs	r2, r2
+ 80001c6:	0903      	lsrs	r3, r0, #4
+ 80001c8:	428b      	cmp	r3, r1
+ 80001ca:	d301      	bcc.n	80001d0 <__udivsi3+0xcc>
+ 80001cc:	010b      	lsls	r3, r1, #4
+ 80001ce:	1ac0      	subs	r0, r0, r3
+ 80001d0:	4152      	adcs	r2, r2
+ 80001d2:	08c3      	lsrs	r3, r0, #3
+ 80001d4:	428b      	cmp	r3, r1
+ 80001d6:	d301      	bcc.n	80001dc <__udivsi3+0xd8>
+ 80001d8:	00cb      	lsls	r3, r1, #3
+ 80001da:	1ac0      	subs	r0, r0, r3
+ 80001dc:	4152      	adcs	r2, r2
+ 80001de:	0883      	lsrs	r3, r0, #2
+ 80001e0:	428b      	cmp	r3, r1
+ 80001e2:	d301      	bcc.n	80001e8 <__udivsi3+0xe4>
+ 80001e4:	008b      	lsls	r3, r1, #2
+ 80001e6:	1ac0      	subs	r0, r0, r3
+ 80001e8:	4152      	adcs	r2, r2
+ 80001ea:	0843      	lsrs	r3, r0, #1
+ 80001ec:	428b      	cmp	r3, r1
+ 80001ee:	d301      	bcc.n	80001f4 <__udivsi3+0xf0>
+ 80001f0:	004b      	lsls	r3, r1, #1
+ 80001f2:	1ac0      	subs	r0, r0, r3
+ 80001f4:	4152      	adcs	r2, r2
+ 80001f6:	1a41      	subs	r1, r0, r1
+ 80001f8:	d200      	bcs.n	80001fc <__udivsi3+0xf8>
+ 80001fa:	4601      	mov	r1, r0
+ 80001fc:	4152      	adcs	r2, r2
+ 80001fe:	4610      	mov	r0, r2
+ 8000200:	4770      	bx	lr
+ 8000202:	e7ff      	b.n	8000204 <__udivsi3+0x100>
+ 8000204:	b501      	push	{r0, lr}
+ 8000206:	2000      	movs	r0, #0
+ 8000208:	f000 f8f0 	bl	80003ec <__aeabi_idiv0>
+ 800020c:	bd02      	pop	{r1, pc}
+ 800020e:	46c0      	nop			@ (mov r8, r8)
+
+08000210 <__aeabi_uidivmod>:
+ 8000210:	2900      	cmp	r1, #0
+ 8000212:	d0f7      	beq.n	8000204 <__udivsi3+0x100>
+ 8000214:	e776      	b.n	8000104 <__udivsi3>
+ 8000216:	4770      	bx	lr
+
+08000218 <__divsi3>:
+ 8000218:	4603      	mov	r3, r0
+ 800021a:	430b      	orrs	r3, r1
+ 800021c:	d47f      	bmi.n	800031e <__divsi3+0x106>
+ 800021e:	2200      	movs	r2, #0
+ 8000220:	0843      	lsrs	r3, r0, #1
+ 8000222:	428b      	cmp	r3, r1
+ 8000224:	d374      	bcc.n	8000310 <__divsi3+0xf8>
+ 8000226:	0903      	lsrs	r3, r0, #4
+ 8000228:	428b      	cmp	r3, r1
+ 800022a:	d35f      	bcc.n	80002ec <__divsi3+0xd4>
+ 800022c:	0a03      	lsrs	r3, r0, #8
+ 800022e:	428b      	cmp	r3, r1
+ 8000230:	d344      	bcc.n	80002bc <__divsi3+0xa4>
+ 8000232:	0b03      	lsrs	r3, r0, #12
+ 8000234:	428b      	cmp	r3, r1
+ 8000236:	d328      	bcc.n	800028a <__divsi3+0x72>
+ 8000238:	0c03      	lsrs	r3, r0, #16
+ 800023a:	428b      	cmp	r3, r1
+ 800023c:	d30d      	bcc.n	800025a <__divsi3+0x42>
+ 800023e:	22ff      	movs	r2, #255	@ 0xff
+ 8000240:	0209      	lsls	r1, r1, #8
+ 8000242:	ba12      	rev	r2, r2
+ 8000244:	0c03      	lsrs	r3, r0, #16
+ 8000246:	428b      	cmp	r3, r1
+ 8000248:	d302      	bcc.n	8000250 <__divsi3+0x38>
+ 800024a:	1212      	asrs	r2, r2, #8
+ 800024c:	0209      	lsls	r1, r1, #8
+ 800024e:	d065      	beq.n	800031c <__divsi3+0x104>
+ 8000250:	0b03      	lsrs	r3, r0, #12
+ 8000252:	428b      	cmp	r3, r1
+ 8000254:	d319      	bcc.n	800028a <__divsi3+0x72>
+ 8000256:	e000      	b.n	800025a <__divsi3+0x42>
+ 8000258:	0a09      	lsrs	r1, r1, #8
+ 800025a:	0bc3      	lsrs	r3, r0, #15
+ 800025c:	428b      	cmp	r3, r1
+ 800025e:	d301      	bcc.n	8000264 <__divsi3+0x4c>
+ 8000260:	03cb      	lsls	r3, r1, #15
+ 8000262:	1ac0      	subs	r0, r0, r3
+ 8000264:	4152      	adcs	r2, r2
+ 8000266:	0b83      	lsrs	r3, r0, #14
+ 8000268:	428b      	cmp	r3, r1
+ 800026a:	d301      	bcc.n	8000270 <__divsi3+0x58>
+ 800026c:	038b      	lsls	r3, r1, #14
+ 800026e:	1ac0      	subs	r0, r0, r3
+ 8000270:	4152      	adcs	r2, r2
+ 8000272:	0b43      	lsrs	r3, r0, #13
+ 8000274:	428b      	cmp	r3, r1
+ 8000276:	d301      	bcc.n	800027c <__divsi3+0x64>
+ 8000278:	034b      	lsls	r3, r1, #13
+ 800027a:	1ac0      	subs	r0, r0, r3
+ 800027c:	4152      	adcs	r2, r2
+ 800027e:	0b03      	lsrs	r3, r0, #12
+ 8000280:	428b      	cmp	r3, r1
+ 8000282:	d301      	bcc.n	8000288 <__divsi3+0x70>
+ 8000284:	030b      	lsls	r3, r1, #12
+ 8000286:	1ac0      	subs	r0, r0, r3
+ 8000288:	4152      	adcs	r2, r2
+ 800028a:	0ac3      	lsrs	r3, r0, #11
+ 800028c:	428b      	cmp	r3, r1
+ 800028e:	d301      	bcc.n	8000294 <__divsi3+0x7c>
+ 8000290:	02cb      	lsls	r3, r1, #11
+ 8000292:	1ac0      	subs	r0, r0, r3
+ 8000294:	4152      	adcs	r2, r2
+ 8000296:	0a83      	lsrs	r3, r0, #10
+ 8000298:	428b      	cmp	r3, r1
+ 800029a:	d301      	bcc.n	80002a0 <__divsi3+0x88>
+ 800029c:	028b      	lsls	r3, r1, #10
+ 800029e:	1ac0      	subs	r0, r0, r3
+ 80002a0:	4152      	adcs	r2, r2
+ 80002a2:	0a43      	lsrs	r3, r0, #9
+ 80002a4:	428b      	cmp	r3, r1
+ 80002a6:	d301      	bcc.n	80002ac <__divsi3+0x94>
+ 80002a8:	024b      	lsls	r3, r1, #9
+ 80002aa:	1ac0      	subs	r0, r0, r3
+ 80002ac:	4152      	adcs	r2, r2
+ 80002ae:	0a03      	lsrs	r3, r0, #8
+ 80002b0:	428b      	cmp	r3, r1
+ 80002b2:	d301      	bcc.n	80002b8 <__divsi3+0xa0>
+ 80002b4:	020b      	lsls	r3, r1, #8
+ 80002b6:	1ac0      	subs	r0, r0, r3
+ 80002b8:	4152      	adcs	r2, r2
+ 80002ba:	d2cd      	bcs.n	8000258 <__divsi3+0x40>
+ 80002bc:	09c3      	lsrs	r3, r0, #7
+ 80002be:	428b      	cmp	r3, r1
+ 80002c0:	d301      	bcc.n	80002c6 <__divsi3+0xae>
+ 80002c2:	01cb      	lsls	r3, r1, #7
+ 80002c4:	1ac0      	subs	r0, r0, r3
+ 80002c6:	4152      	adcs	r2, r2
+ 80002c8:	0983      	lsrs	r3, r0, #6
+ 80002ca:	428b      	cmp	r3, r1
+ 80002cc:	d301      	bcc.n	80002d2 <__divsi3+0xba>
+ 80002ce:	018b      	lsls	r3, r1, #6
+ 80002d0:	1ac0      	subs	r0, r0, r3
+ 80002d2:	4152      	adcs	r2, r2
+ 80002d4:	0943      	lsrs	r3, r0, #5
+ 80002d6:	428b      	cmp	r3, r1
+ 80002d8:	d301      	bcc.n	80002de <__divsi3+0xc6>
+ 80002da:	014b      	lsls	r3, r1, #5
+ 80002dc:	1ac0      	subs	r0, r0, r3
+ 80002de:	4152      	adcs	r2, r2
+ 80002e0:	0903      	lsrs	r3, r0, #4
+ 80002e2:	428b      	cmp	r3, r1
+ 80002e4:	d301      	bcc.n	80002ea <__divsi3+0xd2>
+ 80002e6:	010b      	lsls	r3, r1, #4
+ 80002e8:	1ac0      	subs	r0, r0, r3
+ 80002ea:	4152      	adcs	r2, r2
+ 80002ec:	08c3      	lsrs	r3, r0, #3
+ 80002ee:	428b      	cmp	r3, r1
+ 80002f0:	d301      	bcc.n	80002f6 <__divsi3+0xde>
+ 80002f2:	00cb      	lsls	r3, r1, #3
+ 80002f4:	1ac0      	subs	r0, r0, r3
+ 80002f6:	4152      	adcs	r2, r2
+ 80002f8:	0883      	lsrs	r3, r0, #2
+ 80002fa:	428b      	cmp	r3, r1
+ 80002fc:	d301      	bcc.n	8000302 <__divsi3+0xea>
+ 80002fe:	008b      	lsls	r3, r1, #2
+ 8000300:	1ac0      	subs	r0, r0, r3
+ 8000302:	4152      	adcs	r2, r2
+ 8000304:	0843      	lsrs	r3, r0, #1
+ 8000306:	428b      	cmp	r3, r1
+ 8000308:	d301      	bcc.n	800030e <__divsi3+0xf6>
+ 800030a:	004b      	lsls	r3, r1, #1
+ 800030c:	1ac0      	subs	r0, r0, r3
+ 800030e:	4152      	adcs	r2, r2
+ 8000310:	1a41      	subs	r1, r0, r1
+ 8000312:	d200      	bcs.n	8000316 <__divsi3+0xfe>
+ 8000314:	4601      	mov	r1, r0
+ 8000316:	4152      	adcs	r2, r2
+ 8000318:	4610      	mov	r0, r2
+ 800031a:	4770      	bx	lr
+ 800031c:	e05d      	b.n	80003da <__divsi3+0x1c2>
+ 800031e:	0fca      	lsrs	r2, r1, #31
+ 8000320:	d000      	beq.n	8000324 <__divsi3+0x10c>
+ 8000322:	4249      	negs	r1, r1
+ 8000324:	1003      	asrs	r3, r0, #32
+ 8000326:	d300      	bcc.n	800032a <__divsi3+0x112>
+ 8000328:	4240      	negs	r0, r0
+ 800032a:	4053      	eors	r3, r2
+ 800032c:	2200      	movs	r2, #0
+ 800032e:	469c      	mov	ip, r3
+ 8000330:	0903      	lsrs	r3, r0, #4
+ 8000332:	428b      	cmp	r3, r1
+ 8000334:	d32d      	bcc.n	8000392 <__divsi3+0x17a>
+ 8000336:	0a03      	lsrs	r3, r0, #8
+ 8000338:	428b      	cmp	r3, r1
+ 800033a:	d312      	bcc.n	8000362 <__divsi3+0x14a>
+ 800033c:	22fc      	movs	r2, #252	@ 0xfc
+ 800033e:	0189      	lsls	r1, r1, #6
+ 8000340:	ba12      	rev	r2, r2
+ 8000342:	0a03      	lsrs	r3, r0, #8
+ 8000344:	428b      	cmp	r3, r1
+ 8000346:	d30c      	bcc.n	8000362 <__divsi3+0x14a>
+ 8000348:	0189      	lsls	r1, r1, #6
+ 800034a:	1192      	asrs	r2, r2, #6
+ 800034c:	428b      	cmp	r3, r1
+ 800034e:	d308      	bcc.n	8000362 <__divsi3+0x14a>
+ 8000350:	0189      	lsls	r1, r1, #6
+ 8000352:	1192      	asrs	r2, r2, #6
+ 8000354:	428b      	cmp	r3, r1
+ 8000356:	d304      	bcc.n	8000362 <__divsi3+0x14a>
+ 8000358:	0189      	lsls	r1, r1, #6
+ 800035a:	d03a      	beq.n	80003d2 <__divsi3+0x1ba>
+ 800035c:	1192      	asrs	r2, r2, #6
+ 800035e:	e000      	b.n	8000362 <__divsi3+0x14a>
+ 8000360:	0989      	lsrs	r1, r1, #6
+ 8000362:	09c3      	lsrs	r3, r0, #7
+ 8000364:	428b      	cmp	r3, r1
+ 8000366:	d301      	bcc.n	800036c <__divsi3+0x154>
+ 8000368:	01cb      	lsls	r3, r1, #7
+ 800036a:	1ac0      	subs	r0, r0, r3
+ 800036c:	4152      	adcs	r2, r2
+ 800036e:	0983      	lsrs	r3, r0, #6
+ 8000370:	428b      	cmp	r3, r1
+ 8000372:	d301      	bcc.n	8000378 <__divsi3+0x160>
+ 8000374:	018b      	lsls	r3, r1, #6
+ 8000376:	1ac0      	subs	r0, r0, r3
+ 8000378:	4152      	adcs	r2, r2
+ 800037a:	0943      	lsrs	r3, r0, #5
+ 800037c:	428b      	cmp	r3, r1
+ 800037e:	d301      	bcc.n	8000384 <__divsi3+0x16c>
+ 8000380:	014b      	lsls	r3, r1, #5
+ 8000382:	1ac0      	subs	r0, r0, r3
+ 8000384:	4152      	adcs	r2, r2
+ 8000386:	0903      	lsrs	r3, r0, #4
+ 8000388:	428b      	cmp	r3, r1
+ 800038a:	d301      	bcc.n	8000390 <__divsi3+0x178>
+ 800038c:	010b      	lsls	r3, r1, #4
+ 800038e:	1ac0      	subs	r0, r0, r3
+ 8000390:	4152      	adcs	r2, r2
+ 8000392:	08c3      	lsrs	r3, r0, #3
+ 8000394:	428b      	cmp	r3, r1
+ 8000396:	d301      	bcc.n	800039c <__divsi3+0x184>
+ 8000398:	00cb      	lsls	r3, r1, #3
+ 800039a:	1ac0      	subs	r0, r0, r3
+ 800039c:	4152      	adcs	r2, r2
+ 800039e:	0883      	lsrs	r3, r0, #2
+ 80003a0:	428b      	cmp	r3, r1
+ 80003a2:	d301      	bcc.n	80003a8 <__divsi3+0x190>
+ 80003a4:	008b      	lsls	r3, r1, #2
+ 80003a6:	1ac0      	subs	r0, r0, r3
+ 80003a8:	4152      	adcs	r2, r2
+ 80003aa:	d2d9      	bcs.n	8000360 <__divsi3+0x148>
+ 80003ac:	0843      	lsrs	r3, r0, #1
+ 80003ae:	428b      	cmp	r3, r1
+ 80003b0:	d301      	bcc.n	80003b6 <__divsi3+0x19e>
+ 80003b2:	004b      	lsls	r3, r1, #1
+ 80003b4:	1ac0      	subs	r0, r0, r3
+ 80003b6:	4152      	adcs	r2, r2
+ 80003b8:	1a41      	subs	r1, r0, r1
+ 80003ba:	d200      	bcs.n	80003be <__divsi3+0x1a6>
+ 80003bc:	4601      	mov	r1, r0
+ 80003be:	4663      	mov	r3, ip
+ 80003c0:	4152      	adcs	r2, r2
+ 80003c2:	105b      	asrs	r3, r3, #1
+ 80003c4:	4610      	mov	r0, r2
+ 80003c6:	d301      	bcc.n	80003cc <__divsi3+0x1b4>
+ 80003c8:	4240      	negs	r0, r0
+ 80003ca:	2b00      	cmp	r3, #0
+ 80003cc:	d500      	bpl.n	80003d0 <__divsi3+0x1b8>
+ 80003ce:	4249      	negs	r1, r1
+ 80003d0:	4770      	bx	lr
+ 80003d2:	4663      	mov	r3, ip
+ 80003d4:	105b      	asrs	r3, r3, #1
+ 80003d6:	d300      	bcc.n	80003da <__divsi3+0x1c2>
+ 80003d8:	4240      	negs	r0, r0
+ 80003da:	b501      	push	{r0, lr}
+ 80003dc:	2000      	movs	r0, #0
+ 80003de:	f000 f805 	bl	80003ec <__aeabi_idiv0>
+ 80003e2:	bd02      	pop	{r1, pc}
+
+080003e4 <__aeabi_idivmod>:
+ 80003e4:	2900      	cmp	r1, #0
+ 80003e6:	d0f8      	beq.n	80003da <__divsi3+0x1c2>
+ 80003e8:	e716      	b.n	8000218 <__divsi3>
+ 80003ea:	4770      	bx	lr
+
+080003ec <__aeabi_idiv0>:
+ 80003ec:	4770      	bx	lr
+ 80003ee:	46c0      	nop			@ (mov r8, r8)
+
+080003f0 <__NVIC_EnableIRQ>:
+  \details Enables a device specific interrupt in the NVIC interrupt controller.
+  \param [in]      IRQn  Device specific interrupt number.
+  \note    IRQn must not be negative.
+ */
+__STATIC_INLINE void __NVIC_EnableIRQ(IRQn_Type IRQn)
+{
+ 80003f0:	b580      	push	{r7, lr}
+ 80003f2:	b082      	sub	sp, #8
+ 80003f4:	af00      	add	r7, sp, #0
+ 80003f6:	0002      	movs	r2, r0
+ 80003f8:	1dfb      	adds	r3, r7, #7
+ 80003fa:	701a      	strb	r2, [r3, #0]
+  if ((int32_t)(IRQn) >= 0)
+ 80003fc:	1dfb      	adds	r3, r7, #7
+ 80003fe:	781b      	ldrb	r3, [r3, #0]
+ 8000400:	2b7f      	cmp	r3, #127	@ 0x7f
+ 8000402:	d809      	bhi.n	8000418 <__NVIC_EnableIRQ+0x28>
+  {
+    NVIC->ISER[0U] = (uint32_t)(1UL << (((uint32_t)IRQn) & 0x1FUL));
+ 8000404:	1dfb      	adds	r3, r7, #7
+ 8000406:	781b      	ldrb	r3, [r3, #0]
+ 8000408:	001a      	movs	r2, r3
+ 800040a:	231f      	movs	r3, #31
+ 800040c:	401a      	ands	r2, r3
+ 800040e:	4b04      	ldr	r3, [pc, #16]	@ (8000420 <__NVIC_EnableIRQ+0x30>)
+ 8000410:	2101      	movs	r1, #1
+ 8000412:	4091      	lsls	r1, r2
+ 8000414:	000a      	movs	r2, r1
+ 8000416:	601a      	str	r2, [r3, #0]
+  }
+}
+ 8000418:	46c0      	nop			@ (mov r8, r8)
+ 800041a:	46bd      	mov	sp, r7
+ 800041c:	b002      	add	sp, #8
+ 800041e:	bd80      	pop	{r7, pc}
+ 8000420:	e000e100 	.word	0xe000e100
+
+08000424 <__NVIC_SetPriority>:
+  \param [in]      IRQn  Interrupt number.
+  \param [in]  priority  Priority to set.
+  \note    The priority cannot be set for every processor exception.
+ */
+__STATIC_INLINE void __NVIC_SetPriority(IRQn_Type IRQn, uint32_t priority)
+{
+ 8000424:	b590      	push	{r4, r7, lr}
+ 8000426:	b083      	sub	sp, #12
+ 8000428:	af00      	add	r7, sp, #0
+ 800042a:	0002      	movs	r2, r0
+ 800042c:	6039      	str	r1, [r7, #0]
+ 800042e:	1dfb      	adds	r3, r7, #7
+ 8000430:	701a      	strb	r2, [r3, #0]
+  if ((int32_t)(IRQn) >= 0)
+ 8000432:	1dfb      	adds	r3, r7, #7
+ 8000434:	781b      	ldrb	r3, [r3, #0]
+ 8000436:	2b7f      	cmp	r3, #127	@ 0x7f
+ 8000438:	d828      	bhi.n	800048c <__NVIC_SetPriority+0x68>
+  {
+    NVIC->IP[_IP_IDX(IRQn)]  = ((uint32_t)(NVIC->IP[_IP_IDX(IRQn)]  & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 800043a:	4a2f      	ldr	r2, [pc, #188]	@ (80004f8 <__NVIC_SetPriority+0xd4>)
+ 800043c:	1dfb      	adds	r3, r7, #7
+ 800043e:	781b      	ldrb	r3, [r3, #0]
+ 8000440:	b25b      	sxtb	r3, r3
+ 8000442:	089b      	lsrs	r3, r3, #2
+ 8000444:	33c0      	adds	r3, #192	@ 0xc0
+ 8000446:	009b      	lsls	r3, r3, #2
+ 8000448:	589b      	ldr	r3, [r3, r2]
+ 800044a:	1dfa      	adds	r2, r7, #7
+ 800044c:	7812      	ldrb	r2, [r2, #0]
+ 800044e:	0011      	movs	r1, r2
+ 8000450:	2203      	movs	r2, #3
+ 8000452:	400a      	ands	r2, r1
+ 8000454:	00d2      	lsls	r2, r2, #3
+ 8000456:	21ff      	movs	r1, #255	@ 0xff
+ 8000458:	4091      	lsls	r1, r2
+ 800045a:	000a      	movs	r2, r1
+ 800045c:	43d2      	mvns	r2, r2
+ 800045e:	401a      	ands	r2, r3
+ 8000460:	0011      	movs	r1, r2
+       (((priority << (8U - __NVIC_PRIO_BITS)) & (uint32_t)0xFFUL) << _BIT_SHIFT(IRQn)));
+ 8000462:	683b      	ldr	r3, [r7, #0]
+ 8000464:	019b      	lsls	r3, r3, #6
+ 8000466:	22ff      	movs	r2, #255	@ 0xff
+ 8000468:	401a      	ands	r2, r3
+ 800046a:	1dfb      	adds	r3, r7, #7
+ 800046c:	781b      	ldrb	r3, [r3, #0]
+ 800046e:	0018      	movs	r0, r3
+ 8000470:	2303      	movs	r3, #3
+ 8000472:	4003      	ands	r3, r0
+ 8000474:	00db      	lsls	r3, r3, #3
+ 8000476:	409a      	lsls	r2, r3
+    NVIC->IP[_IP_IDX(IRQn)]  = ((uint32_t)(NVIC->IP[_IP_IDX(IRQn)]  & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 8000478:	481f      	ldr	r0, [pc, #124]	@ (80004f8 <__NVIC_SetPriority+0xd4>)
+ 800047a:	1dfb      	adds	r3, r7, #7
+ 800047c:	781b      	ldrb	r3, [r3, #0]
+ 800047e:	b25b      	sxtb	r3, r3
+ 8000480:	089b      	lsrs	r3, r3, #2
+ 8000482:	430a      	orrs	r2, r1
+ 8000484:	33c0      	adds	r3, #192	@ 0xc0
+ 8000486:	009b      	lsls	r3, r3, #2
+ 8000488:	501a      	str	r2, [r3, r0]
+  else
+  {
+    SCB->SHP[_SHP_IDX(IRQn)] = ((uint32_t)(SCB->SHP[_SHP_IDX(IRQn)] & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+       (((priority << (8U - __NVIC_PRIO_BITS)) & (uint32_t)0xFFUL) << _BIT_SHIFT(IRQn)));
+  }
+}
+ 800048a:	e031      	b.n	80004f0 <__NVIC_SetPriority+0xcc>
+    SCB->SHP[_SHP_IDX(IRQn)] = ((uint32_t)(SCB->SHP[_SHP_IDX(IRQn)] & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 800048c:	4a1b      	ldr	r2, [pc, #108]	@ (80004fc <__NVIC_SetPriority+0xd8>)
+ 800048e:	1dfb      	adds	r3, r7, #7
+ 8000490:	781b      	ldrb	r3, [r3, #0]
+ 8000492:	0019      	movs	r1, r3
+ 8000494:	230f      	movs	r3, #15
+ 8000496:	400b      	ands	r3, r1
+ 8000498:	3b08      	subs	r3, #8
+ 800049a:	089b      	lsrs	r3, r3, #2
+ 800049c:	3306      	adds	r3, #6
+ 800049e:	009b      	lsls	r3, r3, #2
+ 80004a0:	18d3      	adds	r3, r2, r3
+ 80004a2:	3304      	adds	r3, #4
+ 80004a4:	681b      	ldr	r3, [r3, #0]
+ 80004a6:	1dfa      	adds	r2, r7, #7
+ 80004a8:	7812      	ldrb	r2, [r2, #0]
+ 80004aa:	0011      	movs	r1, r2
+ 80004ac:	2203      	movs	r2, #3
+ 80004ae:	400a      	ands	r2, r1
+ 80004b0:	00d2      	lsls	r2, r2, #3
+ 80004b2:	21ff      	movs	r1, #255	@ 0xff
+ 80004b4:	4091      	lsls	r1, r2
+ 80004b6:	000a      	movs	r2, r1
+ 80004b8:	43d2      	mvns	r2, r2
+ 80004ba:	401a      	ands	r2, r3
+ 80004bc:	0011      	movs	r1, r2
+       (((priority << (8U - __NVIC_PRIO_BITS)) & (uint32_t)0xFFUL) << _BIT_SHIFT(IRQn)));
+ 80004be:	683b      	ldr	r3, [r7, #0]
+ 80004c0:	019b      	lsls	r3, r3, #6
+ 80004c2:	22ff      	movs	r2, #255	@ 0xff
+ 80004c4:	401a      	ands	r2, r3
+ 80004c6:	1dfb      	adds	r3, r7, #7
+ 80004c8:	781b      	ldrb	r3, [r3, #0]
+ 80004ca:	0018      	movs	r0, r3
+ 80004cc:	2303      	movs	r3, #3
+ 80004ce:	4003      	ands	r3, r0
+ 80004d0:	00db      	lsls	r3, r3, #3
+ 80004d2:	409a      	lsls	r2, r3
+    SCB->SHP[_SHP_IDX(IRQn)] = ((uint32_t)(SCB->SHP[_SHP_IDX(IRQn)] & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 80004d4:	4809      	ldr	r0, [pc, #36]	@ (80004fc <__NVIC_SetPriority+0xd8>)
+ 80004d6:	1dfb      	adds	r3, r7, #7
+ 80004d8:	781b      	ldrb	r3, [r3, #0]
+ 80004da:	001c      	movs	r4, r3
+ 80004dc:	230f      	movs	r3, #15
+ 80004de:	4023      	ands	r3, r4
+ 80004e0:	3b08      	subs	r3, #8
+ 80004e2:	089b      	lsrs	r3, r3, #2
+ 80004e4:	430a      	orrs	r2, r1
+ 80004e6:	3306      	adds	r3, #6
+ 80004e8:	009b      	lsls	r3, r3, #2
+ 80004ea:	18c3      	adds	r3, r0, r3
+ 80004ec:	3304      	adds	r3, #4
+ 80004ee:	601a      	str	r2, [r3, #0]
+}
+ 80004f0:	46c0      	nop			@ (mov r8, r8)
+ 80004f2:	46bd      	mov	sp, r7
+ 80004f4:	b003      	add	sp, #12
+ 80004f6:	bd90      	pop	{r4, r7, pc}
+ 80004f8:	e000e100 	.word	0xe000e100
+ 80004fc:	e000ed00 	.word	0xe000ed00
+
+08000500 <DMA1_Channel1_IRQHandler>:
+// [0] = sicaklik, [1] = VREFINT (kanallar kucukten buyuge taranir)
+static volatile uint16_t adcResultBuffer[2];
+static volatile uint32_t adcSampleCount;
+
+// DMA 2 sonucu da buffer'a tasiyinca (sequence bitince) buraya gelir
+void DMA1_Channel1_IRQHandler(void) {
+ 8000500:	b580      	push	{r7, lr}
+ 8000502:	af00      	add	r7, sp, #0
+
+	if (DMA1->ISR & DMA_ISR_TCIF1) {
+ 8000504:	4b07      	ldr	r3, [pc, #28]	@ (8000524 <DMA1_Channel1_IRQHandler+0x24>)
+ 8000506:	681b      	ldr	r3, [r3, #0]
+ 8000508:	2202      	movs	r2, #2
+ 800050a:	4013      	ands	r3, r2
+ 800050c:	d007      	beq.n	800051e <DMA1_Channel1_IRQHandler+0x1e>
+
+		// transfer complete flag'ini temizle
+		DMA1->IFCR = DMA_IFCR_CTCIF1;
+ 800050e:	4b05      	ldr	r3, [pc, #20]	@ (8000524 <DMA1_Channel1_IRQHandler+0x24>)
+ 8000510:	2202      	movs	r2, #2
+ 8000512:	605a      	str	r2, [r3, #4]
+		adcSampleCount++;
+ 8000514:	4b04      	ldr	r3, [pc, #16]	@ (8000528 <DMA1_Channel1_IRQHandler+0x28>)
+ 8000516:	681b      	ldr	r3, [r3, #0]
+ 8000518:	1c5a      	adds	r2, r3, #1
+ 800051a:	4b03      	ldr	r3, [pc, #12]	@ (8000528 <DMA1_Channel1_IRQHandler+0x28>)
+ 800051c:	601a      	str	r2, [r3, #0]
+	}
+}
+ 800051e:	46c0      	nop			@ (mov r8, r8)
+ 8000520:	46bd      	mov	sp, r7
+ 8000522:	bd80      	pop	{r7, pc}
+ 8000524:	40020000 	.word	0x40020000
+ 8000528:	20000024 	.word	0x20000024
+
+0800052c <AdcTemperatureInit>:
+
+void AdcTemperatureInit(int sampleFrequencyHz) {
+ 800052c:	b580      	push	{r7, lr}
+ 800052e:	b082      	sub	sp, #8
+ 8000530:	af00      	add	r7, sp, #0
+ 8000532:	6078      	str	r0, [r7, #4]
+
+	/* Enable DMA1, ADC and TIM1 clock */
+	RCC->AHBENR |= RCC_AHBENR_DMA1EN;
+ 8000534:	4b47      	ldr	r3, [pc, #284]	@ (8000654 <AdcTemperatureInit+0x128>)
+ 8000536:	6b9a      	ldr	r2, [r3, #56]	@ 0x38
+ 8000538:	4b46      	ldr	r3, [pc, #280]	@ (8000654 <AdcTemperatureInit+0x128>)
+ 800053a:	2101      	movs	r1, #1
+ 800053c:	430a      	orrs	r2, r1
+ 800053e:	639a      	str	r2, [r3, #56]	@ 0x38
+	RCC->APBENR2 |= RCC_APBENR2_ADCEN | RCC_APBENR2_TIM1EN;
+ 8000540:	4b44      	ldr	r3, [pc, #272]	@ (8000654 <AdcTemperatureInit+0x128>)
+ 8000542:	6c1a      	ldr	r2, [r3, #64]	@ 0x40
+ 8000544:	4b43      	ldr	r3, [pc, #268]	@ (8000654 <AdcTemperatureInit+0x128>)
+ 8000546:	4944      	ldr	r1, [pc, #272]	@ (8000658 <AdcTemperatureInit+0x12c>)
+ 8000548:	430a      	orrs	r2, r1
+ 800054a:	641a      	str	r2, [r3, #64]	@ 0x40
+
+	// ---------- DMA1 kanal 1: ADC1->DR -> adcResultBuffer ----------
+	// DMAMUX kanal numarasi DMA kanal numarasindan 1 kucuktur (DMAMUX 0 = DMA 1)
+	DMAMUX1_Channel0->CCR = DMAMUX_REQUEST_ADC1;
+ 800054c:	4b43      	ldr	r3, [pc, #268]	@ (800065c <AdcTemperatureInit+0x130>)
+ 800054e:	2205      	movs	r2, #5
+ 8000550:	601a      	str	r2, [r3, #0]
+	DMA1_Channel1->CPAR = (uint32_t) &ADC1->DR;
+ 8000552:	4b43      	ldr	r3, [pc, #268]	@ (8000660 <AdcTemperatureInit+0x134>)
+ 8000554:	4a43      	ldr	r2, [pc, #268]	@ (8000664 <AdcTemperatureInit+0x138>)
+ 8000556:	609a      	str	r2, [r3, #8]
+	DMA1_Channel1->CMAR = (uint32_t) adcResultBuffer;
+ 8000558:	4b41      	ldr	r3, [pc, #260]	@ (8000660 <AdcTemperatureInit+0x134>)
+ 800055a:	4a43      	ldr	r2, [pc, #268]	@ (8000668 <AdcTemperatureInit+0x13c>)
+ 800055c:	60da      	str	r2, [r3, #12]
+	DMA1_Channel1->CNDTR = 2U;
+ 800055e:	4b40      	ldr	r3, [pc, #256]	@ (8000660 <AdcTemperatureInit+0x134>)
+ 8000560:	2202      	movs	r2, #2
+ 8000562:	605a      	str	r2, [r3, #4]
+
+	// memory increment, circular mode, transfer complete interrupt, peripheral ve memory 16 bit
+	DMA1_Channel1->CCR = DMA_CCR_MINC | DMA_CCR_CIRC | DMA_CCR_TCIE
+ 8000564:	4b3e      	ldr	r3, [pc, #248]	@ (8000660 <AdcTemperatureInit+0x134>)
+ 8000566:	4a41      	ldr	r2, [pc, #260]	@ (800066c <AdcTemperatureInit+0x140>)
+ 8000568:	601a      	str	r2, [r3, #0]
+			| (1U << DMA_CCR_PSIZE_Pos) | (1U << DMA_CCR_MSIZE_Pos);
+	DMA1_Channel1->CCR |= DMA_CCR_EN;
+ 800056a:	4b3d      	ldr	r3, [pc, #244]	@ (8000660 <AdcTemperatureInit+0x134>)
+ 800056c:	681a      	ldr	r2, [r3, #0]
+ 800056e:	4b3c      	ldr	r3, [pc, #240]	@ (8000660 <AdcTemperatureInit+0x134>)
+ 8000570:	2101      	movs	r1, #1
+ 8000572:	430a      	orrs	r2, r1
+ 8000574:	601a      	str	r2, [r3, #0]
+
+	NVIC_SetPriority(DMA1_Channel1_IRQn, 2);
+ 8000576:	2102      	movs	r1, #2
+ 8000578:	2009      	movs	r0, #9
+ 800057a:	f7ff ff53 	bl	8000424 <__NVIC_SetPriority>
+	NVIC_EnableIRQ(DMA1_Channel1_IRQn);
+ 800057e:	2009      	movs	r0, #9
+ 8000580:	f7ff ff36 	bl	80003f0 <__NVIC_EnableIRQ>
+
+	// ---------- ADC1: voltage regulator ve calibration ----------
+	ADC1->CR = ADC_CR_ADVREGEN;
+ 8000584:	4b3a      	ldr	r3, [pc, #232]	@ (8000670 <AdcTemperatureInit+0x144>)
+ 8000586:	2280      	movs	r2, #128	@ 0x80
+ 8000588:	0552      	lsls	r2, r2, #21
+ 800058a:	609a      	str	r2, [r3, #8]
+	DelayMs(2); // regulator'un oturmasi icin bekle (en az 20 us gerekli)
+ 800058c:	2002      	movs	r0, #2
+ 800058e:	f000 fd53 	bl	8001038 <DelayMs>
+
+	ADC1->CR |= ADC_CR_ADCAL;
+ 8000592:	4b37      	ldr	r3, [pc, #220]	@ (8000670 <AdcTemperatureInit+0x144>)
+ 8000594:	689a      	ldr	r2, [r3, #8]
+ 8000596:	4b36      	ldr	r3, [pc, #216]	@ (8000670 <AdcTemperatureInit+0x144>)
+ 8000598:	2180      	movs	r1, #128	@ 0x80
+ 800059a:	0609      	lsls	r1, r1, #24
+ 800059c:	430a      	orrs	r2, r1
+ 800059e:	609a      	str	r2, [r3, #8]
+	while (ADC1->CR & ADC_CR_ADCAL) {
+ 80005a0:	46c0      	nop			@ (mov r8, r8)
+ 80005a2:	4b33      	ldr	r3, [pc, #204]	@ (8000670 <AdcTemperatureInit+0x144>)
+ 80005a4:	689b      	ldr	r3, [r3, #8]
+ 80005a6:	2b00      	cmp	r3, #0
+ 80005a8:	dbfb      	blt.n	80005a2 <AdcTemperatureInit+0x76>
+		// calibration bitince donanim bu biti kendisi siler
 	}
 
+	// dahili sicaklik sensoru ve VREFINT yolunu ac
+	ADC1_COMMON->CCR |= ADC_CCR_TSEN | ADC_CCR_VREFEN;
+ 80005aa:	4b32      	ldr	r3, [pc, #200]	@ (8000674 <AdcTemperatureInit+0x148>)
+ 80005ac:	681a      	ldr	r2, [r3, #0]
+ 80005ae:	4b31      	ldr	r3, [pc, #196]	@ (8000674 <AdcTemperatureInit+0x148>)
+ 80005b0:	21c0      	movs	r1, #192	@ 0xc0
+ 80005b2:	0409      	lsls	r1, r1, #16
+ 80005b4:	430a      	orrs	r2, r1
+ 80005b6:	601a      	str	r2, [r3, #0]
+	DelayMs(1); // sensor start-up suresi
+ 80005b8:	2001      	movs	r0, #1
+ 80005ba:	f000 fd3d 	bl	8001038 <DelayMs>
+
+	// sampling time = 160.5 cycle (dahili kanallar icin uzun olmali)
+	ADC1->SMPR = 7U;
+ 80005be:	4b2c      	ldr	r3, [pc, #176]	@ (8000670 <AdcTemperatureInit+0x144>)
+ 80005c0:	2207      	movs	r2, #7
+ 80005c2:	615a      	str	r2, [r3, #20]
+
+	// taranacak kanallar: CH12 ve CH13
+	ADC1->CHSELR = (1U << ADC_CHANNEL_TEMPERATURE) | (1U << ADC_CHANNEL_VREFINT);
+ 80005c4:	4b2a      	ldr	r3, [pc, #168]	@ (8000670 <AdcTemperatureInit+0x144>)
+ 80005c6:	22c0      	movs	r2, #192	@ 0xc0
+ 80005c8:	0192      	lsls	r2, r2, #6
+ 80005ca:	629a      	str	r2, [r3, #40]	@ 0x28
+
+	// 16x oversampling, toplami 4 bit saga kaydir (tekrar 12 bit olsun)
+	ADC1->CFGR2 = ADC_CFGR2_OVSE | (3U << ADC_CFGR2_OVSR_Pos) | (4U << ADC_CFGR2_OVSS_Pos);
+ 80005cc:	4b28      	ldr	r3, [pc, #160]	@ (8000670 <AdcTemperatureInit+0x144>)
+ 80005ce:	228d      	movs	r2, #141	@ 0x8d
+ 80005d0:	611a      	str	r2, [r3, #16]
+
+	// DMA acik + circular, trigger = TIM1_TRGO2 (EXTSEL = 0), rising edge
+	ADC1->CFGR1 = ADC_CFGR1_DMAEN | ADC_CFGR1_DMACFG | (0U << ADC_CFGR1_EXTSEL_Pos)
+ 80005d2:	4b27      	ldr	r3, [pc, #156]	@ (8000670 <AdcTemperatureInit+0x144>)
+ 80005d4:	4a28      	ldr	r2, [pc, #160]	@ (8000678 <AdcTemperatureInit+0x14c>)
+ 80005d6:	60da      	str	r2, [r3, #12]
+			| (1U << ADC_CFGR1_EXTEN_Pos);
+
+	// ADC'yi enable et ve hazir olmasini bekle
+	ADC1->ISR = ADC_ISR_ADRDY;
+ 80005d8:	4b25      	ldr	r3, [pc, #148]	@ (8000670 <AdcTemperatureInit+0x144>)
+ 80005da:	2201      	movs	r2, #1
+ 80005dc:	601a      	str	r2, [r3, #0]
+	ADC1->CR |= ADC_CR_ADEN;
+ 80005de:	4b24      	ldr	r3, [pc, #144]	@ (8000670 <AdcTemperatureInit+0x144>)
+ 80005e0:	689a      	ldr	r2, [r3, #8]
+ 80005e2:	4b23      	ldr	r3, [pc, #140]	@ (8000670 <AdcTemperatureInit+0x144>)
+ 80005e4:	2101      	movs	r1, #1
+ 80005e6:	430a      	orrs	r2, r1
+ 80005e8:	609a      	str	r2, [r3, #8]
+	while (!(ADC1->ISR & ADC_ISR_ADRDY)) {
+ 80005ea:	46c0      	nop			@ (mov r8, r8)
+ 80005ec:	4b20      	ldr	r3, [pc, #128]	@ (8000670 <AdcTemperatureInit+0x144>)
+ 80005ee:	681b      	ldr	r3, [r3, #0]
+ 80005f0:	2201      	movs	r2, #1
+ 80005f2:	4013      	ands	r3, r2
+ 80005f4:	d0fa      	beq.n	80005ec <AdcTemperatureInit+0xc0>
+	}
+
+	// hardware trigger'da ADSTART donusumu hemen baslatmaz, trigger'i hazir (armed) hale getirir
+	ADC1->CR |= ADC_CR_ADSTART;
+ 80005f6:	4b1e      	ldr	r3, [pc, #120]	@ (8000670 <AdcTemperatureInit+0x144>)
+ 80005f8:	689a      	ldr	r2, [r3, #8]
+ 80005fa:	4b1d      	ldr	r3, [pc, #116]	@ (8000670 <AdcTemperatureInit+0x144>)
+ 80005fc:	2104      	movs	r1, #4
+ 80005fe:	430a      	orrs	r2, r1
+ 8000600:	609a      	str	r2, [r3, #8]
+
+	// ---------- TIM1: periyodik trigger kaynagi ----------
+	TIM1->PSC = (SystemCoreClock / 10000U) - 1U; // 10 kHz counter
+ 8000602:	4b1e      	ldr	r3, [pc, #120]	@ (800067c <AdcTemperatureInit+0x150>)
+ 8000604:	681b      	ldr	r3, [r3, #0]
+ 8000606:	491e      	ldr	r1, [pc, #120]	@ (8000680 <AdcTemperatureInit+0x154>)
+ 8000608:	0018      	movs	r0, r3
+ 800060a:	f7ff fd7b 	bl	8000104 <__udivsi3>
+ 800060e:	0003      	movs	r3, r0
+ 8000610:	001a      	movs	r2, r3
+ 8000612:	4b1c      	ldr	r3, [pc, #112]	@ (8000684 <AdcTemperatureInit+0x158>)
+ 8000614:	3a01      	subs	r2, #1
+ 8000616:	629a      	str	r2, [r3, #40]	@ 0x28
+	TIM1->ARR = (10000U / (uint32_t) sampleFrequencyHz) - 1U;
+ 8000618:	687b      	ldr	r3, [r7, #4]
+ 800061a:	0019      	movs	r1, r3
+ 800061c:	4818      	ldr	r0, [pc, #96]	@ (8000680 <AdcTemperatureInit+0x154>)
+ 800061e:	f7ff fd71 	bl	8000104 <__udivsi3>
+ 8000622:	0003      	movs	r3, r0
+ 8000624:	001a      	movs	r2, r3
+ 8000626:	4b17      	ldr	r3, [pc, #92]	@ (8000684 <AdcTemperatureInit+0x158>)
+ 8000628:	3a01      	subs	r2, #1
+ 800062a:	62da      	str	r2, [r3, #44]	@ 0x2c
+
+	// MMS2 = 0b0010 -> update event TRGO2 olarak cikar
+	TIM1->CR2 = (TIM1->CR2 & ~TIM_CR2_MMS2) | (2U << TIM_CR2_MMS2_Pos);
+ 800062c:	4b15      	ldr	r3, [pc, #84]	@ (8000684 <AdcTemperatureInit+0x158>)
+ 800062e:	685b      	ldr	r3, [r3, #4]
+ 8000630:	4a15      	ldr	r2, [pc, #84]	@ (8000688 <AdcTemperatureInit+0x15c>)
+ 8000632:	401a      	ands	r2, r3
+ 8000634:	4b13      	ldr	r3, [pc, #76]	@ (8000684 <AdcTemperatureInit+0x158>)
+ 8000636:	2180      	movs	r1, #128	@ 0x80
+ 8000638:	0389      	lsls	r1, r1, #14
+ 800063a:	430a      	orrs	r2, r1
+ 800063c:	605a      	str	r2, [r3, #4]
+	TIM1->EGR = TIM_EGR_UG;
+ 800063e:	4b11      	ldr	r3, [pc, #68]	@ (8000684 <AdcTemperatureInit+0x158>)
+ 8000640:	2201      	movs	r2, #1
+ 8000642:	615a      	str	r2, [r3, #20]
+	TIM1->CR1 = TIM_CR1_CEN;
+ 8000644:	4b0f      	ldr	r3, [pc, #60]	@ (8000684 <AdcTemperatureInit+0x158>)
+ 8000646:	2201      	movs	r2, #1
+ 8000648:	601a      	str	r2, [r3, #0]
 }
- 80004e2:	46c0      	nop			@ (mov r8, r8)
- 80004e4:	46bd      	mov	sp, r7
- 80004e6:	b002      	add	sp, #8
- 80004e8:	bd80      	pop	{r7, pc}
- 80004ea:	46c0      	nop			@ (mov r8, r8)
+ 800064a:	46c0      	nop			@ (mov r8, r8)
+ 800064c:	46bd      	mov	sp, r7
+ 800064e:	b002      	add	sp, #8
+ 8000650:	bd80      	pop	{r7, pc}
+ 8000652:	46c0      	nop			@ (mov r8, r8)
+ 8000654:	40021000 	.word	0x40021000
+ 8000658:	00100800 	.word	0x00100800
+ 800065c:	40020800 	.word	0x40020800
+ 8000660:	40020008 	.word	0x40020008
+ 8000664:	40012440 	.word	0x40012440
+ 8000668:	20000020 	.word	0x20000020
+ 800066c:	000005a2 	.word	0x000005a2
+ 8000670:	40012400 	.word	0x40012400
+ 8000674:	40012708 	.word	0x40012708
+ 8000678:	00000403 	.word	0x00000403
+ 800067c:	20000000 	.word	0x20000000
+ 8000680:	00002710 	.word	0x00002710
+ 8000684:	40012c00 	.word	0x40012c00
+ 8000688:	ff0fffff 	.word	0xff0fffff
 
-080004ec <SegmentController>:
-#define DIGIT_4 5 // PA5 CONNECTED digit en soldaki en buyuk
+0800068c <AdcSampleCountGet>:
 
-#define DIGIT_OPEN 1
-#define DIGIT_CLOSE 0
+uint32_t AdcSampleCountGet(void) {
+ 800068c:	b580      	push	{r7, lr}
+ 800068e:	af00      	add	r7, sp, #0
 
-void SegmentController(char segment) {
- 80004ec:	b580      	push	{r7, lr}
- 80004ee:	b082      	sub	sp, #8
- 80004f0:	af00      	add	r7, sp, #0
- 80004f2:	0002      	movs	r2, r0
- 80004f4:	1dfb      	adds	r3, r7, #7
- 80004f6:	701a      	strb	r2, [r3, #0]
+	return adcSampleCount;
+ 8000690:	4b02      	ldr	r3, [pc, #8]	@ (800069c <AdcSampleCountGet+0x10>)
+ 8000692:	681b      	ldr	r3, [r3, #0]
+}
+ 8000694:	0018      	movs	r0, r3
+ 8000696:	46bd      	mov	sp, r7
+ 8000698:	bd80      	pop	{r7, pc}
+ 800069a:	46c0      	nop			@ (mov r8, r8)
+ 800069c:	20000024 	.word	0x20000024
+
+080006a0 <VddaMilliVoltGet>:
+
+int VddaMilliVoltGet(void) {
+ 80006a0:	b580      	push	{r7, lr}
+ 80006a2:	b082      	sub	sp, #8
+ 80006a4:	af00      	add	r7, sp, #0
+
+	uint32_t vrefintRaw = adcResultBuffer[1];
+ 80006a6:	4b0b      	ldr	r3, [pc, #44]	@ (80006d4 <VddaMilliVoltGet+0x34>)
+ 80006a8:	885b      	ldrh	r3, [r3, #2]
+ 80006aa:	b29b      	uxth	r3, r3
+ 80006ac:	607b      	str	r3, [r7, #4]
+
+	if (vrefintRaw == 0U) {
+ 80006ae:	687b      	ldr	r3, [r7, #4]
+ 80006b0:	2b00      	cmp	r3, #0
+ 80006b2:	d101      	bne.n	80006b8 <VddaMilliVoltGet+0x18>
+		return 0;
+ 80006b4:	2300      	movs	r3, #0
+ 80006b6:	e009      	b.n	80006cc <VddaMilliVoltGet+0x2c>
+	}
+
+	// VREFINT sabit oldugu icin, ham degerin kucuk olmasi VDDA'nin buyuk oldugunu gosterir
+	return (int) ((CALIBRATION_VDDA_MILLIVOLT * (uint32_t) (*VREFINT_CAL_ADDRESS)) / vrefintRaw);
+ 80006b8:	4b07      	ldr	r3, [pc, #28]	@ (80006d8 <VddaMilliVoltGet+0x38>)
+ 80006ba:	881b      	ldrh	r3, [r3, #0]
+ 80006bc:	001a      	movs	r2, r3
+ 80006be:	4b07      	ldr	r3, [pc, #28]	@ (80006dc <VddaMilliVoltGet+0x3c>)
+ 80006c0:	4353      	muls	r3, r2
+ 80006c2:	6879      	ldr	r1, [r7, #4]
+ 80006c4:	0018      	movs	r0, r3
+ 80006c6:	f7ff fd1d 	bl	8000104 <__udivsi3>
+ 80006ca:	0003      	movs	r3, r0
+}
+ 80006cc:	0018      	movs	r0, r3
+ 80006ce:	46bd      	mov	sp, r7
+ 80006d0:	b002      	add	sp, #8
+ 80006d2:	bd80      	pop	{r7, pc}
+ 80006d4:	20000020 	.word	0x20000020
+ 80006d8:	1fff75aa 	.word	0x1fff75aa
+ 80006dc:	00000bb8 	.word	0x00000bb8
+
+080006e0 <TemperatureDeciCelsiusGet>:
+
+int TemperatureDeciCelsiusGet(void) {
+ 80006e0:	b580      	push	{r7, lr}
+ 80006e2:	b084      	sub	sp, #16
+ 80006e4:	af00      	add	r7, sp, #0
+
+	int vddaMilliVolt = VddaMilliVoltGet();
+ 80006e6:	f7ff ffdb 	bl	80006a0 <VddaMilliVoltGet>
+ 80006ea:	0003      	movs	r3, r0
+ 80006ec:	60fb      	str	r3, [r7, #12]
+	int calibration30Raw = *TEMPERATURE_CAL1_ADDRESS;
+ 80006ee:	4b19      	ldr	r3, [pc, #100]	@ (8000754 <TemperatureDeciCelsiusGet+0x74>)
+ 80006f0:	881b      	ldrh	r3, [r3, #0]
+ 80006f2:	60bb      	str	r3, [r7, #8]
+	int calibration130Raw = *TEMPERATURE_CAL2_ADDRESS;
+ 80006f4:	4b18      	ldr	r3, [pc, #96]	@ (8000758 <TemperatureDeciCelsiusGet+0x78>)
+ 80006f6:	881b      	ldrh	r3, [r3, #0]
+ 80006f8:	607b      	str	r3, [r7, #4]
+
+	if (vddaMilliVolt == 0 || calibration130Raw == calibration30Raw) {
+ 80006fa:	68fb      	ldr	r3, [r7, #12]
+ 80006fc:	2b00      	cmp	r3, #0
+ 80006fe:	d003      	beq.n	8000708 <TemperatureDeciCelsiusGet+0x28>
+ 8000700:	687a      	ldr	r2, [r7, #4]
+ 8000702:	68bb      	ldr	r3, [r7, #8]
+ 8000704:	429a      	cmp	r2, r3
+ 8000706:	d101      	bne.n	800070c <TemperatureDeciCelsiusGet+0x2c>
+		return 0;
+ 8000708:	2300      	movs	r3, #0
+ 800070a:	e01e      	b.n	800074a <TemperatureDeciCelsiusGet+0x6a>
+	}
+
+	// ham degeri, calibration'in alindigi 3.0 V referansina cevir
+	int temperatureRaw = ((int) adcResultBuffer[0] * vddaMilliVolt) / CALIBRATION_VDDA_MILLIVOLT;
+ 800070c:	4b13      	ldr	r3, [pc, #76]	@ (800075c <TemperatureDeciCelsiusGet+0x7c>)
+ 800070e:	881b      	ldrh	r3, [r3, #0]
+ 8000710:	b29b      	uxth	r3, r3
+ 8000712:	001a      	movs	r2, r3
+ 8000714:	68fb      	ldr	r3, [r7, #12]
+ 8000716:	4353      	muls	r3, r2
+ 8000718:	4911      	ldr	r1, [pc, #68]	@ (8000760 <TemperatureDeciCelsiusGet+0x80>)
+ 800071a:	0018      	movs	r0, r3
+ 800071c:	f7ff fd7c 	bl	8000218 <__divsi3>
+ 8000720:	0003      	movs	r3, r0
+ 8000722:	603b      	str	r3, [r7, #0]
+
+	// 30 derece + iki nokta arasinda lineer interpolasyon (sonuc 0.1 derece cinsinden)
+	return 300 + (1000 * (temperatureRaw - calibration30Raw)) / (calibration130Raw - calibration30Raw);
+ 8000724:	683a      	ldr	r2, [r7, #0]
+ 8000726:	68bb      	ldr	r3, [r7, #8]
+ 8000728:	1ad2      	subs	r2, r2, r3
+ 800072a:	0013      	movs	r3, r2
+ 800072c:	015b      	lsls	r3, r3, #5
+ 800072e:	1a9b      	subs	r3, r3, r2
+ 8000730:	009b      	lsls	r3, r3, #2
+ 8000732:	189b      	adds	r3, r3, r2
+ 8000734:	00db      	lsls	r3, r3, #3
+ 8000736:	0018      	movs	r0, r3
+ 8000738:	687a      	ldr	r2, [r7, #4]
+ 800073a:	68bb      	ldr	r3, [r7, #8]
+ 800073c:	1ad3      	subs	r3, r2, r3
+ 800073e:	0019      	movs	r1, r3
+ 8000740:	f7ff fd6a 	bl	8000218 <__divsi3>
+ 8000744:	0003      	movs	r3, r0
+ 8000746:	332d      	adds	r3, #45	@ 0x2d
+ 8000748:	33ff      	adds	r3, #255	@ 0xff
+}
+ 800074a:	0018      	movs	r0, r3
+ 800074c:	46bd      	mov	sp, r7
+ 800074e:	b004      	add	sp, #16
+ 8000750:	bd80      	pop	{r7, pc}
+ 8000752:	46c0      	nop			@ (mov r8, r8)
+ 8000754:	1fff75a8 	.word	0x1fff75a8
+ 8000758:	1fff75ca 	.word	0x1fff75ca
+ 800075c:	20000020 	.word	0x20000020
+ 8000760:	00000bb8 	.word	0x00000bb8
+
+08000764 <__NVIC_EnableIRQ>:
+{
+ 8000764:	b580      	push	{r7, lr}
+ 8000766:	b082      	sub	sp, #8
+ 8000768:	af00      	add	r7, sp, #0
+ 800076a:	0002      	movs	r2, r0
+ 800076c:	1dfb      	adds	r3, r7, #7
+ 800076e:	701a      	strb	r2, [r3, #0]
+  if ((int32_t)(IRQn) >= 0)
+ 8000770:	1dfb      	adds	r3, r7, #7
+ 8000772:	781b      	ldrb	r3, [r3, #0]
+ 8000774:	2b7f      	cmp	r3, #127	@ 0x7f
+ 8000776:	d809      	bhi.n	800078c <__NVIC_EnableIRQ+0x28>
+    NVIC->ISER[0U] = (uint32_t)(1UL << (((uint32_t)IRQn) & 0x1FUL));
+ 8000778:	1dfb      	adds	r3, r7, #7
+ 800077a:	781b      	ldrb	r3, [r3, #0]
+ 800077c:	001a      	movs	r2, r3
+ 800077e:	231f      	movs	r3, #31
+ 8000780:	401a      	ands	r2, r3
+ 8000782:	4b04      	ldr	r3, [pc, #16]	@ (8000794 <__NVIC_EnableIRQ+0x30>)
+ 8000784:	2101      	movs	r1, #1
+ 8000786:	4091      	lsls	r1, r2
+ 8000788:	000a      	movs	r2, r1
+ 800078a:	601a      	str	r2, [r3, #0]
+}
+ 800078c:	46c0      	nop			@ (mov r8, r8)
+ 800078e:	46bd      	mov	sp, r7
+ 8000790:	b002      	add	sp, #8
+ 8000792:	bd80      	pop	{r7, pc}
+ 8000794:	e000e100 	.word	0xe000e100
+
+08000798 <__NVIC_SetPriority>:
+{
+ 8000798:	b590      	push	{r4, r7, lr}
+ 800079a:	b083      	sub	sp, #12
+ 800079c:	af00      	add	r7, sp, #0
+ 800079e:	0002      	movs	r2, r0
+ 80007a0:	6039      	str	r1, [r7, #0]
+ 80007a2:	1dfb      	adds	r3, r7, #7
+ 80007a4:	701a      	strb	r2, [r3, #0]
+  if ((int32_t)(IRQn) >= 0)
+ 80007a6:	1dfb      	adds	r3, r7, #7
+ 80007a8:	781b      	ldrb	r3, [r3, #0]
+ 80007aa:	2b7f      	cmp	r3, #127	@ 0x7f
+ 80007ac:	d828      	bhi.n	8000800 <__NVIC_SetPriority+0x68>
+    NVIC->IP[_IP_IDX(IRQn)]  = ((uint32_t)(NVIC->IP[_IP_IDX(IRQn)]  & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 80007ae:	4a2f      	ldr	r2, [pc, #188]	@ (800086c <__NVIC_SetPriority+0xd4>)
+ 80007b0:	1dfb      	adds	r3, r7, #7
+ 80007b2:	781b      	ldrb	r3, [r3, #0]
+ 80007b4:	b25b      	sxtb	r3, r3
+ 80007b6:	089b      	lsrs	r3, r3, #2
+ 80007b8:	33c0      	adds	r3, #192	@ 0xc0
+ 80007ba:	009b      	lsls	r3, r3, #2
+ 80007bc:	589b      	ldr	r3, [r3, r2]
+ 80007be:	1dfa      	adds	r2, r7, #7
+ 80007c0:	7812      	ldrb	r2, [r2, #0]
+ 80007c2:	0011      	movs	r1, r2
+ 80007c4:	2203      	movs	r2, #3
+ 80007c6:	400a      	ands	r2, r1
+ 80007c8:	00d2      	lsls	r2, r2, #3
+ 80007ca:	21ff      	movs	r1, #255	@ 0xff
+ 80007cc:	4091      	lsls	r1, r2
+ 80007ce:	000a      	movs	r2, r1
+ 80007d0:	43d2      	mvns	r2, r2
+ 80007d2:	401a      	ands	r2, r3
+ 80007d4:	0011      	movs	r1, r2
+       (((priority << (8U - __NVIC_PRIO_BITS)) & (uint32_t)0xFFUL) << _BIT_SHIFT(IRQn)));
+ 80007d6:	683b      	ldr	r3, [r7, #0]
+ 80007d8:	019b      	lsls	r3, r3, #6
+ 80007da:	22ff      	movs	r2, #255	@ 0xff
+ 80007dc:	401a      	ands	r2, r3
+ 80007de:	1dfb      	adds	r3, r7, #7
+ 80007e0:	781b      	ldrb	r3, [r3, #0]
+ 80007e2:	0018      	movs	r0, r3
+ 80007e4:	2303      	movs	r3, #3
+ 80007e6:	4003      	ands	r3, r0
+ 80007e8:	00db      	lsls	r3, r3, #3
+ 80007ea:	409a      	lsls	r2, r3
+    NVIC->IP[_IP_IDX(IRQn)]  = ((uint32_t)(NVIC->IP[_IP_IDX(IRQn)]  & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 80007ec:	481f      	ldr	r0, [pc, #124]	@ (800086c <__NVIC_SetPriority+0xd4>)
+ 80007ee:	1dfb      	adds	r3, r7, #7
+ 80007f0:	781b      	ldrb	r3, [r3, #0]
+ 80007f2:	b25b      	sxtb	r3, r3
+ 80007f4:	089b      	lsrs	r3, r3, #2
+ 80007f6:	430a      	orrs	r2, r1
+ 80007f8:	33c0      	adds	r3, #192	@ 0xc0
+ 80007fa:	009b      	lsls	r3, r3, #2
+ 80007fc:	501a      	str	r2, [r3, r0]
+}
+ 80007fe:	e031      	b.n	8000864 <__NVIC_SetPriority+0xcc>
+    SCB->SHP[_SHP_IDX(IRQn)] = ((uint32_t)(SCB->SHP[_SHP_IDX(IRQn)] & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 8000800:	4a1b      	ldr	r2, [pc, #108]	@ (8000870 <__NVIC_SetPriority+0xd8>)
+ 8000802:	1dfb      	adds	r3, r7, #7
+ 8000804:	781b      	ldrb	r3, [r3, #0]
+ 8000806:	0019      	movs	r1, r3
+ 8000808:	230f      	movs	r3, #15
+ 800080a:	400b      	ands	r3, r1
+ 800080c:	3b08      	subs	r3, #8
+ 800080e:	089b      	lsrs	r3, r3, #2
+ 8000810:	3306      	adds	r3, #6
+ 8000812:	009b      	lsls	r3, r3, #2
+ 8000814:	18d3      	adds	r3, r2, r3
+ 8000816:	3304      	adds	r3, #4
+ 8000818:	681b      	ldr	r3, [r3, #0]
+ 800081a:	1dfa      	adds	r2, r7, #7
+ 800081c:	7812      	ldrb	r2, [r2, #0]
+ 800081e:	0011      	movs	r1, r2
+ 8000820:	2203      	movs	r2, #3
+ 8000822:	400a      	ands	r2, r1
+ 8000824:	00d2      	lsls	r2, r2, #3
+ 8000826:	21ff      	movs	r1, #255	@ 0xff
+ 8000828:	4091      	lsls	r1, r2
+ 800082a:	000a      	movs	r2, r1
+ 800082c:	43d2      	mvns	r2, r2
+ 800082e:	401a      	ands	r2, r3
+ 8000830:	0011      	movs	r1, r2
+       (((priority << (8U - __NVIC_PRIO_BITS)) & (uint32_t)0xFFUL) << _BIT_SHIFT(IRQn)));
+ 8000832:	683b      	ldr	r3, [r7, #0]
+ 8000834:	019b      	lsls	r3, r3, #6
+ 8000836:	22ff      	movs	r2, #255	@ 0xff
+ 8000838:	401a      	ands	r2, r3
+ 800083a:	1dfb      	adds	r3, r7, #7
+ 800083c:	781b      	ldrb	r3, [r3, #0]
+ 800083e:	0018      	movs	r0, r3
+ 8000840:	2303      	movs	r3, #3
+ 8000842:	4003      	ands	r3, r0
+ 8000844:	00db      	lsls	r3, r3, #3
+ 8000846:	409a      	lsls	r2, r3
+    SCB->SHP[_SHP_IDX(IRQn)] = ((uint32_t)(SCB->SHP[_SHP_IDX(IRQn)] & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 8000848:	4809      	ldr	r0, [pc, #36]	@ (8000870 <__NVIC_SetPriority+0xd8>)
+ 800084a:	1dfb      	adds	r3, r7, #7
+ 800084c:	781b      	ldrb	r3, [r3, #0]
+ 800084e:	001c      	movs	r4, r3
+ 8000850:	230f      	movs	r3, #15
+ 8000852:	4023      	ands	r3, r4
+ 8000854:	3b08      	subs	r3, #8
+ 8000856:	089b      	lsrs	r3, r3, #2
+ 8000858:	430a      	orrs	r2, r1
+ 800085a:	3306      	adds	r3, #6
+ 800085c:	009b      	lsls	r3, r3, #2
+ 800085e:	18c3      	adds	r3, r0, r3
+ 8000860:	3304      	adds	r3, #4
+ 8000862:	601a      	str	r2, [r3, #0]
+}
+ 8000864:	46c0      	nop			@ (mov r8, r8)
+ 8000866:	46bd      	mov	sp, r7
+ 8000868:	b003      	add	sp, #12
+ 800086a:	bd90      	pop	{r4, r7, pc}
+ 800086c:	e000e100 	.word	0xe000e100
+ 8000870:	e000ed00 	.word	0xe000ed00
+
+08000874 <EXTI0_1_IRQHandler>:
+#define BUTTON_DEBOUNCE_MS 50U
+
+static volatile int buttonPressedFlag = 0;
+static volatile uint32_t buttonLastPressMillis = 0;
+
+void EXTI0_1_IRQHandler(void) {
+ 8000874:	b580      	push	{r7, lr}
+ 8000876:	b082      	sub	sp, #8
+ 8000878:	af00      	add	r7, sp, #0
+
+	// G0'da falling ve rising pending flag'leri ayri, temizlemek icin 1 yazilir
+	if (EXTI->FPR1 & EXTI_FPR1_FPIF0) {
+ 800087a:	4b0e      	ldr	r3, [pc, #56]	@ (80008b4 <EXTI0_1_IRQHandler+0x40>)
+ 800087c:	691b      	ldr	r3, [r3, #16]
+ 800087e:	2201      	movs	r2, #1
+ 8000880:	4013      	ands	r3, r2
+ 8000882:	d012      	beq.n	80008aa <EXTI0_1_IRQHandler+0x36>
+
+		EXTI->FPR1 = EXTI_FPR1_FPIF0;
+ 8000884:	4b0b      	ldr	r3, [pc, #44]	@ (80008b4 <EXTI0_1_IRQHandler+0x40>)
+ 8000886:	2201      	movs	r2, #1
+ 8000888:	611a      	str	r2, [r3, #16]
+
+		// debounce: son kabul edilen basistan 50 ms gecmediyse yok say
+		uint32_t nowMillis = MillisGet();
+ 800088a:	f000 fbcb 	bl	8001024 <MillisGet>
+ 800088e:	0003      	movs	r3, r0
+ 8000890:	607b      	str	r3, [r7, #4]
+
+		if ((nowMillis - buttonLastPressMillis) >= BUTTON_DEBOUNCE_MS) {
+ 8000892:	4b09      	ldr	r3, [pc, #36]	@ (80008b8 <EXTI0_1_IRQHandler+0x44>)
+ 8000894:	681b      	ldr	r3, [r3, #0]
+ 8000896:	687a      	ldr	r2, [r7, #4]
+ 8000898:	1ad3      	subs	r3, r2, r3
+ 800089a:	2b31      	cmp	r3, #49	@ 0x31
+ 800089c:	d905      	bls.n	80008aa <EXTI0_1_IRQHandler+0x36>
+			buttonLastPressMillis = nowMillis;
+ 800089e:	4b06      	ldr	r3, [pc, #24]	@ (80008b8 <EXTI0_1_IRQHandler+0x44>)
+ 80008a0:	687a      	ldr	r2, [r7, #4]
+ 80008a2:	601a      	str	r2, [r3, #0]
+			buttonPressedFlag = 1;
+ 80008a4:	4b05      	ldr	r3, [pc, #20]	@ (80008bc <EXTI0_1_IRQHandler+0x48>)
+ 80008a6:	2201      	movs	r2, #1
+ 80008a8:	601a      	str	r2, [r3, #0]
+		}
+	}
+}
+ 80008aa:	46c0      	nop			@ (mov r8, r8)
+ 80008ac:	46bd      	mov	sp, r7
+ 80008ae:	b002      	add	sp, #8
+ 80008b0:	bd80      	pop	{r7, pc}
+ 80008b2:	46c0      	nop			@ (mov r8, r8)
+ 80008b4:	40021800 	.word	0x40021800
+ 80008b8:	2000002c 	.word	0x2000002c
+ 80008bc:	20000028 	.word	0x20000028
+
+080008c0 <ButtonInit>:
+
+void ButtonInit(void) {
+ 80008c0:	b580      	push	{r7, lr}
+ 80008c2:	af00      	add	r7, sp, #0
 
 	/* Enable GPIOB clock */
 	RCC->IOPENR |= (1U << 1);
- 80004f8:	4b19      	ldr	r3, [pc, #100]	@ (8000560 <SegmentController+0x74>)
- 80004fa:	6b5a      	ldr	r2, [r3, #52]	@ 0x34
- 80004fc:	4b18      	ldr	r3, [pc, #96]	@ (8000560 <SegmentController+0x74>)
- 80004fe:	2102      	movs	r1, #2
- 8000500:	430a      	orrs	r2, r1
- 8000502:	635a      	str	r2, [r3, #52]	@ 0x34
+ 80008c4:	4b1d      	ldr	r3, [pc, #116]	@ (800093c <ButtonInit+0x7c>)
+ 80008c6:	6b5a      	ldr	r2, [r3, #52]	@ 0x34
+ 80008c8:	4b1c      	ldr	r3, [pc, #112]	@ (800093c <ButtonInit+0x7c>)
+ 80008ca:	2102      	movs	r1, #2
+ 80008cc:	430a      	orrs	r2, r1
+ 80008ce:	635a      	str	r2, [r3, #52]	@ 0x34
 
-	switch (segment) {
- 8000504:	1dfb      	adds	r3, r7, #7
- 8000506:	781b      	ldrb	r3, [r3, #0]
- 8000508:	3b2e      	subs	r3, #46	@ 0x2e
- 800050a:	2b19      	cmp	r3, #25
- 800050c:	d824      	bhi.n	8000558 <SegmentController+0x6c>
- 800050e:	009a      	lsls	r2, r3, #2
- 8000510:	4b14      	ldr	r3, [pc, #80]	@ (8000564 <SegmentController+0x78>)
- 8000512:	18d3      	adds	r3, r2, r3
- 8000514:	681b      	ldr	r3, [r3, #0]
- 8000516:	469f      	mov	pc, r3
+	// SETUP PB0 AS input
+	GPIOB->MODER &= ~(3U << 2 * BUTTON_PIN_NUMBER);
+ 80008d0:	4b1b      	ldr	r3, [pc, #108]	@ (8000940 <ButtonInit+0x80>)
+ 80008d2:	681a      	ldr	r2, [r3, #0]
+ 80008d4:	4b1a      	ldr	r3, [pc, #104]	@ (8000940 <ButtonInit+0x80>)
+ 80008d6:	2103      	movs	r1, #3
+ 80008d8:	438a      	bics	r2, r1
+ 80008da:	601a      	str	r2, [r3, #0]
 
-	case 'A':
-		SegmentOpener(SEGMENT_A_PIN_NUMBER);
- 8000518:	2001      	movs	r0, #1
- 800051a:	f000 f825 	bl	8000568 <SegmentOpener>
-		break;
- 800051e:	e01b      	b.n	8000558 <SegmentController+0x6c>
-	case 'B':
-		SegmentOpener(SEGMENT_B_PIN_NUMBER);
- 8000520:	2002      	movs	r0, #2
- 8000522:	f000 f821 	bl	8000568 <SegmentOpener>
-		break;
- 8000526:	e017      	b.n	8000558 <SegmentController+0x6c>
-	case 'C':
-		SegmentOpener(SEGMENT_C_PIN_NUMBER);
- 8000528:	2003      	movs	r0, #3
- 800052a:	f000 f81d 	bl	8000568 <SegmentOpener>
-		break;
- 800052e:	e013      	b.n	8000558 <SegmentController+0x6c>
-	case 'D':
-		SegmentOpener(SEGMENT_D_PIN_NUMBER);
- 8000530:	2004      	movs	r0, #4
- 8000532:	f000 f819 	bl	8000568 <SegmentOpener>
-		break;
- 8000536:	e00f      	b.n	8000558 <SegmentController+0x6c>
-	case 'E':
-		SegmentOpener(SEGMENT_E_PIN_NUMBER);
- 8000538:	2005      	movs	r0, #5
- 800053a:	f000 f815 	bl	8000568 <SegmentOpener>
-		break;
- 800053e:	e00b      	b.n	8000558 <SegmentController+0x6c>
-	case 'F':
-		SegmentOpener(SEGMENT_F_PIN_NUMBER);
- 8000540:	2006      	movs	r0, #6
- 8000542:	f000 f811 	bl	8000568 <SegmentOpener>
-		break;
- 8000546:	e007      	b.n	8000558 <SegmentController+0x6c>
-	case 'G':
-		SegmentOpener(SEGMENT_G_PIN_NUMBER);
- 8000548:	2007      	movs	r0, #7
- 800054a:	f000 f80d 	bl	8000568 <SegmentOpener>
-		break;
- 800054e:	e003      	b.n	8000558 <SegmentController+0x6c>
-	case '.':
-		SegmentOpener(SEGMENT_DOT_PIN_NUMBER);
- 8000550:	2008      	movs	r0, #8
- 8000552:	f000 f809 	bl	8000568 <SegmentOpener>
-		break;
- 8000556:	46c0      	nop			@ (mov r8, r8)
+	// internal pull-up (PUPDR = 01), basilmayinca HIGH, basinca GND'ye cekilir
+	GPIOB->PUPDR &= ~(3U << 2 * BUTTON_PIN_NUMBER);
+ 80008dc:	4b18      	ldr	r3, [pc, #96]	@ (8000940 <ButtonInit+0x80>)
+ 80008de:	68da      	ldr	r2, [r3, #12]
+ 80008e0:	4b17      	ldr	r3, [pc, #92]	@ (8000940 <ButtonInit+0x80>)
+ 80008e2:	2103      	movs	r1, #3
+ 80008e4:	438a      	bics	r2, r1
+ 80008e6:	60da      	str	r2, [r3, #12]
+	GPIOB->PUPDR |= (1U << 2 * BUTTON_PIN_NUMBER);
+ 80008e8:	4b15      	ldr	r3, [pc, #84]	@ (8000940 <ButtonInit+0x80>)
+ 80008ea:	68da      	ldr	r2, [r3, #12]
+ 80008ec:	4b14      	ldr	r3, [pc, #80]	@ (8000940 <ButtonInit+0x80>)
+ 80008ee:	2101      	movs	r1, #1
+ 80008f0:	430a      	orrs	r2, r1
+ 80008f2:	60da      	str	r2, [r3, #12]
 
+	// EXTI hat 0'i port B'ye bagla (port B = 1)
+	EXTI->EXTICR[0] &= ~EXTI_EXTICR1_EXTI0_Msk;
+ 80008f4:	4b13      	ldr	r3, [pc, #76]	@ (8000944 <ButtonInit+0x84>)
+ 80008f6:	6e1a      	ldr	r2, [r3, #96]	@ 0x60
+ 80008f8:	4b12      	ldr	r3, [pc, #72]	@ (8000944 <ButtonInit+0x84>)
+ 80008fa:	2107      	movs	r1, #7
+ 80008fc:	438a      	bics	r2, r1
+ 80008fe:	661a      	str	r2, [r3, #96]	@ 0x60
+	EXTI->EXTICR[0] |= (1U << EXTI_EXTICR1_EXTI0_Pos);
+ 8000900:	4b10      	ldr	r3, [pc, #64]	@ (8000944 <ButtonInit+0x84>)
+ 8000902:	6e1a      	ldr	r2, [r3, #96]	@ 0x60
+ 8000904:	4b0f      	ldr	r3, [pc, #60]	@ (8000944 <ButtonInit+0x84>)
+ 8000906:	2101      	movs	r1, #1
+ 8000908:	430a      	orrs	r2, r1
+ 800090a:	661a      	str	r2, [r3, #96]	@ 0x60
+
+	// falling edge'de interrupt uret, mask'i ac
+	EXTI->FTSR1 |= EXTI_FTSR1_FT0;
+ 800090c:	4b0d      	ldr	r3, [pc, #52]	@ (8000944 <ButtonInit+0x84>)
+ 800090e:	685a      	ldr	r2, [r3, #4]
+ 8000910:	4b0c      	ldr	r3, [pc, #48]	@ (8000944 <ButtonInit+0x84>)
+ 8000912:	2101      	movs	r1, #1
+ 8000914:	430a      	orrs	r2, r1
+ 8000916:	605a      	str	r2, [r3, #4]
+	EXTI->IMR1 |= EXTI_IMR1_IM0;
+ 8000918:	4a0a      	ldr	r2, [pc, #40]	@ (8000944 <ButtonInit+0x84>)
+ 800091a:	2380      	movs	r3, #128	@ 0x80
+ 800091c:	58d3      	ldr	r3, [r2, r3]
+ 800091e:	4909      	ldr	r1, [pc, #36]	@ (8000944 <ButtonInit+0x84>)
+ 8000920:	2201      	movs	r2, #1
+ 8000922:	4313      	orrs	r3, r2
+ 8000924:	2280      	movs	r2, #128	@ 0x80
+ 8000926:	508b      	str	r3, [r1, r2]
+
+	NVIC_SetPriority(EXTI0_1_IRQn, 2);
+ 8000928:	2102      	movs	r1, #2
+ 800092a:	2005      	movs	r0, #5
+ 800092c:	f7ff ff34 	bl	8000798 <__NVIC_SetPriority>
+	NVIC_EnableIRQ(EXTI0_1_IRQn);
+ 8000930:	2005      	movs	r0, #5
+ 8000932:	f7ff ff17 	bl	8000764 <__NVIC_EnableIRQ>
+}
+ 8000936:	46c0      	nop			@ (mov r8, r8)
+ 8000938:	46bd      	mov	sp, r7
+ 800093a:	bd80      	pop	{r7, pc}
+ 800093c:	40021000 	.word	0x40021000
+ 8000940:	50000400 	.word	0x50000400
+ 8000944:	40021800 	.word	0x40021800
+
+08000948 <ButtonPressedCheck>:
+
+int ButtonPressedCheck(void) {
+ 8000948:	b580      	push	{r7, lr}
+ 800094a:	af00      	add	r7, sp, #0
+
+	if (buttonPressedFlag != 0) {
+ 800094c:	4b06      	ldr	r3, [pc, #24]	@ (8000968 <ButtonPressedCheck+0x20>)
+ 800094e:	681b      	ldr	r3, [r3, #0]
+ 8000950:	2b00      	cmp	r3, #0
+ 8000952:	d004      	beq.n	800095e <ButtonPressedCheck+0x16>
+		buttonPressedFlag = 0;
+ 8000954:	4b04      	ldr	r3, [pc, #16]	@ (8000968 <ButtonPressedCheck+0x20>)
+ 8000956:	2200      	movs	r2, #0
+ 8000958:	601a      	str	r2, [r3, #0]
+		return 1;
+ 800095a:	2301      	movs	r3, #1
+ 800095c:	e000      	b.n	8000960 <ButtonPressedCheck+0x18>
+	}
+
+	return 0;
+ 800095e:	2300      	movs	r3, #0
+}
+ 8000960:	0018      	movs	r0, r3
+ 8000962:	46bd      	mov	sp, r7
+ 8000964:	bd80      	pop	{r7, pc}
+ 8000966:	46c0      	nop			@ (mov r8, r8)
+ 8000968:	20000028 	.word	0x20000028
+
+0800096c <CharacterMaskGetter>:
+	0x00, // X
+	0x6E, // Y
+	0x5B  // Z
+};
+
+int CharacterMaskGetter(char character) {
+ 800096c:	b580      	push	{r7, lr}
+ 800096e:	b082      	sub	sp, #8
+ 8000970:	af00      	add	r7, sp, #0
+ 8000972:	0002      	movs	r2, r0
+ 8000974:	1dfb      	adds	r3, r7, #7
+ 8000976:	701a      	strb	r2, [r3, #0]
+
+	if (character >= '0' && character <= '9') {
+ 8000978:	1dfb      	adds	r3, r7, #7
+ 800097a:	781b      	ldrb	r3, [r3, #0]
+ 800097c:	2b2f      	cmp	r3, #47	@ 0x2f
+ 800097e:	d909      	bls.n	8000994 <CharacterMaskGetter+0x28>
+ 8000980:	1dfb      	adds	r3, r7, #7
+ 8000982:	781b      	ldrb	r3, [r3, #0]
+ 8000984:	2b39      	cmp	r3, #57	@ 0x39
+ 8000986:	d805      	bhi.n	8000994 <CharacterMaskGetter+0x28>
+		return digitMaskTable[character - '0'];
+ 8000988:	1dfb      	adds	r3, r7, #7
+ 800098a:	781b      	ldrb	r3, [r3, #0]
+ 800098c:	3b30      	subs	r3, #48	@ 0x30
+ 800098e:	4a17      	ldr	r2, [pc, #92]	@ (80009ec <CharacterMaskGetter+0x80>)
+ 8000990:	5cd3      	ldrb	r3, [r2, r3]
+ 8000992:	e026      	b.n	80009e2 <CharacterMaskGetter+0x76>
+	}
+
+	// kucuk harfi buyuge cevir
+	if (character >= 'a' && character <= 'z') {
+ 8000994:	1dfb      	adds	r3, r7, #7
+ 8000996:	781b      	ldrb	r3, [r3, #0]
+ 8000998:	2b60      	cmp	r3, #96	@ 0x60
+ 800099a:	d908      	bls.n	80009ae <CharacterMaskGetter+0x42>
+ 800099c:	1dfb      	adds	r3, r7, #7
+ 800099e:	781b      	ldrb	r3, [r3, #0]
+ 80009a0:	2b7a      	cmp	r3, #122	@ 0x7a
+ 80009a2:	d804      	bhi.n	80009ae <CharacterMaskGetter+0x42>
+		character = (char) (character - 32);
+ 80009a4:	1dfb      	adds	r3, r7, #7
+ 80009a6:	1dfa      	adds	r2, r7, #7
+ 80009a8:	7812      	ldrb	r2, [r2, #0]
+ 80009aa:	3a20      	subs	r2, #32
+ 80009ac:	701a      	strb	r2, [r3, #0]
+	}
+
+	if (character >= 'A' && character <= 'Z') {
+ 80009ae:	1dfb      	adds	r3, r7, #7
+ 80009b0:	781b      	ldrb	r3, [r3, #0]
+ 80009b2:	2b40      	cmp	r3, #64	@ 0x40
+ 80009b4:	d909      	bls.n	80009ca <CharacterMaskGetter+0x5e>
+ 80009b6:	1dfb      	adds	r3, r7, #7
+ 80009b8:	781b      	ldrb	r3, [r3, #0]
+ 80009ba:	2b5a      	cmp	r3, #90	@ 0x5a
+ 80009bc:	d805      	bhi.n	80009ca <CharacterMaskGetter+0x5e>
+		return letterMaskTable[character - 'A'];
+ 80009be:	1dfb      	adds	r3, r7, #7
+ 80009c0:	781b      	ldrb	r3, [r3, #0]
+ 80009c2:	3b41      	subs	r3, #65	@ 0x41
+ 80009c4:	4a0a      	ldr	r2, [pc, #40]	@ (80009f0 <CharacterMaskGetter+0x84>)
+ 80009c6:	5cd3      	ldrb	r3, [r2, r3]
+ 80009c8:	e00b      	b.n	80009e2 <CharacterMaskGetter+0x76>
+	}
+
+	switch (character) {
+ 80009ca:	1dfb      	adds	r3, r7, #7
+ 80009cc:	781b      	ldrb	r3, [r3, #0]
+ 80009ce:	2b2d      	cmp	r3, #45	@ 0x2d
+ 80009d0:	d002      	beq.n	80009d8 <CharacterMaskGetter+0x6c>
+ 80009d2:	2b5f      	cmp	r3, #95	@ 0x5f
+ 80009d4:	d002      	beq.n	80009dc <CharacterMaskGetter+0x70>
+ 80009d6:	e003      	b.n	80009e0 <CharacterMaskGetter+0x74>
+
+	case '-':
+		return 0x40; // sadece G segmenti
+ 80009d8:	2340      	movs	r3, #64	@ 0x40
+ 80009da:	e002      	b.n	80009e2 <CharacterMaskGetter+0x76>
+	case '_':
+		return 0x08; // sadece D segmenti
+ 80009dc:	2308      	movs	r3, #8
+ 80009de:	e000      	b.n	80009e2 <CharacterMaskGetter+0x76>
+	default:
+		return 0x00; // bos
+ 80009e0:	2300      	movs	r3, #0
 	}
 }
- 8000558:	46c0      	nop			@ (mov r8, r8)
- 800055a:	46bd      	mov	sp, r7
- 800055c:	b002      	add	sp, #8
- 800055e:	bd80      	pop	{r7, pc}
- 8000560:	40021000 	.word	0x40021000
- 8000564:	08000910 	.word	0x08000910
+ 80009e2:	0018      	movs	r0, r3
+ 80009e4:	46bd      	mov	sp, r7
+ 80009e6:	b002      	add	sp, #8
+ 80009e8:	bd80      	pop	{r7, pc}
+ 80009ea:	46c0      	nop			@ (mov r8, r8)
+ 80009ec:	08001828 	.word	0x08001828
+ 80009f0:	08001834 	.word	0x08001834
 
-08000568 <SegmentOpener>:
-
-void SegmentOpener(int segmentConnectedNumber) {
- 8000568:	b580      	push	{r7, lr}
- 800056a:	b082      	sub	sp, #8
- 800056c:	af00      	add	r7, sp, #0
- 800056e:	6078      	str	r0, [r7, #4]
-
-	// SETUP PB6 AS output
-	GPIOB->MODER &= ~(3U << 2 * segmentConnectedNumber);
- 8000570:	4b10      	ldr	r3, [pc, #64]	@ (80005b4 <SegmentOpener+0x4c>)
- 8000572:	681a      	ldr	r2, [r3, #0]
- 8000574:	687b      	ldr	r3, [r7, #4]
- 8000576:	005b      	lsls	r3, r3, #1
- 8000578:	2103      	movs	r1, #3
- 800057a:	4099      	lsls	r1, r3
- 800057c:	000b      	movs	r3, r1
- 800057e:	43d9      	mvns	r1, r3
- 8000580:	4b0c      	ldr	r3, [pc, #48]	@ (80005b4 <SegmentOpener+0x4c>)
- 8000582:	400a      	ands	r2, r1
- 8000584:	601a      	str	r2, [r3, #0]
-	GPIOB->MODER |= (1U << 2 * segmentConnectedNumber);
- 8000586:	4b0b      	ldr	r3, [pc, #44]	@ (80005b4 <SegmentOpener+0x4c>)
- 8000588:	6819      	ldr	r1, [r3, #0]
- 800058a:	687b      	ldr	r3, [r7, #4]
- 800058c:	005b      	lsls	r3, r3, #1
- 800058e:	2201      	movs	r2, #1
- 8000590:	409a      	lsls	r2, r3
- 8000592:	4b08      	ldr	r3, [pc, #32]	@ (80005b4 <SegmentOpener+0x4c>)
- 8000594:	430a      	orrs	r2, r1
- 8000596:	601a      	str	r2, [r3, #0]
-
-	//open gpiob port
-	GPIOB->ODR &= ~(1U << segmentConnectedNumber);
- 8000598:	4b06      	ldr	r3, [pc, #24]	@ (80005b4 <SegmentOpener+0x4c>)
- 800059a:	695a      	ldr	r2, [r3, #20]
- 800059c:	2101      	movs	r1, #1
- 800059e:	687b      	ldr	r3, [r7, #4]
- 80005a0:	4099      	lsls	r1, r3
- 80005a2:	000b      	movs	r3, r1
- 80005a4:	43d9      	mvns	r1, r3
- 80005a6:	4b03      	ldr	r3, [pc, #12]	@ (80005b4 <SegmentOpener+0x4c>)
- 80005a8:	400a      	ands	r2, r1
- 80005aa:	615a      	str	r2, [r3, #20]
-
+080009f4 <__NVIC_EnableIRQ>:
+{
+ 80009f4:	b580      	push	{r7, lr}
+ 80009f6:	b082      	sub	sp, #8
+ 80009f8:	af00      	add	r7, sp, #0
+ 80009fa:	0002      	movs	r2, r0
+ 80009fc:	1dfb      	adds	r3, r7, #7
+ 80009fe:	701a      	strb	r2, [r3, #0]
+  if ((int32_t)(IRQn) >= 0)
+ 8000a00:	1dfb      	adds	r3, r7, #7
+ 8000a02:	781b      	ldrb	r3, [r3, #0]
+ 8000a04:	2b7f      	cmp	r3, #127	@ 0x7f
+ 8000a06:	d809      	bhi.n	8000a1c <__NVIC_EnableIRQ+0x28>
+    NVIC->ISER[0U] = (uint32_t)(1UL << (((uint32_t)IRQn) & 0x1FUL));
+ 8000a08:	1dfb      	adds	r3, r7, #7
+ 8000a0a:	781b      	ldrb	r3, [r3, #0]
+ 8000a0c:	001a      	movs	r2, r3
+ 8000a0e:	231f      	movs	r3, #31
+ 8000a10:	401a      	ands	r2, r3
+ 8000a12:	4b04      	ldr	r3, [pc, #16]	@ (8000a24 <__NVIC_EnableIRQ+0x30>)
+ 8000a14:	2101      	movs	r1, #1
+ 8000a16:	4091      	lsls	r1, r2
+ 8000a18:	000a      	movs	r2, r1
+ 8000a1a:	601a      	str	r2, [r3, #0]
 }
- 80005ac:	46c0      	nop			@ (mov r8, r8)
- 80005ae:	46bd      	mov	sp, r7
- 80005b0:	b002      	add	sp, #8
- 80005b2:	bd80      	pop	{r7, pc}
- 80005b4:	50000400 	.word	0x50000400
+ 8000a1c:	46c0      	nop			@ (mov r8, r8)
+ 8000a1e:	46bd      	mov	sp, r7
+ 8000a20:	b002      	add	sp, #8
+ 8000a22:	bd80      	pop	{r7, pc}
+ 8000a24:	e000e100 	.word	0xe000e100
 
-080005b8 <DigitControl>:
- * GPI0A0 = EN DUSUK ANLAMLI 1.BASAMAK
- * GPIOA1 = 2.BASAMAK
- * GPI0A4 = 3.BASAMAK
- * GPIOA5 = 4.BASAMAK
+08000a28 <__NVIC_SetPriority>:
+{
+ 8000a28:	b590      	push	{r4, r7, lr}
+ 8000a2a:	b083      	sub	sp, #12
+ 8000a2c:	af00      	add	r7, sp, #0
+ 8000a2e:	0002      	movs	r2, r0
+ 8000a30:	6039      	str	r1, [r7, #0]
+ 8000a32:	1dfb      	adds	r3, r7, #7
+ 8000a34:	701a      	strb	r2, [r3, #0]
+  if ((int32_t)(IRQn) >= 0)
+ 8000a36:	1dfb      	adds	r3, r7, #7
+ 8000a38:	781b      	ldrb	r3, [r3, #0]
+ 8000a3a:	2b7f      	cmp	r3, #127	@ 0x7f
+ 8000a3c:	d828      	bhi.n	8000a90 <__NVIC_SetPriority+0x68>
+    NVIC->IP[_IP_IDX(IRQn)]  = ((uint32_t)(NVIC->IP[_IP_IDX(IRQn)]  & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 8000a3e:	4a2f      	ldr	r2, [pc, #188]	@ (8000afc <__NVIC_SetPriority+0xd4>)
+ 8000a40:	1dfb      	adds	r3, r7, #7
+ 8000a42:	781b      	ldrb	r3, [r3, #0]
+ 8000a44:	b25b      	sxtb	r3, r3
+ 8000a46:	089b      	lsrs	r3, r3, #2
+ 8000a48:	33c0      	adds	r3, #192	@ 0xc0
+ 8000a4a:	009b      	lsls	r3, r3, #2
+ 8000a4c:	589b      	ldr	r3, [r3, r2]
+ 8000a4e:	1dfa      	adds	r2, r7, #7
+ 8000a50:	7812      	ldrb	r2, [r2, #0]
+ 8000a52:	0011      	movs	r1, r2
+ 8000a54:	2203      	movs	r2, #3
+ 8000a56:	400a      	ands	r2, r1
+ 8000a58:	00d2      	lsls	r2, r2, #3
+ 8000a5a:	21ff      	movs	r1, #255	@ 0xff
+ 8000a5c:	4091      	lsls	r1, r2
+ 8000a5e:	000a      	movs	r2, r1
+ 8000a60:	43d2      	mvns	r2, r2
+ 8000a62:	401a      	ands	r2, r3
+ 8000a64:	0011      	movs	r1, r2
+       (((priority << (8U - __NVIC_PRIO_BITS)) & (uint32_t)0xFFUL) << _BIT_SHIFT(IRQn)));
+ 8000a66:	683b      	ldr	r3, [r7, #0]
+ 8000a68:	019b      	lsls	r3, r3, #6
+ 8000a6a:	22ff      	movs	r2, #255	@ 0xff
+ 8000a6c:	401a      	ands	r2, r3
+ 8000a6e:	1dfb      	adds	r3, r7, #7
+ 8000a70:	781b      	ldrb	r3, [r3, #0]
+ 8000a72:	0018      	movs	r0, r3
+ 8000a74:	2303      	movs	r3, #3
+ 8000a76:	4003      	ands	r3, r0
+ 8000a78:	00db      	lsls	r3, r3, #3
+ 8000a7a:	409a      	lsls	r2, r3
+    NVIC->IP[_IP_IDX(IRQn)]  = ((uint32_t)(NVIC->IP[_IP_IDX(IRQn)]  & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 8000a7c:	481f      	ldr	r0, [pc, #124]	@ (8000afc <__NVIC_SetPriority+0xd4>)
+ 8000a7e:	1dfb      	adds	r3, r7, #7
+ 8000a80:	781b      	ldrb	r3, [r3, #0]
+ 8000a82:	b25b      	sxtb	r3, r3
+ 8000a84:	089b      	lsrs	r3, r3, #2
+ 8000a86:	430a      	orrs	r2, r1
+ 8000a88:	33c0      	adds	r3, #192	@ 0xc0
+ 8000a8a:	009b      	lsls	r3, r3, #2
+ 8000a8c:	501a      	str	r2, [r3, r0]
+}
+ 8000a8e:	e031      	b.n	8000af4 <__NVIC_SetPriority+0xcc>
+    SCB->SHP[_SHP_IDX(IRQn)] = ((uint32_t)(SCB->SHP[_SHP_IDX(IRQn)] & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 8000a90:	4a1b      	ldr	r2, [pc, #108]	@ (8000b00 <__NVIC_SetPriority+0xd8>)
+ 8000a92:	1dfb      	adds	r3, r7, #7
+ 8000a94:	781b      	ldrb	r3, [r3, #0]
+ 8000a96:	0019      	movs	r1, r3
+ 8000a98:	230f      	movs	r3, #15
+ 8000a9a:	400b      	ands	r3, r1
+ 8000a9c:	3b08      	subs	r3, #8
+ 8000a9e:	089b      	lsrs	r3, r3, #2
+ 8000aa0:	3306      	adds	r3, #6
+ 8000aa2:	009b      	lsls	r3, r3, #2
+ 8000aa4:	18d3      	adds	r3, r2, r3
+ 8000aa6:	3304      	adds	r3, #4
+ 8000aa8:	681b      	ldr	r3, [r3, #0]
+ 8000aaa:	1dfa      	adds	r2, r7, #7
+ 8000aac:	7812      	ldrb	r2, [r2, #0]
+ 8000aae:	0011      	movs	r1, r2
+ 8000ab0:	2203      	movs	r2, #3
+ 8000ab2:	400a      	ands	r2, r1
+ 8000ab4:	00d2      	lsls	r2, r2, #3
+ 8000ab6:	21ff      	movs	r1, #255	@ 0xff
+ 8000ab8:	4091      	lsls	r1, r2
+ 8000aba:	000a      	movs	r2, r1
+ 8000abc:	43d2      	mvns	r2, r2
+ 8000abe:	401a      	ands	r2, r3
+ 8000ac0:	0011      	movs	r1, r2
+       (((priority << (8U - __NVIC_PRIO_BITS)) & (uint32_t)0xFFUL) << _BIT_SHIFT(IRQn)));
+ 8000ac2:	683b      	ldr	r3, [r7, #0]
+ 8000ac4:	019b      	lsls	r3, r3, #6
+ 8000ac6:	22ff      	movs	r2, #255	@ 0xff
+ 8000ac8:	401a      	ands	r2, r3
+ 8000aca:	1dfb      	adds	r3, r7, #7
+ 8000acc:	781b      	ldrb	r3, [r3, #0]
+ 8000ace:	0018      	movs	r0, r3
+ 8000ad0:	2303      	movs	r3, #3
+ 8000ad2:	4003      	ands	r3, r0
+ 8000ad4:	00db      	lsls	r3, r3, #3
+ 8000ad6:	409a      	lsls	r2, r3
+    SCB->SHP[_SHP_IDX(IRQn)] = ((uint32_t)(SCB->SHP[_SHP_IDX(IRQn)] & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 8000ad8:	4809      	ldr	r0, [pc, #36]	@ (8000b00 <__NVIC_SetPriority+0xd8>)
+ 8000ada:	1dfb      	adds	r3, r7, #7
+ 8000adc:	781b      	ldrb	r3, [r3, #0]
+ 8000ade:	001c      	movs	r4, r3
+ 8000ae0:	230f      	movs	r3, #15
+ 8000ae2:	4023      	ands	r3, r4
+ 8000ae4:	3b08      	subs	r3, #8
+ 8000ae6:	089b      	lsrs	r3, r3, #2
+ 8000ae8:	430a      	orrs	r2, r1
+ 8000aea:	3306      	adds	r3, #6
+ 8000aec:	009b      	lsls	r3, r3, #2
+ 8000aee:	18c3      	adds	r3, r0, r3
+ 8000af0:	3304      	adds	r3, #4
+ 8000af2:	601a      	str	r2, [r3, #0]
+}
+ 8000af4:	46c0      	nop			@ (mov r8, r8)
+ 8000af6:	46bd      	mov	sp, r7
+ 8000af8:	b003      	add	sp, #12
+ 8000afa:	bd90      	pop	{r4, r7, pc}
+ 8000afc:	e000e100 	.word	0xe000e100
+ 8000b00:	e000ed00 	.word	0xe000ed00
+
+08000b04 <DisplayInit>:
+static volatile unsigned char displayFrame[DIGIT_COUNT];
+
+// TIM3 interrupt'i her calistiginda artar (watchdog bunun ilerleyip ilerlemedigine bakar)
+static volatile uint32_t displayTickCount;
+
+void DisplayInit(void) {
+ 8000b04:	b580      	push	{r7, lr}
+ 8000b06:	af00      	add	r7, sp, #0
+
+	DisplayGpioInit();
+ 8000b08:	f000 f944 	bl	8000d94 <DisplayGpioInit>
+
+	/* Enable TIM3 clock */
+	RCC->APBENR1 |= RCC_APBENR1_TIM3EN;
+ 8000b0c:	4b14      	ldr	r3, [pc, #80]	@ (8000b60 <DisplayInit+0x5c>)
+ 8000b0e:	6bda      	ldr	r2, [r3, #60]	@ 0x3c
+ 8000b10:	4b13      	ldr	r3, [pc, #76]	@ (8000b60 <DisplayInit+0x5c>)
+ 8000b12:	2102      	movs	r1, #2
+ 8000b14:	430a      	orrs	r2, r1
+ 8000b16:	63da      	str	r2, [r3, #60]	@ 0x3c
+
+	// 16 MHz -> 1 MHz counter (1 tick = 1 us)
+	TIM3->PSC = (SystemCoreClock / 1000000U) - 1U;
+ 8000b18:	4b12      	ldr	r3, [pc, #72]	@ (8000b64 <DisplayInit+0x60>)
+ 8000b1a:	681b      	ldr	r3, [r3, #0]
+ 8000b1c:	4912      	ldr	r1, [pc, #72]	@ (8000b68 <DisplayInit+0x64>)
+ 8000b1e:	0018      	movs	r0, r3
+ 8000b20:	f7ff faf0 	bl	8000104 <__udivsi3>
+ 8000b24:	0003      	movs	r3, r0
+ 8000b26:	001a      	movs	r2, r3
+ 8000b28:	4b10      	ldr	r3, [pc, #64]	@ (8000b6c <DisplayInit+0x68>)
+ 8000b2a:	3a01      	subs	r2, #1
+ 8000b2c:	629a      	str	r2, [r3, #40]	@ 0x28
+
+	// 1000 us -> 1 kHz interrupt, 4 digit oldugu icin her digit 250 Hz ile yenilenir
+	TIM3->ARR = 1000U - 1U;
+ 8000b2e:	4b0f      	ldr	r3, [pc, #60]	@ (8000b6c <DisplayInit+0x68>)
+ 8000b30:	4a0f      	ldr	r2, [pc, #60]	@ (8000b70 <DisplayInit+0x6c>)
+ 8000b32:	62da      	str	r2, [r3, #44]	@ 0x2c
+
+	// PSC ve ARR degerlerini hemen yukle, UG'nin olusturdugu update flag'ini temizle
+	TIM3->EGR = TIM_EGR_UG;
+ 8000b34:	4b0d      	ldr	r3, [pc, #52]	@ (8000b6c <DisplayInit+0x68>)
+ 8000b36:	2201      	movs	r2, #1
+ 8000b38:	615a      	str	r2, [r3, #20]
+	TIM3->SR = 0U;
+ 8000b3a:	4b0c      	ldr	r3, [pc, #48]	@ (8000b6c <DisplayInit+0x68>)
+ 8000b3c:	2200      	movs	r2, #0
+ 8000b3e:	611a      	str	r2, [r3, #16]
+
+	// update interrupt'ini ac
+	TIM3->DIER = TIM_DIER_UIE;
+ 8000b40:	4b0a      	ldr	r3, [pc, #40]	@ (8000b6c <DisplayInit+0x68>)
+ 8000b42:	2201      	movs	r2, #1
+ 8000b44:	60da      	str	r2, [r3, #12]
+	NVIC_SetPriority(TIM3_IRQn, 1);
+ 8000b46:	2101      	movs	r1, #1
+ 8000b48:	2010      	movs	r0, #16
+ 8000b4a:	f7ff ff6d 	bl	8000a28 <__NVIC_SetPriority>
+	NVIC_EnableIRQ(TIM3_IRQn);
+ 8000b4e:	2010      	movs	r0, #16
+ 8000b50:	f7ff ff50 	bl	80009f4 <__NVIC_EnableIRQ>
+
+	// counter'i baslat
+	TIM3->CR1 = TIM_CR1_CEN;
+ 8000b54:	4b05      	ldr	r3, [pc, #20]	@ (8000b6c <DisplayInit+0x68>)
+ 8000b56:	2201      	movs	r2, #1
+ 8000b58:	601a      	str	r2, [r3, #0]
+}
+ 8000b5a:	46c0      	nop			@ (mov r8, r8)
+ 8000b5c:	46bd      	mov	sp, r7
+ 8000b5e:	bd80      	pop	{r7, pc}
+ 8000b60:	40021000 	.word	0x40021000
+ 8000b64:	20000000 	.word	0x20000000
+ 8000b68:	000f4240 	.word	0x000f4240
+ 8000b6c:	40000400 	.word	0x40000400
+ 8000b70:	000003e7 	.word	0x000003e7
+
+08000b74 <TIM3_IRQHandler>:
+ * 1. once tum digit'ler kapatilir
+ * 2. segmentler yeni digit'in karakterine gore ayarlanir
+ * 3. en son yeni digit acilir
+ * Aksi halde segmentler degisirken onceki digit'te ghosting (hayalet goruntu) olur.
  */
-void DigitControl(int digitNumber, int state) {
- 80005b8:	b580      	push	{r7, lr}
- 80005ba:	b082      	sub	sp, #8
- 80005bc:	af00      	add	r7, sp, #0
- 80005be:	6078      	str	r0, [r7, #4]
- 80005c0:	6039      	str	r1, [r7, #0]
+void TIM3_IRQHandler(void) {
+ 8000b74:	b580      	push	{r7, lr}
+ 8000b76:	af00      	add	r7, sp, #0
 
-	if (state != 0) {
- 80005c2:	683b      	ldr	r3, [r7, #0]
- 80005c4:	2b00      	cmp	r3, #0
- 80005c6:	d022      	beq.n	800060e <DigitControl+0x56>
+	static int activeDigitIndex = 0;
 
-		switch (digitNumber) {
- 80005c8:	687b      	ldr	r3, [r7, #4]
- 80005ca:	2b04      	cmp	r3, #4
- 80005cc:	d01b      	beq.n	8000606 <DigitControl+0x4e>
- 80005ce:	687b      	ldr	r3, [r7, #4]
- 80005d0:	2b04      	cmp	r3, #4
- 80005d2:	dc42      	bgt.n	800065a <DigitControl+0xa2>
- 80005d4:	687b      	ldr	r3, [r7, #4]
- 80005d6:	2b03      	cmp	r3, #3
- 80005d8:	d011      	beq.n	80005fe <DigitControl+0x46>
- 80005da:	687b      	ldr	r3, [r7, #4]
- 80005dc:	2b03      	cmp	r3, #3
- 80005de:	dc3c      	bgt.n	800065a <DigitControl+0xa2>
- 80005e0:	687b      	ldr	r3, [r7, #4]
- 80005e2:	2b01      	cmp	r3, #1
- 80005e4:	d003      	beq.n	80005ee <DigitControl+0x36>
- 80005e6:	687b      	ldr	r3, [r7, #4]
- 80005e8:	2b02      	cmp	r3, #2
- 80005ea:	d004      	beq.n	80005f6 <DigitControl+0x3e>
-			DigitCloser(DIGIT_4);
-			break;
+	if (TIM3->SR & TIM_SR_UIF) {
+ 8000b78:	4b16      	ldr	r3, [pc, #88]	@ (8000bd4 <TIM3_IRQHandler+0x60>)
+ 8000b7a:	691b      	ldr	r3, [r3, #16]
+ 8000b7c:	2201      	movs	r2, #1
+ 8000b7e:	4013      	ands	r3, r2
+ 8000b80:	d025      	beq.n	8000bce <TIM3_IRQHandler+0x5a>
+
+		// bu flag 0 yazilinca temizlenir (rc_w0), |= ile yazarsak diger flag'leri de siler
+		TIM3->SR = ~TIM_SR_UIF;
+ 8000b82:	4b14      	ldr	r3, [pc, #80]	@ (8000bd4 <TIM3_IRQHandler+0x60>)
+ 8000b84:	2202      	movs	r2, #2
+ 8000b86:	4252      	negs	r2, r2
+ 8000b88:	611a      	str	r2, [r3, #16]
+
+		DigitAllCloser();
+ 8000b8a:	f000 f97d 	bl	8000e88 <DigitAllCloser>
+		SegmentMaskWriter(displayFrame[activeDigitIndex]);
+ 8000b8e:	4b12      	ldr	r3, [pc, #72]	@ (8000bd8 <TIM3_IRQHandler+0x64>)
+ 8000b90:	681b      	ldr	r3, [r3, #0]
+ 8000b92:	4a12      	ldr	r2, [pc, #72]	@ (8000bdc <TIM3_IRQHandler+0x68>)
+ 8000b94:	5cd3      	ldrb	r3, [r2, r3]
+ 8000b96:	b2db      	uxtb	r3, r3
+ 8000b98:	0018      	movs	r0, r3
+ 8000b9a:	f000 f959 	bl	8000e50 <SegmentMaskWriter>
+		DigitOpener(activeDigitIndex);
+ 8000b9e:	4b0e      	ldr	r3, [pc, #56]	@ (8000bd8 <TIM3_IRQHandler+0x64>)
+ 8000ba0:	681b      	ldr	r3, [r3, #0]
+ 8000ba2:	0018      	movs	r0, r3
+ 8000ba4:	f000 f97a 	bl	8000e9c <DigitOpener>
+
+		activeDigitIndex = (activeDigitIndex + 1) % DIGIT_COUNT;
+ 8000ba8:	4b0b      	ldr	r3, [pc, #44]	@ (8000bd8 <TIM3_IRQHandler+0x64>)
+ 8000baa:	681b      	ldr	r3, [r3, #0]
+ 8000bac:	3301      	adds	r3, #1
+ 8000bae:	4a0c      	ldr	r2, [pc, #48]	@ (8000be0 <TIM3_IRQHandler+0x6c>)
+ 8000bb0:	4013      	ands	r3, r2
+ 8000bb2:	d504      	bpl.n	8000bbe <TIM3_IRQHandler+0x4a>
+ 8000bb4:	3b01      	subs	r3, #1
+ 8000bb6:	2204      	movs	r2, #4
+ 8000bb8:	4252      	negs	r2, r2
+ 8000bba:	4313      	orrs	r3, r2
+ 8000bbc:	3301      	adds	r3, #1
+ 8000bbe:	001a      	movs	r2, r3
+ 8000bc0:	4b05      	ldr	r3, [pc, #20]	@ (8000bd8 <TIM3_IRQHandler+0x64>)
+ 8000bc2:	601a      	str	r2, [r3, #0]
+		displayTickCount++;
+ 8000bc4:	4b07      	ldr	r3, [pc, #28]	@ (8000be4 <TIM3_IRQHandler+0x70>)
+ 8000bc6:	681b      	ldr	r3, [r3, #0]
+ 8000bc8:	1c5a      	adds	r2, r3, #1
+ 8000bca:	4b06      	ldr	r3, [pc, #24]	@ (8000be4 <TIM3_IRQHandler+0x70>)
+ 8000bcc:	601a      	str	r2, [r3, #0]
+	}
+}
+ 8000bce:	46c0      	nop			@ (mov r8, r8)
+ 8000bd0:	46bd      	mov	sp, r7
+ 8000bd2:	bd80      	pop	{r7, pc}
+ 8000bd4:	40000400 	.word	0x40000400
+ 8000bd8:	20000038 	.word	0x20000038
+ 8000bdc:	20000030 	.word	0x20000030
+ 8000be0:	80000003 	.word	0x80000003
+ 8000be4:	20000034 	.word	0x20000034
+
+08000be8 <NumberShower>:
+/*
+ * Sayiyi ekrana yazar, decimals = virgulden sonraki basamak sayisi
+ * NumberShower(253, 1) -> "25.3"   NumberShower(5, 1) -> " 0.5"
+ * NumberShower(-52, 1) -> "-5.2"   sigmazsa "----" gosterir
+ */
+void NumberShower(int number, int decimals) {
+ 8000be8:	b580      	push	{r7, lr}
+ 8000bea:	b088      	sub	sp, #32
+ 8000bec:	af00      	add	r7, sp, #0
+ 8000bee:	6078      	str	r0, [r7, #4]
+ 8000bf0:	6039      	str	r1, [r7, #0]
+
+	unsigned char newFrame[DIGIT_COUNT] = { 0 };
+ 8000bf2:	2308      	movs	r3, #8
+ 8000bf4:	18fb      	adds	r3, r7, r3
+ 8000bf6:	2200      	movs	r2, #0
+ 8000bf8:	601a      	str	r2, [r3, #0]
+	unsigned int absoluteNumber = (number < 0) ? (unsigned int) (-number) : (unsigned int) number;
+ 8000bfa:	687b      	ldr	r3, [r7, #4]
+ 8000bfc:	17da      	asrs	r2, r3, #31
+ 8000bfe:	189b      	adds	r3, r3, r2
+ 8000c00:	4053      	eors	r3, r2
+ 8000c02:	61fb      	str	r3, [r7, #28]
+	int digitCount = 0;
+ 8000c04:	2300      	movs	r3, #0
+ 8000c06:	61bb      	str	r3, [r7, #24]
+
+	// 0.5 gibi sayilarda basa 0 koymak icin en az (decimals + 1) digit yazilir
+	int minimumDigitCount = decimals + 1;
+ 8000c08:	683b      	ldr	r3, [r7, #0]
+ 8000c0a:	3301      	adds	r3, #1
+ 8000c0c:	60fb      	str	r3, [r7, #12]
+
+	// sayiyi sagdan sola dogru digit digit yaz
+	while ((absoluteNumber > 0 || digitCount < minimumDigitCount) && digitCount < DIGIT_COUNT) {
+ 8000c0e:	e031      	b.n	8000c74 <NumberShower+0x8c>
+
+		newFrame[digitCount] = (unsigned char) CharacterMaskGetter((char) ('0' + (absoluteNumber % 10)));
+ 8000c10:	69fb      	ldr	r3, [r7, #28]
+ 8000c12:	210a      	movs	r1, #10
+ 8000c14:	0018      	movs	r0, r3
+ 8000c16:	f7ff fafb 	bl	8000210 <__aeabi_uidivmod>
+ 8000c1a:	000b      	movs	r3, r1
+ 8000c1c:	b2db      	uxtb	r3, r3
+ 8000c1e:	3330      	adds	r3, #48	@ 0x30
+ 8000c20:	b2db      	uxtb	r3, r3
+ 8000c22:	0018      	movs	r0, r3
+ 8000c24:	f7ff fea2 	bl	800096c <CharacterMaskGetter>
+ 8000c28:	0003      	movs	r3, r0
+ 8000c2a:	b2d9      	uxtb	r1, r3
+ 8000c2c:	2008      	movs	r0, #8
+ 8000c2e:	183a      	adds	r2, r7, r0
+ 8000c30:	69bb      	ldr	r3, [r7, #24]
+ 8000c32:	18d3      	adds	r3, r2, r3
+ 8000c34:	1c0a      	adds	r2, r1, #0
+ 8000c36:	701a      	strb	r2, [r3, #0]
+
+		// virgulden once gelen digit'e DOT ekle
+		if (decimals > 0 && digitCount == decimals) {
+ 8000c38:	683b      	ldr	r3, [r7, #0]
+ 8000c3a:	2b00      	cmp	r3, #0
+ 8000c3c:	dd10      	ble.n	8000c60 <NumberShower+0x78>
+ 8000c3e:	69ba      	ldr	r2, [r7, #24]
+ 8000c40:	683b      	ldr	r3, [r7, #0]
+ 8000c42:	429a      	cmp	r2, r3
+ 8000c44:	d10c      	bne.n	8000c60 <NumberShower+0x78>
+			newFrame[digitCount] |= SEGMENT_DOT_MASK;
+ 8000c46:	183a      	adds	r2, r7, r0
+ 8000c48:	69bb      	ldr	r3, [r7, #24]
+ 8000c4a:	18d3      	adds	r3, r2, r3
+ 8000c4c:	781b      	ldrb	r3, [r3, #0]
+ 8000c4e:	2280      	movs	r2, #128	@ 0x80
+ 8000c50:	4252      	negs	r2, r2
+ 8000c52:	4313      	orrs	r3, r2
+ 8000c54:	b2d9      	uxtb	r1, r3
+ 8000c56:	183a      	adds	r2, r7, r0
+ 8000c58:	69bb      	ldr	r3, [r7, #24]
+ 8000c5a:	18d3      	adds	r3, r2, r3
+ 8000c5c:	1c0a      	adds	r2, r1, #0
+ 8000c5e:	701a      	strb	r2, [r3, #0]
 		}
+
+		absoluteNumber /= 10;
+ 8000c60:	69fb      	ldr	r3, [r7, #28]
+ 8000c62:	210a      	movs	r1, #10
+ 8000c64:	0018      	movs	r0, r3
+ 8000c66:	f7ff fa4d 	bl	8000104 <__udivsi3>
+ 8000c6a:	0003      	movs	r3, r0
+ 8000c6c:	61fb      	str	r3, [r7, #28]
+		digitCount++;
+ 8000c6e:	69bb      	ldr	r3, [r7, #24]
+ 8000c70:	3301      	adds	r3, #1
+ 8000c72:	61bb      	str	r3, [r7, #24]
+	while ((absoluteNumber > 0 || digitCount < minimumDigitCount) && digitCount < DIGIT_COUNT) {
+ 8000c74:	69fb      	ldr	r3, [r7, #28]
+ 8000c76:	2b00      	cmp	r3, #0
+ 8000c78:	d103      	bne.n	8000c82 <NumberShower+0x9a>
+ 8000c7a:	69ba      	ldr	r2, [r7, #24]
+ 8000c7c:	68fb      	ldr	r3, [r7, #12]
+ 8000c7e:	429a      	cmp	r2, r3
+ 8000c80:	da02      	bge.n	8000c88 <NumberShower+0xa0>
+ 8000c82:	69bb      	ldr	r3, [r7, #24]
+ 8000c84:	2b03      	cmp	r3, #3
+ 8000c86:	ddc3      	ble.n	8000c10 <NumberShower+0x28>
 	}
 
+	if (absoluteNumber > 0 || (number < 0 && digitCount >= DIGIT_COUNT)) {
+ 8000c88:	69fb      	ldr	r3, [r7, #28]
+ 8000c8a:	2b00      	cmp	r3, #0
+ 8000c8c:	d105      	bne.n	8000c9a <NumberShower+0xb2>
+ 8000c8e:	687b      	ldr	r3, [r7, #4]
+ 8000c90:	2b00      	cmp	r3, #0
+ 8000c92:	da12      	bge.n	8000cba <NumberShower+0xd2>
+ 8000c94:	69bb      	ldr	r3, [r7, #24]
+ 8000c96:	2b03      	cmp	r3, #3
+ 8000c98:	dd0f      	ble.n	8000cba <NumberShower+0xd2>
+
+		// sayi ekrana sigmadi, "----" goster
+		for (int digitIndex = 0; digitIndex < DIGIT_COUNT; digitIndex++) {
+ 8000c9a:	2300      	movs	r3, #0
+ 8000c9c:	617b      	str	r3, [r7, #20]
+ 8000c9e:	e008      	b.n	8000cb2 <NumberShower+0xca>
+			newFrame[digitIndex] = SEGMENT_G_MASK;
+ 8000ca0:	2308      	movs	r3, #8
+ 8000ca2:	18fa      	adds	r2, r7, r3
+ 8000ca4:	697b      	ldr	r3, [r7, #20]
+ 8000ca6:	18d3      	adds	r3, r2, r3
+ 8000ca8:	2240      	movs	r2, #64	@ 0x40
+ 8000caa:	701a      	strb	r2, [r3, #0]
+		for (int digitIndex = 0; digitIndex < DIGIT_COUNT; digitIndex++) {
+ 8000cac:	697b      	ldr	r3, [r7, #20]
+ 8000cae:	3301      	adds	r3, #1
+ 8000cb0:	617b      	str	r3, [r7, #20]
+ 8000cb2:	697b      	ldr	r3, [r7, #20]
+ 8000cb4:	2b03      	cmp	r3, #3
+ 8000cb6:	ddf3      	ble.n	8000ca0 <NumberShower+0xb8>
+ 8000cb8:	e008      	b.n	8000ccc <NumberShower+0xe4>
+		}
+
+	} else if (number < 0) {
+ 8000cba:	687b      	ldr	r3, [r7, #4]
+ 8000cbc:	2b00      	cmp	r3, #0
+ 8000cbe:	da05      	bge.n	8000ccc <NumberShower+0xe4>
+
+		// eksi isareti sayinin hemen soluna
+		newFrame[digitCount] = SEGMENT_G_MASK;
+ 8000cc0:	2308      	movs	r3, #8
+ 8000cc2:	18fa      	adds	r2, r7, r3
+ 8000cc4:	69bb      	ldr	r3, [r7, #24]
+ 8000cc6:	18d3      	adds	r3, r2, r3
+ 8000cc8:	2240      	movs	r2, #64	@ 0x40
+ 8000cca:	701a      	strb	r2, [r3, #0]
+	}
+
+	for (int digitIndex = 0; digitIndex < DIGIT_COUNT; digitIndex++) {
+ 8000ccc:	2300      	movs	r3, #0
+ 8000cce:	613b      	str	r3, [r7, #16]
+ 8000cd0:	e00c      	b.n	8000cec <NumberShower+0x104>
+		displayFrame[digitIndex] = newFrame[digitIndex];
+ 8000cd2:	2308      	movs	r3, #8
+ 8000cd4:	18fa      	adds	r2, r7, r3
+ 8000cd6:	693b      	ldr	r3, [r7, #16]
+ 8000cd8:	18d3      	adds	r3, r2, r3
+ 8000cda:	7819      	ldrb	r1, [r3, #0]
+ 8000cdc:	4a07      	ldr	r2, [pc, #28]	@ (8000cfc <NumberShower+0x114>)
+ 8000cde:	693b      	ldr	r3, [r7, #16]
+ 8000ce0:	18d3      	adds	r3, r2, r3
+ 8000ce2:	1c0a      	adds	r2, r1, #0
+ 8000ce4:	701a      	strb	r2, [r3, #0]
+	for (int digitIndex = 0; digitIndex < DIGIT_COUNT; digitIndex++) {
+ 8000ce6:	693b      	ldr	r3, [r7, #16]
+ 8000ce8:	3301      	adds	r3, #1
+ 8000cea:	613b      	str	r3, [r7, #16]
+ 8000cec:	693b      	ldr	r3, [r7, #16]
+ 8000cee:	2b03      	cmp	r3, #3
+ 8000cf0:	ddef      	ble.n	8000cd2 <NumberShower+0xea>
+	}
 }
- 80005ec:	e035      	b.n	800065a <DigitControl+0xa2>
-			DigitOpener(DIGIT_1);
- 80005ee:	2000      	movs	r0, #0
- 80005f0:	f000 f838 	bl	8000664 <DigitOpener>
-			break;
- 80005f4:	e031      	b.n	800065a <DigitControl+0xa2>
-			DigitOpener(DIGIT_2);
- 80005f6:	2001      	movs	r0, #1
- 80005f8:	f000 f834 	bl	8000664 <DigitOpener>
-			break;
- 80005fc:	e02d      	b.n	800065a <DigitControl+0xa2>
-			DigitOpener(DIGIT_3);
- 80005fe:	2004      	movs	r0, #4
- 8000600:	f000 f830 	bl	8000664 <DigitOpener>
-			break;
- 8000604:	e029      	b.n	800065a <DigitControl+0xa2>
-			DigitOpener(DIGIT_4);
- 8000606:	2005      	movs	r0, #5
- 8000608:	f000 f82c 	bl	8000664 <DigitOpener>
-			break;
- 800060c:	e025      	b.n	800065a <DigitControl+0xa2>
-	} else if (state == 0) {
- 800060e:	683b      	ldr	r3, [r7, #0]
- 8000610:	2b00      	cmp	r3, #0
- 8000612:	d122      	bne.n	800065a <DigitControl+0xa2>
-		switch (digitNumber) {
- 8000614:	687b      	ldr	r3, [r7, #4]
- 8000616:	2b04      	cmp	r3, #4
- 8000618:	d01b      	beq.n	8000652 <DigitControl+0x9a>
- 800061a:	687b      	ldr	r3, [r7, #4]
- 800061c:	2b04      	cmp	r3, #4
- 800061e:	dc1c      	bgt.n	800065a <DigitControl+0xa2>
- 8000620:	687b      	ldr	r3, [r7, #4]
- 8000622:	2b03      	cmp	r3, #3
- 8000624:	d011      	beq.n	800064a <DigitControl+0x92>
- 8000626:	687b      	ldr	r3, [r7, #4]
- 8000628:	2b03      	cmp	r3, #3
- 800062a:	dc16      	bgt.n	800065a <DigitControl+0xa2>
- 800062c:	687b      	ldr	r3, [r7, #4]
- 800062e:	2b01      	cmp	r3, #1
- 8000630:	d003      	beq.n	800063a <DigitControl+0x82>
- 8000632:	687b      	ldr	r3, [r7, #4]
- 8000634:	2b02      	cmp	r3, #2
- 8000636:	d004      	beq.n	8000642 <DigitControl+0x8a>
+ 8000cf2:	46c0      	nop			@ (mov r8, r8)
+ 8000cf4:	46c0      	nop			@ (mov r8, r8)
+ 8000cf6:	46bd      	mov	sp, r7
+ 8000cf8:	b008      	add	sp, #32
+ 8000cfa:	bd80      	pop	{r7, pc}
+ 8000cfc:	20000030 	.word	0x20000030
+
+08000d00 <TextShower>:
+
+/*
+ * Yaziyi ekrana yazar, text[0] en soldaki digit'e gider
+ * 4 karakterden fazlasi kesilir, eksik kalan yerler bos birakilir
+ */
+void TextShower(const char *text) {
+ 8000d00:	b580      	push	{r7, lr}
+ 8000d02:	b086      	sub	sp, #24
+ 8000d04:	af00      	add	r7, sp, #0
+ 8000d06:	6078      	str	r0, [r7, #4]
+
+	unsigned char newFrame[DIGIT_COUNT] = { 0 };
+ 8000d08:	230c      	movs	r3, #12
+ 8000d0a:	18fb      	adds	r3, r7, r3
+ 8000d0c:	2200      	movs	r2, #0
+ 8000d0e:	601a      	str	r2, [r3, #0]
+
+	for (int characterIndex = 0; characterIndex < DIGIT_COUNT && text[characterIndex] != '\0'; characterIndex++) {
+ 8000d10:	2300      	movs	r3, #0
+ 8000d12:	617b      	str	r3, [r7, #20]
+ 8000d14:	e011      	b.n	8000d3a <TextShower+0x3a>
+
+		newFrame[DIGIT_COUNT - 1 - characterIndex] = (unsigned char) CharacterMaskGetter(text[characterIndex]);
+ 8000d16:	697b      	ldr	r3, [r7, #20]
+ 8000d18:	687a      	ldr	r2, [r7, #4]
+ 8000d1a:	18d3      	adds	r3, r2, r3
+ 8000d1c:	781b      	ldrb	r3, [r3, #0]
+ 8000d1e:	0018      	movs	r0, r3
+ 8000d20:	f7ff fe24 	bl	800096c <CharacterMaskGetter>
+ 8000d24:	0001      	movs	r1, r0
+ 8000d26:	697b      	ldr	r3, [r7, #20]
+ 8000d28:	2203      	movs	r2, #3
+ 8000d2a:	1ad3      	subs	r3, r2, r3
+ 8000d2c:	b2c9      	uxtb	r1, r1
+ 8000d2e:	220c      	movs	r2, #12
+ 8000d30:	18ba      	adds	r2, r7, r2
+ 8000d32:	54d1      	strb	r1, [r2, r3]
+	for (int characterIndex = 0; characterIndex < DIGIT_COUNT && text[characterIndex] != '\0'; characterIndex++) {
+ 8000d34:	697b      	ldr	r3, [r7, #20]
+ 8000d36:	3301      	adds	r3, #1
+ 8000d38:	617b      	str	r3, [r7, #20]
+ 8000d3a:	697b      	ldr	r3, [r7, #20]
+ 8000d3c:	2b03      	cmp	r3, #3
+ 8000d3e:	dc05      	bgt.n	8000d4c <TextShower+0x4c>
+ 8000d40:	697b      	ldr	r3, [r7, #20]
+ 8000d42:	687a      	ldr	r2, [r7, #4]
+ 8000d44:	18d3      	adds	r3, r2, r3
+ 8000d46:	781b      	ldrb	r3, [r3, #0]
+ 8000d48:	2b00      	cmp	r3, #0
+ 8000d4a:	d1e4      	bne.n	8000d16 <TextShower+0x16>
+	}
+
+	for (int digitIndex = 0; digitIndex < DIGIT_COUNT; digitIndex++) {
+ 8000d4c:	2300      	movs	r3, #0
+ 8000d4e:	613b      	str	r3, [r7, #16]
+ 8000d50:	e00c      	b.n	8000d6c <TextShower+0x6c>
+		displayFrame[digitIndex] = newFrame[digitIndex];
+ 8000d52:	230c      	movs	r3, #12
+ 8000d54:	18fa      	adds	r2, r7, r3
+ 8000d56:	693b      	ldr	r3, [r7, #16]
+ 8000d58:	18d3      	adds	r3, r2, r3
+ 8000d5a:	7819      	ldrb	r1, [r3, #0]
+ 8000d5c:	4a07      	ldr	r2, [pc, #28]	@ (8000d7c <TextShower+0x7c>)
+ 8000d5e:	693b      	ldr	r3, [r7, #16]
+ 8000d60:	18d3      	adds	r3, r2, r3
+ 8000d62:	1c0a      	adds	r2, r1, #0
+ 8000d64:	701a      	strb	r2, [r3, #0]
+	for (int digitIndex = 0; digitIndex < DIGIT_COUNT; digitIndex++) {
+ 8000d66:	693b      	ldr	r3, [r7, #16]
+ 8000d68:	3301      	adds	r3, #1
+ 8000d6a:	613b      	str	r3, [r7, #16]
+ 8000d6c:	693b      	ldr	r3, [r7, #16]
+ 8000d6e:	2b03      	cmp	r3, #3
+ 8000d70:	ddef      	ble.n	8000d52 <TextShower+0x52>
+	}
 }
- 8000638:	e00f      	b.n	800065a <DigitControl+0xa2>
-			DigitCloser(DIGIT_1);
- 800063a:	2000      	movs	r0, #0
- 800063c:	f000 f844 	bl	80006c8 <DigitCloser>
-			break;
- 8000640:	e00b      	b.n	800065a <DigitControl+0xa2>
-			DigitCloser(DIGIT_2);
- 8000642:	2001      	movs	r0, #1
- 8000644:	f000 f840 	bl	80006c8 <DigitCloser>
-			break;
- 8000648:	e007      	b.n	800065a <DigitControl+0xa2>
-			DigitCloser(DIGIT_3);
- 800064a:	2004      	movs	r0, #4
- 800064c:	f000 f83c 	bl	80006c8 <DigitCloser>
-			break;
- 8000650:	e003      	b.n	800065a <DigitControl+0xa2>
-			DigitCloser(DIGIT_4);
- 8000652:	2005      	movs	r0, #5
- 8000654:	f000 f838 	bl	80006c8 <DigitCloser>
-			break;
- 8000658:	46c0      	nop			@ (mov r8, r8)
+ 8000d72:	46c0      	nop			@ (mov r8, r8)
+ 8000d74:	46c0      	nop			@ (mov r8, r8)
+ 8000d76:	46bd      	mov	sp, r7
+ 8000d78:	b006      	add	sp, #24
+ 8000d7a:	bd80      	pop	{r7, pc}
+ 8000d7c:	20000030 	.word	0x20000030
+
+08000d80 <DisplayTickCountGetter>:
+
+uint32_t DisplayTickCountGetter(void) {
+ 8000d80:	b580      	push	{r7, lr}
+ 8000d82:	af00      	add	r7, sp, #0
+
+	return displayTickCount;
+ 8000d84:	4b02      	ldr	r3, [pc, #8]	@ (8000d90 <DisplayTickCountGetter+0x10>)
+ 8000d86:	681b      	ldr	r3, [r3, #0]
 }
- 800065a:	46c0      	nop			@ (mov r8, r8)
- 800065c:	46bd      	mov	sp, r7
- 800065e:	b002      	add	sp, #8
- 8000660:	bd80      	pop	{r7, pc}
+ 8000d88:	0018      	movs	r0, r3
+ 8000d8a:	46bd      	mov	sp, r7
+ 8000d8c:	bd80      	pop	{r7, pc}
+ 8000d8e:	46c0      	nop			@ (mov r8, r8)
+ 8000d90:	20000034 	.word	0x20000034
+
+08000d94 <DisplayGpioInit>:
+
+/*
+ * GPIO clock'lari bir kez burada acilir, pinler output yapilir.
+ * Eski kodda clock ve MODER ayari her fonksiyon cagrisinda tekrar ediliyordu.
+ */
+void DisplayGpioInit(void) {
+ 8000d94:	b580      	push	{r7, lr}
+ 8000d96:	b082      	sub	sp, #8
+ 8000d98:	af00      	add	r7, sp, #0
+
+	/* Enable GPIOA and GPIOB clock */
+	RCC->IOPENR |= (1U << 0) | (1U << 1);
+ 8000d9a:	4b2a      	ldr	r3, [pc, #168]	@ (8000e44 <DisplayGpioInit+0xb0>)
+ 8000d9c:	6b5a      	ldr	r2, [r3, #52]	@ 0x34
+ 8000d9e:	4b29      	ldr	r3, [pc, #164]	@ (8000e44 <DisplayGpioInit+0xb0>)
+ 8000da0:	2103      	movs	r1, #3
+ 8000da2:	430a      	orrs	r2, r1
+ 8000da4:	635a      	str	r2, [r3, #52]	@ 0x34
+
+	// SETUP PB1-PB8 AS output
+	for (int pinNumber = SEGMENT_A_PIN_NUMBER; pinNumber <= SEGMENT_DOT_PIN_NUMBER; pinNumber++) {
+ 8000da6:	2301      	movs	r3, #1
+ 8000da8:	607b      	str	r3, [r7, #4]
+ 8000daa:	e016      	b.n	8000dda <DisplayGpioInit+0x46>
+
+		GPIOB->MODER &= ~(3U << 2 * pinNumber);
+ 8000dac:	4b26      	ldr	r3, [pc, #152]	@ (8000e48 <DisplayGpioInit+0xb4>)
+ 8000dae:	681a      	ldr	r2, [r3, #0]
+ 8000db0:	687b      	ldr	r3, [r7, #4]
+ 8000db2:	005b      	lsls	r3, r3, #1
+ 8000db4:	2103      	movs	r1, #3
+ 8000db6:	4099      	lsls	r1, r3
+ 8000db8:	000b      	movs	r3, r1
+ 8000dba:	43d9      	mvns	r1, r3
+ 8000dbc:	4b22      	ldr	r3, [pc, #136]	@ (8000e48 <DisplayGpioInit+0xb4>)
+ 8000dbe:	400a      	ands	r2, r1
+ 8000dc0:	601a      	str	r2, [r3, #0]
+		GPIOB->MODER |= (1U << 2 * pinNumber);
+ 8000dc2:	4b21      	ldr	r3, [pc, #132]	@ (8000e48 <DisplayGpioInit+0xb4>)
+ 8000dc4:	6819      	ldr	r1, [r3, #0]
+ 8000dc6:	687b      	ldr	r3, [r7, #4]
+ 8000dc8:	005b      	lsls	r3, r3, #1
+ 8000dca:	2201      	movs	r2, #1
+ 8000dcc:	409a      	lsls	r2, r3
+ 8000dce:	4b1e      	ldr	r3, [pc, #120]	@ (8000e48 <DisplayGpioInit+0xb4>)
+ 8000dd0:	430a      	orrs	r2, r1
+ 8000dd2:	601a      	str	r2, [r3, #0]
+	for (int pinNumber = SEGMENT_A_PIN_NUMBER; pinNumber <= SEGMENT_DOT_PIN_NUMBER; pinNumber++) {
+ 8000dd4:	687b      	ldr	r3, [r7, #4]
+ 8000dd6:	3301      	adds	r3, #1
+ 8000dd8:	607b      	str	r3, [r7, #4]
+ 8000dda:	687b      	ldr	r3, [r7, #4]
+ 8000ddc:	2b08      	cmp	r3, #8
+ 8000dde:	dde5      	ble.n	8000dac <DisplayGpioInit+0x18>
+	}
+
+	// baslangicta tum segmentler sonuk (pin HIGH)
+	GPIOB->BSRR = SEGMENT_ALL_PIN_MASK;
+ 8000de0:	4b19      	ldr	r3, [pc, #100]	@ (8000e48 <DisplayGpioInit+0xb4>)
+ 8000de2:	22ff      	movs	r2, #255	@ 0xff
+ 8000de4:	0052      	lsls	r2, r2, #1
+ 8000de6:	619a      	str	r2, [r3, #24]
+
+	// SETUP PA0, PA1, PA4, PA5 AS output
+	for (int digitIndex = 0; digitIndex < DIGIT_COUNT; digitIndex++) {
+ 8000de8:	2300      	movs	r3, #0
+ 8000dea:	603b      	str	r3, [r7, #0]
+ 8000dec:	e020      	b.n	8000e30 <DisplayGpioInit+0x9c>
+
+		GPIOA->MODER &= ~(3U << 2 * digitPinNumber[digitIndex]);
+ 8000dee:	23a0      	movs	r3, #160	@ 0xa0
+ 8000df0:	05db      	lsls	r3, r3, #23
+ 8000df2:	681a      	ldr	r2, [r3, #0]
+ 8000df4:	4b15      	ldr	r3, [pc, #84]	@ (8000e4c <DisplayGpioInit+0xb8>)
+ 8000df6:	6839      	ldr	r1, [r7, #0]
+ 8000df8:	0089      	lsls	r1, r1, #2
+ 8000dfa:	58cb      	ldr	r3, [r1, r3]
+ 8000dfc:	005b      	lsls	r3, r3, #1
+ 8000dfe:	2103      	movs	r1, #3
+ 8000e00:	4099      	lsls	r1, r3
+ 8000e02:	000b      	movs	r3, r1
+ 8000e04:	43d9      	mvns	r1, r3
+ 8000e06:	23a0      	movs	r3, #160	@ 0xa0
+ 8000e08:	05db      	lsls	r3, r3, #23
+ 8000e0a:	400a      	ands	r2, r1
+ 8000e0c:	601a      	str	r2, [r3, #0]
+		GPIOA->MODER |= (1U << 2 * digitPinNumber[digitIndex]);
+ 8000e0e:	23a0      	movs	r3, #160	@ 0xa0
+ 8000e10:	05db      	lsls	r3, r3, #23
+ 8000e12:	6819      	ldr	r1, [r3, #0]
+ 8000e14:	4b0d      	ldr	r3, [pc, #52]	@ (8000e4c <DisplayGpioInit+0xb8>)
+ 8000e16:	683a      	ldr	r2, [r7, #0]
+ 8000e18:	0092      	lsls	r2, r2, #2
+ 8000e1a:	58d3      	ldr	r3, [r2, r3]
+ 8000e1c:	005b      	lsls	r3, r3, #1
+ 8000e1e:	2201      	movs	r2, #1
+ 8000e20:	409a      	lsls	r2, r3
+ 8000e22:	23a0      	movs	r3, #160	@ 0xa0
+ 8000e24:	05db      	lsls	r3, r3, #23
+ 8000e26:	430a      	orrs	r2, r1
+ 8000e28:	601a      	str	r2, [r3, #0]
+	for (int digitIndex = 0; digitIndex < DIGIT_COUNT; digitIndex++) {
+ 8000e2a:	683b      	ldr	r3, [r7, #0]
+ 8000e2c:	3301      	adds	r3, #1
+ 8000e2e:	603b      	str	r3, [r7, #0]
+ 8000e30:	683b      	ldr	r3, [r7, #0]
+ 8000e32:	2b03      	cmp	r3, #3
+ 8000e34:	dddb      	ble.n	8000dee <DisplayGpioInit+0x5a>
+	}
+
+	// baslangicta tum digitler kapali (pin LOW)
+	DigitAllCloser();
+ 8000e36:	f000 f827 	bl	8000e88 <DigitAllCloser>
+}
+ 8000e3a:	46c0      	nop			@ (mov r8, r8)
+ 8000e3c:	46bd      	mov	sp, r7
+ 8000e3e:	b002      	add	sp, #8
+ 8000e40:	bd80      	pop	{r7, pc}
+ 8000e42:	46c0      	nop			@ (mov r8, r8)
+ 8000e44:	40021000 	.word	0x40021000
+ 8000e48:	50000400 	.word	0x50000400
+ 8000e4c:	08001850 	.word	0x08001850
+
+08000e50 <SegmentMaskWriter>:
+/*
+ * 8 segmentin hepsini TEK yazmada ayarlar.
+ * BSRR ust 16 bit = pini LOW yapar (segment yanar), alt 16 bit = pini HIGH yapar (segment soner).
+ * ODR |= ... yapsaydik read-modify-write olurdu, arada baska interrupt girerse bozulabilirdi.
+ */
+void SegmentMaskWriter(int segmentMask) {
+ 8000e50:	b580      	push	{r7, lr}
+ 8000e52:	b084      	sub	sp, #16
+ 8000e54:	af00      	add	r7, sp, #0
+ 8000e56:	6078      	str	r0, [r7, #4]
+
+	uint32_t segmentOn = ((uint32_t) (segmentMask & 0xFF)) << SEGMENT_A_PIN_NUMBER;
+ 8000e58:	687b      	ldr	r3, [r7, #4]
+ 8000e5a:	005a      	lsls	r2, r3, #1
+ 8000e5c:	23ff      	movs	r3, #255	@ 0xff
+ 8000e5e:	005b      	lsls	r3, r3, #1
+ 8000e60:	4013      	ands	r3, r2
+ 8000e62:	60fb      	str	r3, [r7, #12]
+	uint32_t segmentOff = (~segmentOn) & SEGMENT_ALL_PIN_MASK;
+ 8000e64:	68fb      	ldr	r3, [r7, #12]
+ 8000e66:	43da      	mvns	r2, r3
+ 8000e68:	23ff      	movs	r3, #255	@ 0xff
+ 8000e6a:	005b      	lsls	r3, r3, #1
+ 8000e6c:	4013      	ands	r3, r2
+ 8000e6e:	60bb      	str	r3, [r7, #8]
+
+	GPIOB->BSRR = (segmentOn << 16) | segmentOff;
+ 8000e70:	68fb      	ldr	r3, [r7, #12]
+ 8000e72:	0419      	lsls	r1, r3, #16
+ 8000e74:	4b03      	ldr	r3, [pc, #12]	@ (8000e84 <SegmentMaskWriter+0x34>)
+ 8000e76:	68ba      	ldr	r2, [r7, #8]
+ 8000e78:	430a      	orrs	r2, r1
+ 8000e7a:	619a      	str	r2, [r3, #24]
+}
+ 8000e7c:	46c0      	nop			@ (mov r8, r8)
+ 8000e7e:	46bd      	mov	sp, r7
+ 8000e80:	b004      	add	sp, #16
+ 8000e82:	bd80      	pop	{r7, pc}
+ 8000e84:	50000400 	.word	0x50000400
+
+08000e88 <DigitAllCloser>:
+
+void DigitAllCloser(void) {
+ 8000e88:	b580      	push	{r7, lr}
+ 8000e8a:	af00      	add	r7, sp, #0
+
+	// BRR = ilgili pinleri LOW yapar
+	GPIOA->BRR = DIGIT_ALL_PIN_MASK;
+ 8000e8c:	23a0      	movs	r3, #160	@ 0xa0
+ 8000e8e:	05db      	lsls	r3, r3, #23
+ 8000e90:	2233      	movs	r2, #51	@ 0x33
+ 8000e92:	629a      	str	r2, [r3, #40]	@ 0x28
+}
+ 8000e94:	46c0      	nop			@ (mov r8, r8)
+ 8000e96:	46bd      	mov	sp, r7
+ 8000e98:	bd80      	pop	{r7, pc}
 	...
 
-08000664 <DigitOpener>:
+08000e9c <DigitOpener>:
 
-void DigitOpener(int gpioAconnectedNumber) {
- 8000664:	b580      	push	{r7, lr}
- 8000666:	b082      	sub	sp, #8
- 8000668:	af00      	add	r7, sp, #0
- 800066a:	6078      	str	r0, [r7, #4]
+void DigitOpener(int digitIndex) {
+ 8000e9c:	b580      	push	{r7, lr}
+ 8000e9e:	b082      	sub	sp, #8
+ 8000ea0:	af00      	add	r7, sp, #0
+ 8000ea2:	6078      	str	r0, [r7, #4]
 
-	/* Enable GPIOA clock */
-	RCC->IOPENR |= (1U);
- 800066c:	4b15      	ldr	r3, [pc, #84]	@ (80006c4 <DigitOpener+0x60>)
- 800066e:	6b5a      	ldr	r2, [r3, #52]	@ 0x34
- 8000670:	4b14      	ldr	r3, [pc, #80]	@ (80006c4 <DigitOpener+0x60>)
- 8000672:	2101      	movs	r1, #1
- 8000674:	430a      	orrs	r2, r1
- 8000676:	635a      	str	r2, [r3, #52]	@ 0x34
-
-	// SETUP PA AS output
-	GPIOA->MODER &= ~(3U << 2 * gpioAconnectedNumber);
- 8000678:	23a0      	movs	r3, #160	@ 0xa0
- 800067a:	05db      	lsls	r3, r3, #23
- 800067c:	681a      	ldr	r2, [r3, #0]
- 800067e:	687b      	ldr	r3, [r7, #4]
- 8000680:	005b      	lsls	r3, r3, #1
- 8000682:	2103      	movs	r1, #3
- 8000684:	4099      	lsls	r1, r3
- 8000686:	000b      	movs	r3, r1
- 8000688:	43d9      	mvns	r1, r3
- 800068a:	23a0      	movs	r3, #160	@ 0xa0
- 800068c:	05db      	lsls	r3, r3, #23
- 800068e:	400a      	ands	r2, r1
- 8000690:	601a      	str	r2, [r3, #0]
-	GPIOA->MODER |= (1U << 2 * gpioAconnectedNumber);
- 8000692:	23a0      	movs	r3, #160	@ 0xa0
- 8000694:	05db      	lsls	r3, r3, #23
- 8000696:	6819      	ldr	r1, [r3, #0]
- 8000698:	687b      	ldr	r3, [r7, #4]
- 800069a:	005b      	lsls	r3, r3, #1
- 800069c:	2201      	movs	r2, #1
- 800069e:	409a      	lsls	r2, r3
- 80006a0:	23a0      	movs	r3, #160	@ 0xa0
- 80006a2:	05db      	lsls	r3, r3, #23
- 80006a4:	430a      	orrs	r2, r1
- 80006a6:	601a      	str	r2, [r3, #0]
-
-	// open gpioa port
-	GPIOA->ODR |= (1U << gpioAconnectedNumber);
- 80006a8:	23a0      	movs	r3, #160	@ 0xa0
- 80006aa:	05db      	lsls	r3, r3, #23
- 80006ac:	6959      	ldr	r1, [r3, #20]
- 80006ae:	2201      	movs	r2, #1
- 80006b0:	687b      	ldr	r3, [r7, #4]
- 80006b2:	409a      	lsls	r2, r3
- 80006b4:	23a0      	movs	r3, #160	@ 0xa0
- 80006b6:	05db      	lsls	r3, r3, #23
- 80006b8:	430a      	orrs	r2, r1
- 80006ba:	615a      	str	r2, [r3, #20]
-
+	GPIOA->BSRR = (1U << digitPinNumber[digitIndex]);
+ 8000ea4:	4b06      	ldr	r3, [pc, #24]	@ (8000ec0 <DigitOpener+0x24>)
+ 8000ea6:	687a      	ldr	r2, [r7, #4]
+ 8000ea8:	0092      	lsls	r2, r2, #2
+ 8000eaa:	58d2      	ldr	r2, [r2, r3]
+ 8000eac:	23a0      	movs	r3, #160	@ 0xa0
+ 8000eae:	05db      	lsls	r3, r3, #23
+ 8000eb0:	2101      	movs	r1, #1
+ 8000eb2:	4091      	lsls	r1, r2
+ 8000eb4:	000a      	movs	r2, r1
+ 8000eb6:	619a      	str	r2, [r3, #24]
 }
- 80006bc:	46c0      	nop			@ (mov r8, r8)
- 80006be:	46bd      	mov	sp, r7
- 80006c0:	b002      	add	sp, #8
- 80006c2:	bd80      	pop	{r7, pc}
- 80006c4:	40021000 	.word	0x40021000
+ 8000eb8:	46c0      	nop			@ (mov r8, r8)
+ 8000eba:	46bd      	mov	sp, r7
+ 8000ebc:	b002      	add	sp, #8
+ 8000ebe:	bd80      	pop	{r7, pc}
+ 8000ec0:	08001850 	.word	0x08001850
 
-080006c8 <DigitCloser>:
-
-void DigitCloser(int gpioAconnectedNumber) {
- 80006c8:	b580      	push	{r7, lr}
- 80006ca:	b082      	sub	sp, #8
- 80006cc:	af00      	add	r7, sp, #0
- 80006ce:	6078      	str	r0, [r7, #4]
-
-	/* Enable GPIOA clock */
-	RCC->IOPENR |= (1U << gpioAconnectedNumber);
- 80006d0:	4b17      	ldr	r3, [pc, #92]	@ (8000730 <DigitCloser+0x68>)
- 80006d2:	6b59      	ldr	r1, [r3, #52]	@ 0x34
- 80006d4:	2201      	movs	r2, #1
- 80006d6:	687b      	ldr	r3, [r7, #4]
- 80006d8:	409a      	lsls	r2, r3
- 80006da:	4b15      	ldr	r3, [pc, #84]	@ (8000730 <DigitCloser+0x68>)
- 80006dc:	430a      	orrs	r2, r1
- 80006de:	635a      	str	r2, [r3, #52]	@ 0x34
-
-	// SETUP PA AS output
-	GPIOA->MODER &= ~(3U << 2 * gpioAconnectedNumber);
- 80006e0:	23a0      	movs	r3, #160	@ 0xa0
- 80006e2:	05db      	lsls	r3, r3, #23
- 80006e4:	681a      	ldr	r2, [r3, #0]
- 80006e6:	687b      	ldr	r3, [r7, #4]
- 80006e8:	005b      	lsls	r3, r3, #1
- 80006ea:	2103      	movs	r1, #3
- 80006ec:	4099      	lsls	r1, r3
- 80006ee:	000b      	movs	r3, r1
- 80006f0:	43d9      	mvns	r1, r3
- 80006f2:	23a0      	movs	r3, #160	@ 0xa0
- 80006f4:	05db      	lsls	r3, r3, #23
- 80006f6:	400a      	ands	r2, r1
- 80006f8:	601a      	str	r2, [r3, #0]
-	GPIOA->MODER |= (1U << 2 * gpioAconnectedNumber);
- 80006fa:	23a0      	movs	r3, #160	@ 0xa0
- 80006fc:	05db      	lsls	r3, r3, #23
- 80006fe:	6819      	ldr	r1, [r3, #0]
- 8000700:	687b      	ldr	r3, [r7, #4]
- 8000702:	005b      	lsls	r3, r3, #1
- 8000704:	2201      	movs	r2, #1
- 8000706:	409a      	lsls	r2, r3
- 8000708:	23a0      	movs	r3, #160	@ 0xa0
- 800070a:	05db      	lsls	r3, r3, #23
- 800070c:	430a      	orrs	r2, r1
- 800070e:	601a      	str	r2, [r3, #0]
-
-	// open gpioa port
-	GPIOA->ODR &= ~(1U << gpioAconnectedNumber);
- 8000710:	23a0      	movs	r3, #160	@ 0xa0
- 8000712:	05db      	lsls	r3, r3, #23
- 8000714:	695a      	ldr	r2, [r3, #20]
- 8000716:	2101      	movs	r1, #1
- 8000718:	687b      	ldr	r3, [r7, #4]
- 800071a:	4099      	lsls	r1, r3
- 800071c:	000b      	movs	r3, r1
- 800071e:	43d9      	mvns	r1, r3
- 8000720:	23a0      	movs	r3, #160	@ 0xa0
- 8000722:	05db      	lsls	r3, r3, #23
- 8000724:	400a      	ands	r2, r1
- 8000726:	615a      	str	r2, [r3, #20]
-
+08000ec4 <__NVIC_SetPriority>:
+{
+ 8000ec4:	b590      	push	{r4, r7, lr}
+ 8000ec6:	b083      	sub	sp, #12
+ 8000ec8:	af00      	add	r7, sp, #0
+ 8000eca:	0002      	movs	r2, r0
+ 8000ecc:	6039      	str	r1, [r7, #0]
+ 8000ece:	1dfb      	adds	r3, r7, #7
+ 8000ed0:	701a      	strb	r2, [r3, #0]
+  if ((int32_t)(IRQn) >= 0)
+ 8000ed2:	1dfb      	adds	r3, r7, #7
+ 8000ed4:	781b      	ldrb	r3, [r3, #0]
+ 8000ed6:	2b7f      	cmp	r3, #127	@ 0x7f
+ 8000ed8:	d828      	bhi.n	8000f2c <__NVIC_SetPriority+0x68>
+    NVIC->IP[_IP_IDX(IRQn)]  = ((uint32_t)(NVIC->IP[_IP_IDX(IRQn)]  & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 8000eda:	4a2f      	ldr	r2, [pc, #188]	@ (8000f98 <__NVIC_SetPriority+0xd4>)
+ 8000edc:	1dfb      	adds	r3, r7, #7
+ 8000ede:	781b      	ldrb	r3, [r3, #0]
+ 8000ee0:	b25b      	sxtb	r3, r3
+ 8000ee2:	089b      	lsrs	r3, r3, #2
+ 8000ee4:	33c0      	adds	r3, #192	@ 0xc0
+ 8000ee6:	009b      	lsls	r3, r3, #2
+ 8000ee8:	589b      	ldr	r3, [r3, r2]
+ 8000eea:	1dfa      	adds	r2, r7, #7
+ 8000eec:	7812      	ldrb	r2, [r2, #0]
+ 8000eee:	0011      	movs	r1, r2
+ 8000ef0:	2203      	movs	r2, #3
+ 8000ef2:	400a      	ands	r2, r1
+ 8000ef4:	00d2      	lsls	r2, r2, #3
+ 8000ef6:	21ff      	movs	r1, #255	@ 0xff
+ 8000ef8:	4091      	lsls	r1, r2
+ 8000efa:	000a      	movs	r2, r1
+ 8000efc:	43d2      	mvns	r2, r2
+ 8000efe:	401a      	ands	r2, r3
+ 8000f00:	0011      	movs	r1, r2
+       (((priority << (8U - __NVIC_PRIO_BITS)) & (uint32_t)0xFFUL) << _BIT_SHIFT(IRQn)));
+ 8000f02:	683b      	ldr	r3, [r7, #0]
+ 8000f04:	019b      	lsls	r3, r3, #6
+ 8000f06:	22ff      	movs	r2, #255	@ 0xff
+ 8000f08:	401a      	ands	r2, r3
+ 8000f0a:	1dfb      	adds	r3, r7, #7
+ 8000f0c:	781b      	ldrb	r3, [r3, #0]
+ 8000f0e:	0018      	movs	r0, r3
+ 8000f10:	2303      	movs	r3, #3
+ 8000f12:	4003      	ands	r3, r0
+ 8000f14:	00db      	lsls	r3, r3, #3
+ 8000f16:	409a      	lsls	r2, r3
+    NVIC->IP[_IP_IDX(IRQn)]  = ((uint32_t)(NVIC->IP[_IP_IDX(IRQn)]  & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 8000f18:	481f      	ldr	r0, [pc, #124]	@ (8000f98 <__NVIC_SetPriority+0xd4>)
+ 8000f1a:	1dfb      	adds	r3, r7, #7
+ 8000f1c:	781b      	ldrb	r3, [r3, #0]
+ 8000f1e:	b25b      	sxtb	r3, r3
+ 8000f20:	089b      	lsrs	r3, r3, #2
+ 8000f22:	430a      	orrs	r2, r1
+ 8000f24:	33c0      	adds	r3, #192	@ 0xc0
+ 8000f26:	009b      	lsls	r3, r3, #2
+ 8000f28:	501a      	str	r2, [r3, r0]
 }
- 8000728:	46c0      	nop			@ (mov r8, r8)
- 800072a:	46bd      	mov	sp, r7
- 800072c:	b002      	add	sp, #8
- 800072e:	bd80      	pop	{r7, pc}
- 8000730:	40021000 	.word	0x40021000
+ 8000f2a:	e031      	b.n	8000f90 <__NVIC_SetPriority+0xcc>
+    SCB->SHP[_SHP_IDX(IRQn)] = ((uint32_t)(SCB->SHP[_SHP_IDX(IRQn)] & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 8000f2c:	4a1b      	ldr	r2, [pc, #108]	@ (8000f9c <__NVIC_SetPriority+0xd8>)
+ 8000f2e:	1dfb      	adds	r3, r7, #7
+ 8000f30:	781b      	ldrb	r3, [r3, #0]
+ 8000f32:	0019      	movs	r1, r3
+ 8000f34:	230f      	movs	r3, #15
+ 8000f36:	400b      	ands	r3, r1
+ 8000f38:	3b08      	subs	r3, #8
+ 8000f3a:	089b      	lsrs	r3, r3, #2
+ 8000f3c:	3306      	adds	r3, #6
+ 8000f3e:	009b      	lsls	r3, r3, #2
+ 8000f40:	18d3      	adds	r3, r2, r3
+ 8000f42:	3304      	adds	r3, #4
+ 8000f44:	681b      	ldr	r3, [r3, #0]
+ 8000f46:	1dfa      	adds	r2, r7, #7
+ 8000f48:	7812      	ldrb	r2, [r2, #0]
+ 8000f4a:	0011      	movs	r1, r2
+ 8000f4c:	2203      	movs	r2, #3
+ 8000f4e:	400a      	ands	r2, r1
+ 8000f50:	00d2      	lsls	r2, r2, #3
+ 8000f52:	21ff      	movs	r1, #255	@ 0xff
+ 8000f54:	4091      	lsls	r1, r2
+ 8000f56:	000a      	movs	r2, r1
+ 8000f58:	43d2      	mvns	r2, r2
+ 8000f5a:	401a      	ands	r2, r3
+ 8000f5c:	0011      	movs	r1, r2
+       (((priority << (8U - __NVIC_PRIO_BITS)) & (uint32_t)0xFFUL) << _BIT_SHIFT(IRQn)));
+ 8000f5e:	683b      	ldr	r3, [r7, #0]
+ 8000f60:	019b      	lsls	r3, r3, #6
+ 8000f62:	22ff      	movs	r2, #255	@ 0xff
+ 8000f64:	401a      	ands	r2, r3
+ 8000f66:	1dfb      	adds	r3, r7, #7
+ 8000f68:	781b      	ldrb	r3, [r3, #0]
+ 8000f6a:	0018      	movs	r0, r3
+ 8000f6c:	2303      	movs	r3, #3
+ 8000f6e:	4003      	ands	r3, r0
+ 8000f70:	00db      	lsls	r3, r3, #3
+ 8000f72:	409a      	lsls	r2, r3
+    SCB->SHP[_SHP_IDX(IRQn)] = ((uint32_t)(SCB->SHP[_SHP_IDX(IRQn)] & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 8000f74:	4809      	ldr	r0, [pc, #36]	@ (8000f9c <__NVIC_SetPriority+0xd8>)
+ 8000f76:	1dfb      	adds	r3, r7, #7
+ 8000f78:	781b      	ldrb	r3, [r3, #0]
+ 8000f7a:	001c      	movs	r4, r3
+ 8000f7c:	230f      	movs	r3, #15
+ 8000f7e:	4023      	ands	r3, r4
+ 8000f80:	3b08      	subs	r3, #8
+ 8000f82:	089b      	lsrs	r3, r3, #2
+ 8000f84:	430a      	orrs	r2, r1
+ 8000f86:	3306      	adds	r3, #6
+ 8000f88:	009b      	lsls	r3, r3, #2
+ 8000f8a:	18c3      	adds	r3, r0, r3
+ 8000f8c:	3304      	adds	r3, #4
+ 8000f8e:	601a      	str	r2, [r3, #0]
+}
+ 8000f90:	46c0      	nop			@ (mov r8, r8)
+ 8000f92:	46bd      	mov	sp, r7
+ 8000f94:	b003      	add	sp, #12
+ 8000f96:	bd90      	pop	{r4, r7, pc}
+ 8000f98:	e000e100 	.word	0xe000e100
+ 8000f9c:	e000ed00 	.word	0xe000ed00
 
-08000734 <main>:
+08000fa0 <SysTick_Config>:
+  \note    When the variable <b>__Vendor_SysTickConfig</b> is set to 1, then the
+           function <b>SysTick_Config</b> is not included. In this case, the file <b><i>device</i>.h</b>
+           must contain a vendor-specific implementation of this function.
+ */
+__STATIC_INLINE uint32_t SysTick_Config(uint32_t ticks)
+{
+ 8000fa0:	b580      	push	{r7, lr}
+ 8000fa2:	b082      	sub	sp, #8
+ 8000fa4:	af00      	add	r7, sp, #0
+ 8000fa6:	6078      	str	r0, [r7, #4]
+  if ((ticks - 1UL) > SysTick_LOAD_RELOAD_Msk)
+ 8000fa8:	687b      	ldr	r3, [r7, #4]
+ 8000faa:	1e5a      	subs	r2, r3, #1
+ 8000fac:	2380      	movs	r3, #128	@ 0x80
+ 8000fae:	045b      	lsls	r3, r3, #17
+ 8000fb0:	429a      	cmp	r2, r3
+ 8000fb2:	d301      	bcc.n	8000fb8 <SysTick_Config+0x18>
+  {
+    return (1UL);                                                   /* Reload value impossible */
+ 8000fb4:	2301      	movs	r3, #1
+ 8000fb6:	e010      	b.n	8000fda <SysTick_Config+0x3a>
+  }
 
-#define LEDDELAY    5000
+  SysTick->LOAD  = (uint32_t)(ticks - 1UL);                         /* set reload register */
+ 8000fb8:	4b0a      	ldr	r3, [pc, #40]	@ (8000fe4 <SysTick_Config+0x44>)
+ 8000fba:	687a      	ldr	r2, [r7, #4]
+ 8000fbc:	3a01      	subs	r2, #1
+ 8000fbe:	605a      	str	r2, [r3, #4]
+  NVIC_SetPriority (SysTick_IRQn, (1UL << __NVIC_PRIO_BITS) - 1UL); /* set Priority for Systick Interrupt */
+ 8000fc0:	2301      	movs	r3, #1
+ 8000fc2:	425b      	negs	r3, r3
+ 8000fc4:	2103      	movs	r1, #3
+ 8000fc6:	0018      	movs	r0, r3
+ 8000fc8:	f7ff ff7c 	bl	8000ec4 <__NVIC_SetPriority>
+  SysTick->VAL   = 0UL;                                             /* Load the SysTick Counter Value */
+ 8000fcc:	4b05      	ldr	r3, [pc, #20]	@ (8000fe4 <SysTick_Config+0x44>)
+ 8000fce:	2200      	movs	r2, #0
+ 8000fd0:	609a      	str	r2, [r3, #8]
+  SysTick->CTRL  = SysTick_CTRL_CLKSOURCE_Msk |
+ 8000fd2:	4b04      	ldr	r3, [pc, #16]	@ (8000fe4 <SysTick_Config+0x44>)
+ 8000fd4:	2207      	movs	r2, #7
+ 8000fd6:	601a      	str	r2, [r3, #0]
+                   SysTick_CTRL_TICKINT_Msk   |
+                   SysTick_CTRL_ENABLE_Msk;                         /* Enable SysTick IRQ and SysTick Timer */
+  return (0UL);                                                     /* Function successful */
+ 8000fd8:	2300      	movs	r3, #0
+}
+ 8000fda:	0018      	movs	r0, r3
+ 8000fdc:	46bd      	mov	sp, r7
+ 8000fde:	b002      	add	sp, #8
+ 8000fe0:	bd80      	pop	{r7, pc}
+ 8000fe2:	46c0      	nop			@ (mov r8, r8)
+ 8000fe4:	e000e010 	.word	0xe000e010
 
-void delay(volatile uint32_t);
+08000fe8 <SysTick_Handler>:
+ */
+__attribute__((weak)) uint32_t SystemCoreClock = 16000000U;
+
+static volatile uint32_t millisCounter;
+
+void SysTick_Handler(void) {
+ 8000fe8:	b580      	push	{r7, lr}
+ 8000fea:	af00      	add	r7, sp, #0
+
+	millisCounter++;
+ 8000fec:	4b03      	ldr	r3, [pc, #12]	@ (8000ffc <SysTick_Handler+0x14>)
+ 8000fee:	681b      	ldr	r3, [r3, #0]
+ 8000ff0:	1c5a      	adds	r2, r3, #1
+ 8000ff2:	4b02      	ldr	r3, [pc, #8]	@ (8000ffc <SysTick_Handler+0x14>)
+ 8000ff4:	601a      	str	r2, [r3, #0]
+}
+ 8000ff6:	46c0      	nop			@ (mov r8, r8)
+ 8000ff8:	46bd      	mov	sp, r7
+ 8000ffa:	bd80      	pop	{r7, pc}
+ 8000ffc:	2000003c 	.word	0x2000003c
+
+08001000 <TimeInit>:
+
+void TimeInit(void) {
+ 8001000:	b580      	push	{r7, lr}
+ 8001002:	af00      	add	r7, sp, #0
+
+	// 16 MHz / 16000 = 1 kHz -> her 1 ms'de bir interrupt
+	SysTick_Config(SystemCoreClock / 1000U);
+ 8001004:	4b06      	ldr	r3, [pc, #24]	@ (8001020 <TimeInit+0x20>)
+ 8001006:	681b      	ldr	r3, [r3, #0]
+ 8001008:	22fa      	movs	r2, #250	@ 0xfa
+ 800100a:	0091      	lsls	r1, r2, #2
+ 800100c:	0018      	movs	r0, r3
+ 800100e:	f7ff f879 	bl	8000104 <__udivsi3>
+ 8001012:	0003      	movs	r3, r0
+ 8001014:	0018      	movs	r0, r3
+ 8001016:	f7ff ffc3 	bl	8000fa0 <SysTick_Config>
+}
+ 800101a:	46c0      	nop			@ (mov r8, r8)
+ 800101c:	46bd      	mov	sp, r7
+ 800101e:	bd80      	pop	{r7, pc}
+ 8001020:	20000000 	.word	0x20000000
+
+08001024 <MillisGet>:
+
+uint32_t MillisGet(void) {
+ 8001024:	b580      	push	{r7, lr}
+ 8001026:	af00      	add	r7, sp, #0
+
+	return millisCounter;
+ 8001028:	4b02      	ldr	r3, [pc, #8]	@ (8001034 <MillisGet+0x10>)
+ 800102a:	681b      	ldr	r3, [r3, #0]
+}
+ 800102c:	0018      	movs	r0, r3
+ 800102e:	46bd      	mov	sp, r7
+ 8001030:	bd80      	pop	{r7, pc}
+ 8001032:	46c0      	nop			@ (mov r8, r8)
+ 8001034:	2000003c 	.word	0x2000003c
+
+08001038 <DelayMs>:
+
+void DelayMs(uint32_t delayMilliSecond) {
+ 8001038:	b580      	push	{r7, lr}
+ 800103a:	b084      	sub	sp, #16
+ 800103c:	af00      	add	r7, sp, #0
+ 800103e:	6078      	str	r0, [r7, #4]
+
+	uint32_t startMillis = millisCounter;
+ 8001040:	4b08      	ldr	r3, [pc, #32]	@ (8001064 <DelayMs+0x2c>)
+ 8001042:	681b      	ldr	r3, [r3, #0]
+ 8001044:	60fb      	str	r3, [r7, #12]
+
+	// "<=" kullaniyoruz: baslangic bir ms'nin ortasina denk gelse bile en az delayMilliSecond kadar bekler
+	while ((millisCounter - startMillis) <= delayMilliSecond) {
+ 8001046:	e000      	b.n	800104a <DelayMs+0x12>
+		__WFI();
+ 8001048:	bf30      	wfi
+	while ((millisCounter - startMillis) <= delayMilliSecond) {
+ 800104a:	4b06      	ldr	r3, [pc, #24]	@ (8001064 <DelayMs+0x2c>)
+ 800104c:	681a      	ldr	r2, [r3, #0]
+ 800104e:	68fb      	ldr	r3, [r7, #12]
+ 8001050:	1ad3      	subs	r3, r2, r3
+ 8001052:	687a      	ldr	r2, [r7, #4]
+ 8001054:	429a      	cmp	r2, r3
+ 8001056:	d2f7      	bcs.n	8001048 <DelayMs+0x10>
+	}
+}
+ 8001058:	46c0      	nop			@ (mov r8, r8)
+ 800105a:	46c0      	nop			@ (mov r8, r8)
+ 800105c:	46bd      	mov	sp, r7
+ 800105e:	b004      	add	sp, #16
+ 8001060:	bd80      	pop	{r7, pc}
+ 8001062:	46c0      	nop			@ (mov r8, r8)
+ 8001064:	2000003c 	.word	0x2000003c
+
+08001068 <__NVIC_EnableIRQ>:
+{
+ 8001068:	b580      	push	{r7, lr}
+ 800106a:	b082      	sub	sp, #8
+ 800106c:	af00      	add	r7, sp, #0
+ 800106e:	0002      	movs	r2, r0
+ 8001070:	1dfb      	adds	r3, r7, #7
+ 8001072:	701a      	strb	r2, [r3, #0]
+  if ((int32_t)(IRQn) >= 0)
+ 8001074:	1dfb      	adds	r3, r7, #7
+ 8001076:	781b      	ldrb	r3, [r3, #0]
+ 8001078:	2b7f      	cmp	r3, #127	@ 0x7f
+ 800107a:	d809      	bhi.n	8001090 <__NVIC_EnableIRQ+0x28>
+    NVIC->ISER[0U] = (uint32_t)(1UL << (((uint32_t)IRQn) & 0x1FUL));
+ 800107c:	1dfb      	adds	r3, r7, #7
+ 800107e:	781b      	ldrb	r3, [r3, #0]
+ 8001080:	001a      	movs	r2, r3
+ 8001082:	231f      	movs	r3, #31
+ 8001084:	401a      	ands	r2, r3
+ 8001086:	4b04      	ldr	r3, [pc, #16]	@ (8001098 <__NVIC_EnableIRQ+0x30>)
+ 8001088:	2101      	movs	r1, #1
+ 800108a:	4091      	lsls	r1, r2
+ 800108c:	000a      	movs	r2, r1
+ 800108e:	601a      	str	r2, [r3, #0]
+}
+ 8001090:	46c0      	nop			@ (mov r8, r8)
+ 8001092:	46bd      	mov	sp, r7
+ 8001094:	b002      	add	sp, #8
+ 8001096:	bd80      	pop	{r7, pc}
+ 8001098:	e000e100 	.word	0xe000e100
+
+0800109c <__NVIC_SetPriority>:
+{
+ 800109c:	b590      	push	{r4, r7, lr}
+ 800109e:	b083      	sub	sp, #12
+ 80010a0:	af00      	add	r7, sp, #0
+ 80010a2:	0002      	movs	r2, r0
+ 80010a4:	6039      	str	r1, [r7, #0]
+ 80010a6:	1dfb      	adds	r3, r7, #7
+ 80010a8:	701a      	strb	r2, [r3, #0]
+  if ((int32_t)(IRQn) >= 0)
+ 80010aa:	1dfb      	adds	r3, r7, #7
+ 80010ac:	781b      	ldrb	r3, [r3, #0]
+ 80010ae:	2b7f      	cmp	r3, #127	@ 0x7f
+ 80010b0:	d828      	bhi.n	8001104 <__NVIC_SetPriority+0x68>
+    NVIC->IP[_IP_IDX(IRQn)]  = ((uint32_t)(NVIC->IP[_IP_IDX(IRQn)]  & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 80010b2:	4a2f      	ldr	r2, [pc, #188]	@ (8001170 <__NVIC_SetPriority+0xd4>)
+ 80010b4:	1dfb      	adds	r3, r7, #7
+ 80010b6:	781b      	ldrb	r3, [r3, #0]
+ 80010b8:	b25b      	sxtb	r3, r3
+ 80010ba:	089b      	lsrs	r3, r3, #2
+ 80010bc:	33c0      	adds	r3, #192	@ 0xc0
+ 80010be:	009b      	lsls	r3, r3, #2
+ 80010c0:	589b      	ldr	r3, [r3, r2]
+ 80010c2:	1dfa      	adds	r2, r7, #7
+ 80010c4:	7812      	ldrb	r2, [r2, #0]
+ 80010c6:	0011      	movs	r1, r2
+ 80010c8:	2203      	movs	r2, #3
+ 80010ca:	400a      	ands	r2, r1
+ 80010cc:	00d2      	lsls	r2, r2, #3
+ 80010ce:	21ff      	movs	r1, #255	@ 0xff
+ 80010d0:	4091      	lsls	r1, r2
+ 80010d2:	000a      	movs	r2, r1
+ 80010d4:	43d2      	mvns	r2, r2
+ 80010d6:	401a      	ands	r2, r3
+ 80010d8:	0011      	movs	r1, r2
+       (((priority << (8U - __NVIC_PRIO_BITS)) & (uint32_t)0xFFUL) << _BIT_SHIFT(IRQn)));
+ 80010da:	683b      	ldr	r3, [r7, #0]
+ 80010dc:	019b      	lsls	r3, r3, #6
+ 80010de:	22ff      	movs	r2, #255	@ 0xff
+ 80010e0:	401a      	ands	r2, r3
+ 80010e2:	1dfb      	adds	r3, r7, #7
+ 80010e4:	781b      	ldrb	r3, [r3, #0]
+ 80010e6:	0018      	movs	r0, r3
+ 80010e8:	2303      	movs	r3, #3
+ 80010ea:	4003      	ands	r3, r0
+ 80010ec:	00db      	lsls	r3, r3, #3
+ 80010ee:	409a      	lsls	r2, r3
+    NVIC->IP[_IP_IDX(IRQn)]  = ((uint32_t)(NVIC->IP[_IP_IDX(IRQn)]  & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 80010f0:	481f      	ldr	r0, [pc, #124]	@ (8001170 <__NVIC_SetPriority+0xd4>)
+ 80010f2:	1dfb      	adds	r3, r7, #7
+ 80010f4:	781b      	ldrb	r3, [r3, #0]
+ 80010f6:	b25b      	sxtb	r3, r3
+ 80010f8:	089b      	lsrs	r3, r3, #2
+ 80010fa:	430a      	orrs	r2, r1
+ 80010fc:	33c0      	adds	r3, #192	@ 0xc0
+ 80010fe:	009b      	lsls	r3, r3, #2
+ 8001100:	501a      	str	r2, [r3, r0]
+}
+ 8001102:	e031      	b.n	8001168 <__NVIC_SetPriority+0xcc>
+    SCB->SHP[_SHP_IDX(IRQn)] = ((uint32_t)(SCB->SHP[_SHP_IDX(IRQn)] & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 8001104:	4a1b      	ldr	r2, [pc, #108]	@ (8001174 <__NVIC_SetPriority+0xd8>)
+ 8001106:	1dfb      	adds	r3, r7, #7
+ 8001108:	781b      	ldrb	r3, [r3, #0]
+ 800110a:	0019      	movs	r1, r3
+ 800110c:	230f      	movs	r3, #15
+ 800110e:	400b      	ands	r3, r1
+ 8001110:	3b08      	subs	r3, #8
+ 8001112:	089b      	lsrs	r3, r3, #2
+ 8001114:	3306      	adds	r3, #6
+ 8001116:	009b      	lsls	r3, r3, #2
+ 8001118:	18d3      	adds	r3, r2, r3
+ 800111a:	3304      	adds	r3, #4
+ 800111c:	681b      	ldr	r3, [r3, #0]
+ 800111e:	1dfa      	adds	r2, r7, #7
+ 8001120:	7812      	ldrb	r2, [r2, #0]
+ 8001122:	0011      	movs	r1, r2
+ 8001124:	2203      	movs	r2, #3
+ 8001126:	400a      	ands	r2, r1
+ 8001128:	00d2      	lsls	r2, r2, #3
+ 800112a:	21ff      	movs	r1, #255	@ 0xff
+ 800112c:	4091      	lsls	r1, r2
+ 800112e:	000a      	movs	r2, r1
+ 8001130:	43d2      	mvns	r2, r2
+ 8001132:	401a      	ands	r2, r3
+ 8001134:	0011      	movs	r1, r2
+       (((priority << (8U - __NVIC_PRIO_BITS)) & (uint32_t)0xFFUL) << _BIT_SHIFT(IRQn)));
+ 8001136:	683b      	ldr	r3, [r7, #0]
+ 8001138:	019b      	lsls	r3, r3, #6
+ 800113a:	22ff      	movs	r2, #255	@ 0xff
+ 800113c:	401a      	ands	r2, r3
+ 800113e:	1dfb      	adds	r3, r7, #7
+ 8001140:	781b      	ldrb	r3, [r3, #0]
+ 8001142:	0018      	movs	r0, r3
+ 8001144:	2303      	movs	r3, #3
+ 8001146:	4003      	ands	r3, r0
+ 8001148:	00db      	lsls	r3, r3, #3
+ 800114a:	409a      	lsls	r2, r3
+    SCB->SHP[_SHP_IDX(IRQn)] = ((uint32_t)(SCB->SHP[_SHP_IDX(IRQn)] & ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+ 800114c:	4809      	ldr	r0, [pc, #36]	@ (8001174 <__NVIC_SetPriority+0xd8>)
+ 800114e:	1dfb      	adds	r3, r7, #7
+ 8001150:	781b      	ldrb	r3, [r3, #0]
+ 8001152:	001c      	movs	r4, r3
+ 8001154:	230f      	movs	r3, #15
+ 8001156:	4023      	ands	r3, r4
+ 8001158:	3b08      	subs	r3, #8
+ 800115a:	089b      	lsrs	r3, r3, #2
+ 800115c:	430a      	orrs	r2, r1
+ 800115e:	3306      	adds	r3, #6
+ 8001160:	009b      	lsls	r3, r3, #2
+ 8001162:	18c3      	adds	r3, r0, r3
+ 8001164:	3304      	adds	r3, #4
+ 8001166:	601a      	str	r2, [r3, #0]
+}
+ 8001168:	46c0      	nop			@ (mov r8, r8)
+ 800116a:	46bd      	mov	sp, r7
+ 800116c:	b003      	add	sp, #12
+ 800116e:	bd90      	pop	{r4, r7, pc}
+ 8001170:	e000e100 	.word	0xe000e100
+ 8001174:	e000ed00 	.word	0xe000ed00
+
+08001178 <DMA1_Channel2_3_IRQHandler>:
+#define UART_TX_PIN_NUMBER 2 // PA2 CONNECTED (ST-LINK sanal COM portu)
+
+static volatile int uartDmaBusy = 0;
+
+// DMA gonderimi bitince (veya hata olursa) buraya gelir
+void DMA1_Channel2_3_IRQHandler(void) {
+ 8001178:	b580      	push	{r7, lr}
+ 800117a:	af00      	add	r7, sp, #0
+
+	if (DMA1->ISR & (DMA_ISR_TCIF2 | DMA_ISR_TEIF2)) {
+ 800117c:	4b09      	ldr	r3, [pc, #36]	@ (80011a4 <DMA1_Channel2_3_IRQHandler+0x2c>)
+ 800117e:	681b      	ldr	r3, [r3, #0]
+ 8001180:	22a0      	movs	r2, #160	@ 0xa0
+ 8001182:	4013      	ands	r3, r2
+ 8001184:	d00b      	beq.n	800119e <DMA1_Channel2_3_IRQHandler+0x26>
+
+		DMA1->IFCR = DMA_IFCR_CTCIF2 | DMA_IFCR_CTEIF2;
+ 8001186:	4b07      	ldr	r3, [pc, #28]	@ (80011a4 <DMA1_Channel2_3_IRQHandler+0x2c>)
+ 8001188:	22a0      	movs	r2, #160	@ 0xa0
+ 800118a:	605a      	str	r2, [r3, #4]
+
+		// kanali kapat, buffer artik tekrar kullanilabilir
+		DMA1_Channel2->CCR &= ~DMA_CCR_EN;
+ 800118c:	4b06      	ldr	r3, [pc, #24]	@ (80011a8 <DMA1_Channel2_3_IRQHandler+0x30>)
+ 800118e:	681a      	ldr	r2, [r3, #0]
+ 8001190:	4b05      	ldr	r3, [pc, #20]	@ (80011a8 <DMA1_Channel2_3_IRQHandler+0x30>)
+ 8001192:	2101      	movs	r1, #1
+ 8001194:	438a      	bics	r2, r1
+ 8001196:	601a      	str	r2, [r3, #0]
+		uartDmaBusy = 0;
+ 8001198:	4b04      	ldr	r3, [pc, #16]	@ (80011ac <DMA1_Channel2_3_IRQHandler+0x34>)
+ 800119a:	2200      	movs	r2, #0
+ 800119c:	601a      	str	r2, [r3, #0]
+	}
+}
+ 800119e:	46c0      	nop			@ (mov r8, r8)
+ 80011a0:	46bd      	mov	sp, r7
+ 80011a2:	bd80      	pop	{r7, pc}
+ 80011a4:	40020000 	.word	0x40020000
+ 80011a8:	4002001c 	.word	0x4002001c
+ 80011ac:	20000040 	.word	0x20000040
+
+080011b0 <UartDmaInit>:
+
+void UartDmaInit(void) {
+ 80011b0:	b5b0      	push	{r4, r5, r7, lr}
+ 80011b2:	af00      	add	r7, sp, #0
+
+	/* Enable GPIOA, DMA1 and USART2 clock */
+	RCC->IOPENR |= (1U << 0);
+ 80011b4:	4b2d      	ldr	r3, [pc, #180]	@ (800126c <UartDmaInit+0xbc>)
+ 80011b6:	6b5a      	ldr	r2, [r3, #52]	@ 0x34
+ 80011b8:	4b2c      	ldr	r3, [pc, #176]	@ (800126c <UartDmaInit+0xbc>)
+ 80011ba:	2101      	movs	r1, #1
+ 80011bc:	430a      	orrs	r2, r1
+ 80011be:	635a      	str	r2, [r3, #52]	@ 0x34
+	RCC->AHBENR |= RCC_AHBENR_DMA1EN;
+ 80011c0:	4b2a      	ldr	r3, [pc, #168]	@ (800126c <UartDmaInit+0xbc>)
+ 80011c2:	6b9a      	ldr	r2, [r3, #56]	@ 0x38
+ 80011c4:	4b29      	ldr	r3, [pc, #164]	@ (800126c <UartDmaInit+0xbc>)
+ 80011c6:	2101      	movs	r1, #1
+ 80011c8:	430a      	orrs	r2, r1
+ 80011ca:	639a      	str	r2, [r3, #56]	@ 0x38
+	RCC->APBENR1 |= RCC_APBENR1_USART2EN;
+ 80011cc:	4b27      	ldr	r3, [pc, #156]	@ (800126c <UartDmaInit+0xbc>)
+ 80011ce:	6bda      	ldr	r2, [r3, #60]	@ 0x3c
+ 80011d0:	4b26      	ldr	r3, [pc, #152]	@ (800126c <UartDmaInit+0xbc>)
+ 80011d2:	2180      	movs	r1, #128	@ 0x80
+ 80011d4:	0289      	lsls	r1, r1, #10
+ 80011d6:	430a      	orrs	r2, r1
+ 80011d8:	63da      	str	r2, [r3, #60]	@ 0x3c
+
+	// SETUP PA2 AS alternate function (MODER = 10), AF1 = USART2_TX
+	GPIOA->MODER &= ~(3U << 2 * UART_TX_PIN_NUMBER);
+ 80011da:	23a0      	movs	r3, #160	@ 0xa0
+ 80011dc:	05db      	lsls	r3, r3, #23
+ 80011de:	681a      	ldr	r2, [r3, #0]
+ 80011e0:	23a0      	movs	r3, #160	@ 0xa0
+ 80011e2:	05db      	lsls	r3, r3, #23
+ 80011e4:	2130      	movs	r1, #48	@ 0x30
+ 80011e6:	438a      	bics	r2, r1
+ 80011e8:	601a      	str	r2, [r3, #0]
+	GPIOA->MODER |= (2U << 2 * UART_TX_PIN_NUMBER);
+ 80011ea:	23a0      	movs	r3, #160	@ 0xa0
+ 80011ec:	05db      	lsls	r3, r3, #23
+ 80011ee:	681a      	ldr	r2, [r3, #0]
+ 80011f0:	23a0      	movs	r3, #160	@ 0xa0
+ 80011f2:	05db      	lsls	r3, r3, #23
+ 80011f4:	2120      	movs	r1, #32
+ 80011f6:	430a      	orrs	r2, r1
+ 80011f8:	601a      	str	r2, [r3, #0]
+	GPIOA->AFR[0] &= ~(0xFU << 4 * UART_TX_PIN_NUMBER);
+ 80011fa:	23a0      	movs	r3, #160	@ 0xa0
+ 80011fc:	05db      	lsls	r3, r3, #23
+ 80011fe:	6a1a      	ldr	r2, [r3, #32]
+ 8001200:	23a0      	movs	r3, #160	@ 0xa0
+ 8001202:	05db      	lsls	r3, r3, #23
+ 8001204:	491a      	ldr	r1, [pc, #104]	@ (8001270 <UartDmaInit+0xc0>)
+ 8001206:	400a      	ands	r2, r1
+ 8001208:	621a      	str	r2, [r3, #32]
+	GPIOA->AFR[0] |= (1U << 4 * UART_TX_PIN_NUMBER);
+ 800120a:	23a0      	movs	r3, #160	@ 0xa0
+ 800120c:	05db      	lsls	r3, r3, #23
+ 800120e:	6a1a      	ldr	r2, [r3, #32]
+ 8001210:	23a0      	movs	r3, #160	@ 0xa0
+ 8001212:	05db      	lsls	r3, r3, #23
+ 8001214:	2180      	movs	r1, #128	@ 0x80
+ 8001216:	0049      	lsls	r1, r1, #1
+ 8001218:	430a      	orrs	r2, r1
+ 800121a:	621a      	str	r2, [r3, #32]
+
+	// baudrate (yuvarlayarak bol)
+	USART2->BRR = (SystemCoreClock + (UART_BAUDRATE / 2U)) / UART_BAUDRATE;
+ 800121c:	4b15      	ldr	r3, [pc, #84]	@ (8001274 <UartDmaInit+0xc4>)
+ 800121e:	681b      	ldr	r3, [r3, #0]
+ 8001220:	22e1      	movs	r2, #225	@ 0xe1
+ 8001222:	0212      	lsls	r2, r2, #8
+ 8001224:	4694      	mov	ip, r2
+ 8001226:	4463      	add	r3, ip
+ 8001228:	4c13      	ldr	r4, [pc, #76]	@ (8001278 <UartDmaInit+0xc8>)
+ 800122a:	22e1      	movs	r2, #225	@ 0xe1
+ 800122c:	0251      	lsls	r1, r2, #9
+ 800122e:	0018      	movs	r0, r3
+ 8001230:	f7fe ff68 	bl	8000104 <__udivsi3>
+ 8001234:	0003      	movs	r3, r0
+ 8001236:	60e3      	str	r3, [r4, #12]
+
+	// TX istegini DMA'ya yonlendir, transmitter ve USART'i ac
+	USART2->CR3 = USART_CR3_DMAT;
+ 8001238:	4b0f      	ldr	r3, [pc, #60]	@ (8001278 <UartDmaInit+0xc8>)
+ 800123a:	2280      	movs	r2, #128	@ 0x80
+ 800123c:	609a      	str	r2, [r3, #8]
+	USART2->CR1 = USART_CR1_TE | USART_CR1_UE;
+ 800123e:	4b0e      	ldr	r3, [pc, #56]	@ (8001278 <UartDmaInit+0xc8>)
+ 8001240:	2209      	movs	r2, #9
+ 8001242:	601a      	str	r2, [r3, #0]
+
+	// DMAMUX kanal 1 = DMA1 kanal 2 (numara 1 kayik)
+	DMAMUX1_Channel1->CCR = DMAMUX_REQUEST_USART2_TX;
+ 8001244:	4b0d      	ldr	r3, [pc, #52]	@ (800127c <UartDmaInit+0xcc>)
+ 8001246:	2235      	movs	r2, #53	@ 0x35
+ 8001248:	601a      	str	r2, [r3, #0]
+	DMA1_Channel2->CPAR = (uint32_t) &USART2->TDR;
+ 800124a:	4b0d      	ldr	r3, [pc, #52]	@ (8001280 <UartDmaInit+0xd0>)
+ 800124c:	4a0d      	ldr	r2, [pc, #52]	@ (8001284 <UartDmaInit+0xd4>)
+ 800124e:	609a      	str	r2, [r3, #8]
+
+	// memory -> peripheral (DIR), memory increment, transfer complete ve transfer error interrupt
+	DMA1_Channel2->CCR = DMA_CCR_DIR | DMA_CCR_MINC | DMA_CCR_TCIE | DMA_CCR_TEIE;
+ 8001250:	4b0b      	ldr	r3, [pc, #44]	@ (8001280 <UartDmaInit+0xd0>)
+ 8001252:	229a      	movs	r2, #154	@ 0x9a
+ 8001254:	601a      	str	r2, [r3, #0]
+
+	NVIC_SetPriority(DMA1_Channel2_3_IRQn, 3);
+ 8001256:	2103      	movs	r1, #3
+ 8001258:	200a      	movs	r0, #10
+ 800125a:	f7ff ff1f 	bl	800109c <__NVIC_SetPriority>
+	NVIC_EnableIRQ(DMA1_Channel2_3_IRQn);
+ 800125e:	200a      	movs	r0, #10
+ 8001260:	f7ff ff02 	bl	8001068 <__NVIC_EnableIRQ>
+}
+ 8001264:	46c0      	nop			@ (mov r8, r8)
+ 8001266:	46bd      	mov	sp, r7
+ 8001268:	bdb0      	pop	{r4, r5, r7, pc}
+ 800126a:	46c0      	nop			@ (mov r8, r8)
+ 800126c:	40021000 	.word	0x40021000
+ 8001270:	fffff0ff 	.word	0xfffff0ff
+ 8001274:	20000000 	.word	0x20000000
+ 8001278:	40004400 	.word	0x40004400
+ 800127c:	40020804 	.word	0x40020804
+ 8001280:	4002001c 	.word	0x4002001c
+ 8001284:	40004428 	.word	0x40004428
+
+08001288 <UartDmaSend>:
+
+/*
+ * ONEMLI: DMA gonderim bitene kadar data'ya erisir, buffer o zamana kadar yasamali.
+ * Bu yuzden cagiran taraf static veya global buffer vermeli (yerel degisken olmaz).
+ */
+int UartDmaSend(const char *data, uint16_t length) {
+ 8001288:	b580      	push	{r7, lr}
+ 800128a:	b082      	sub	sp, #8
+ 800128c:	af00      	add	r7, sp, #0
+ 800128e:	6078      	str	r0, [r7, #4]
+ 8001290:	000a      	movs	r2, r1
+ 8001292:	1cbb      	adds	r3, r7, #2
+ 8001294:	801a      	strh	r2, [r3, #0]
+
+	if (uartDmaBusy != 0 || length == 0U) {
+ 8001296:	4b14      	ldr	r3, [pc, #80]	@ (80012e8 <UartDmaSend+0x60>)
+ 8001298:	681b      	ldr	r3, [r3, #0]
+ 800129a:	2b00      	cmp	r3, #0
+ 800129c:	d103      	bne.n	80012a6 <UartDmaSend+0x1e>
+ 800129e:	1cbb      	adds	r3, r7, #2
+ 80012a0:	881b      	ldrh	r3, [r3, #0]
+ 80012a2:	2b00      	cmp	r3, #0
+ 80012a4:	d101      	bne.n	80012aa <UartDmaSend+0x22>
+		return 0;
+ 80012a6:	2300      	movs	r3, #0
+ 80012a8:	e019      	b.n	80012de <UartDmaSend+0x56>
+	}
+
+	uartDmaBusy = 1;
+ 80012aa:	4b0f      	ldr	r3, [pc, #60]	@ (80012e8 <UartDmaSend+0x60>)
+ 80012ac:	2201      	movs	r2, #1
+ 80012ae:	601a      	str	r2, [r3, #0]
+
+	DMA1_Channel2->CCR &= ~DMA_CCR_EN;
+ 80012b0:	4b0e      	ldr	r3, [pc, #56]	@ (80012ec <UartDmaSend+0x64>)
+ 80012b2:	681a      	ldr	r2, [r3, #0]
+ 80012b4:	4b0d      	ldr	r3, [pc, #52]	@ (80012ec <UartDmaSend+0x64>)
+ 80012b6:	2101      	movs	r1, #1
+ 80012b8:	438a      	bics	r2, r1
+ 80012ba:	601a      	str	r2, [r3, #0]
+	DMA1->IFCR = DMA_IFCR_CGIF2;
+ 80012bc:	4b0c      	ldr	r3, [pc, #48]	@ (80012f0 <UartDmaSend+0x68>)
+ 80012be:	2210      	movs	r2, #16
+ 80012c0:	605a      	str	r2, [r3, #4]
+	DMA1_Channel2->CMAR = (uint32_t) data;
+ 80012c2:	4b0a      	ldr	r3, [pc, #40]	@ (80012ec <UartDmaSend+0x64>)
+ 80012c4:	687a      	ldr	r2, [r7, #4]
+ 80012c6:	60da      	str	r2, [r3, #12]
+	DMA1_Channel2->CNDTR = length;
+ 80012c8:	4b08      	ldr	r3, [pc, #32]	@ (80012ec <UartDmaSend+0x64>)
+ 80012ca:	1cba      	adds	r2, r7, #2
+ 80012cc:	8812      	ldrh	r2, [r2, #0]
+ 80012ce:	605a      	str	r2, [r3, #4]
+	DMA1_Channel2->CCR |= DMA_CCR_EN;
+ 80012d0:	4b06      	ldr	r3, [pc, #24]	@ (80012ec <UartDmaSend+0x64>)
+ 80012d2:	681a      	ldr	r2, [r3, #0]
+ 80012d4:	4b05      	ldr	r3, [pc, #20]	@ (80012ec <UartDmaSend+0x64>)
+ 80012d6:	2101      	movs	r1, #1
+ 80012d8:	430a      	orrs	r2, r1
+ 80012da:	601a      	str	r2, [r3, #0]
+
+	return 1;
+ 80012dc:	2301      	movs	r3, #1
+}
+ 80012de:	0018      	movs	r0, r3
+ 80012e0:	46bd      	mov	sp, r7
+ 80012e2:	b002      	add	sp, #8
+ 80012e4:	bd80      	pop	{r7, pc}
+ 80012e6:	46c0      	nop			@ (mov r8, r8)
+ 80012e8:	20000040 	.word	0x20000040
+ 80012ec:	4002001c 	.word	0x4002001c
+ 80012f0:	40020000 	.word	0x40020000
+
+080012f4 <WatchdogResetCheck>:
+
+#define IWDG_KEY_RELOAD 0xAAAAU
+#define IWDG_KEY_ENABLE 0xCCCCU
+#define IWDG_KEY_ACCESS 0x5555U
+
+int WatchdogResetCheck(void) {
+ 80012f4:	b580      	push	{r7, lr}
+ 80012f6:	b082      	sub	sp, #8
+ 80012f8:	af00      	add	r7, sp, #0
+
+	// reset sebebi IWDG ise flag set olur
+	int resetByWatchdog = ((RCC->CSR & RCC_CSR_IWDGRSTF) != 0U) ? 1 : 0;
+ 80012fa:	4b0a      	ldr	r3, [pc, #40]	@ (8001324 <WatchdogResetCheck+0x30>)
+ 80012fc:	6e1a      	ldr	r2, [r3, #96]	@ 0x60
+ 80012fe:	2380      	movs	r3, #128	@ 0x80
+ 8001300:	059b      	lsls	r3, r3, #22
+ 8001302:	4013      	ands	r3, r2
+ 8001304:	1e5a      	subs	r2, r3, #1
+ 8001306:	4193      	sbcs	r3, r2
+ 8001308:	b2db      	uxtb	r3, r3
+ 800130a:	607b      	str	r3, [r7, #4]
+
+	// reset flag'lerini temizle (sonraki reset'te eski bilgi kalmasin)
+	RCC->CSR |= RCC_CSR_RMVF;
+ 800130c:	4b05      	ldr	r3, [pc, #20]	@ (8001324 <WatchdogResetCheck+0x30>)
+ 800130e:	6e1a      	ldr	r2, [r3, #96]	@ 0x60
+ 8001310:	4b04      	ldr	r3, [pc, #16]	@ (8001324 <WatchdogResetCheck+0x30>)
+ 8001312:	2180      	movs	r1, #128	@ 0x80
+ 8001314:	0409      	lsls	r1, r1, #16
+ 8001316:	430a      	orrs	r2, r1
+ 8001318:	661a      	str	r2, [r3, #96]	@ 0x60
+
+	return resetByWatchdog;
+ 800131a:	687b      	ldr	r3, [r7, #4]
+}
+ 800131c:	0018      	movs	r0, r3
+ 800131e:	46bd      	mov	sp, r7
+ 8001320:	b002      	add	sp, #8
+ 8001322:	bd80      	pop	{r7, pc}
+ 8001324:	40021000 	.word	0x40021000
+
+08001328 <WatchdogInit>:
+
+void WatchdogInit(void) {
+ 8001328:	b580      	push	{r7, lr}
+ 800132a:	af00      	add	r7, sp, #0
+
+	// debugger breakpoint'te dururken watchdog reset atmasin
+	RCC->APBENR1 |= RCC_APBENR1_DBGEN;
+ 800132c:	4b12      	ldr	r3, [pc, #72]	@ (8001378 <WatchdogInit+0x50>)
+ 800132e:	6bda      	ldr	r2, [r3, #60]	@ 0x3c
+ 8001330:	4b11      	ldr	r3, [pc, #68]	@ (8001378 <WatchdogInit+0x50>)
+ 8001332:	2180      	movs	r1, #128	@ 0x80
+ 8001334:	0509      	lsls	r1, r1, #20
+ 8001336:	430a      	orrs	r2, r1
+ 8001338:	63da      	str	r2, [r3, #60]	@ 0x3c
+	DBG->APBFZ1 |= DBG_APB_FZ1_DBG_IWDG_STOP;
+ 800133a:	4b10      	ldr	r3, [pc, #64]	@ (800137c <WatchdogInit+0x54>)
+ 800133c:	689a      	ldr	r2, [r3, #8]
+ 800133e:	4b0f      	ldr	r3, [pc, #60]	@ (800137c <WatchdogInit+0x54>)
+ 8001340:	2180      	movs	r1, #128	@ 0x80
+ 8001342:	0149      	lsls	r1, r1, #5
+ 8001344:	430a      	orrs	r2, r1
+ 8001346:	609a      	str	r2, [r3, #8]
+
+	IWDG->KR = IWDG_KEY_ENABLE; // watchdog'u baslat (bundan sonra durdurulamaz, LSI kendiliginden acilir)
+ 8001348:	4b0d      	ldr	r3, [pc, #52]	@ (8001380 <WatchdogInit+0x58>)
+ 800134a:	4a0e      	ldr	r2, [pc, #56]	@ (8001384 <WatchdogInit+0x5c>)
+ 800134c:	601a      	str	r2, [r3, #0]
+	IWDG->KR = IWDG_KEY_ACCESS; // PR ve RLR yazma kilidini ac
+ 800134e:	4b0c      	ldr	r3, [pc, #48]	@ (8001380 <WatchdogInit+0x58>)
+ 8001350:	4a0d      	ldr	r2, [pc, #52]	@ (8001388 <WatchdogInit+0x60>)
+ 8001352:	601a      	str	r2, [r3, #0]
+	IWDG->PR = 4U;              // prescaler /64 -> yaklasik 500 Hz
+ 8001354:	4b0a      	ldr	r3, [pc, #40]	@ (8001380 <WatchdogInit+0x58>)
+ 8001356:	2204      	movs	r2, #4
+ 8001358:	605a      	str	r2, [r3, #4]
+	IWDG->RLR = 1000U - 1U;     // yaklasik 2 saniye
+ 800135a:	4b09      	ldr	r3, [pc, #36]	@ (8001380 <WatchdogInit+0x58>)
+ 800135c:	4a0b      	ldr	r2, [pc, #44]	@ (800138c <WatchdogInit+0x64>)
+ 800135e:	609a      	str	r2, [r3, #8]
+
+	while (IWDG->SR != 0U) {
+ 8001360:	46c0      	nop			@ (mov r8, r8)
+ 8001362:	4b07      	ldr	r3, [pc, #28]	@ (8001380 <WatchdogInit+0x58>)
+ 8001364:	68db      	ldr	r3, [r3, #12]
+ 8001366:	2b00      	cmp	r3, #0
+ 8001368:	d1fb      	bne.n	8001362 <WatchdogInit+0x3a>
+		// degerler LSI clock domain'ine aktarilana kadar bekle
+	}
+
+	IWDG->KR = IWDG_KEY_RELOAD; // sayaci yenile
+ 800136a:	4b05      	ldr	r3, [pc, #20]	@ (8001380 <WatchdogInit+0x58>)
+ 800136c:	4a08      	ldr	r2, [pc, #32]	@ (8001390 <WatchdogInit+0x68>)
+ 800136e:	601a      	str	r2, [r3, #0]
+}
+ 8001370:	46c0      	nop			@ (mov r8, r8)
+ 8001372:	46bd      	mov	sp, r7
+ 8001374:	bd80      	pop	{r7, pc}
+ 8001376:	46c0      	nop			@ (mov r8, r8)
+ 8001378:	40021000 	.word	0x40021000
+ 800137c:	40015800 	.word	0x40015800
+ 8001380:	40003000 	.word	0x40003000
+ 8001384:	0000cccc 	.word	0x0000cccc
+ 8001388:	00005555 	.word	0x00005555
+ 800138c:	000003e7 	.word	0x000003e7
+ 8001390:	0000aaaa 	.word	0x0000aaaa
+
+08001394 <WatchdogKick>:
+
+void WatchdogKick(void) {
+ 8001394:	b580      	push	{r7, lr}
+ 8001396:	af00      	add	r7, sp, #0
+
+	IWDG->KR = IWDG_KEY_RELOAD;
+ 8001398:	4b02      	ldr	r3, [pc, #8]	@ (80013a4 <WatchdogKick+0x10>)
+ 800139a:	4a03      	ldr	r2, [pc, #12]	@ (80013a8 <WatchdogKick+0x14>)
+ 800139c:	601a      	str	r2, [r3, #0]
+}
+ 800139e:	46c0      	nop			@ (mov r8, r8)
+ 80013a0:	46bd      	mov	sp, r7
+ 80013a2:	bd80      	pop	{r7, pc}
+ 80013a4:	40003000 	.word	0x40003000
+ 80013a8:	0000aaaa 	.word	0x0000aaaa
+
+080013ac <TextAppender>:
+/*
+ * snprintf kullanmiyoruz: newlib'in stdio kismi projeye girmesin, RAM ve flash kucuk kalsin.
+ * Asagidaki iki fonksiyon buffer'a yazi ekler, yeni pozisyonu dondurur.
+ * Buffer dolarsa fazlasi yazilmaz (tasma olmaz).
+ */
+static int TextAppender(char *buffer, int position, const char *text) {
+ 80013ac:	b580      	push	{r7, lr}
+ 80013ae:	b084      	sub	sp, #16
+ 80013b0:	af00      	add	r7, sp, #0
+ 80013b2:	60f8      	str	r0, [r7, #12]
+ 80013b4:	60b9      	str	r1, [r7, #8]
+ 80013b6:	607a      	str	r2, [r7, #4]
+
+	while (*text != '\0' && position < UART_MESSAGE_SIZE) {
+ 80013b8:	e00b      	b.n	80013d2 <TextAppender+0x26>
+		buffer[position] = *text;
+ 80013ba:	68bb      	ldr	r3, [r7, #8]
+ 80013bc:	68fa      	ldr	r2, [r7, #12]
+ 80013be:	18d3      	adds	r3, r2, r3
+ 80013c0:	687a      	ldr	r2, [r7, #4]
+ 80013c2:	7812      	ldrb	r2, [r2, #0]
+ 80013c4:	701a      	strb	r2, [r3, #0]
+		position++;
+ 80013c6:	68bb      	ldr	r3, [r7, #8]
+ 80013c8:	3301      	adds	r3, #1
+ 80013ca:	60bb      	str	r3, [r7, #8]
+		text++;
+ 80013cc:	687b      	ldr	r3, [r7, #4]
+ 80013ce:	3301      	adds	r3, #1
+ 80013d0:	607b      	str	r3, [r7, #4]
+	while (*text != '\0' && position < UART_MESSAGE_SIZE) {
+ 80013d2:	687b      	ldr	r3, [r7, #4]
+ 80013d4:	781b      	ldrb	r3, [r3, #0]
+ 80013d6:	2b00      	cmp	r3, #0
+ 80013d8:	d002      	beq.n	80013e0 <TextAppender+0x34>
+ 80013da:	68bb      	ldr	r3, [r7, #8]
+ 80013dc:	2b2f      	cmp	r3, #47	@ 0x2f
+ 80013de:	ddec      	ble.n	80013ba <TextAppender+0xe>
+	}
+
+	return position;
+ 80013e0:	68bb      	ldr	r3, [r7, #8]
+}
+ 80013e2:	0018      	movs	r0, r3
+ 80013e4:	46bd      	mov	sp, r7
+ 80013e6:	b004      	add	sp, #16
+ 80013e8:	bd80      	pop	{r7, pc}
+	...
+
+080013ec <NumberAppender>:
+
+// int sayiyi decimal yazi olarak ekler: -52 -> "-52"
+static int NumberAppender(char *buffer, int position, int number) {
+ 80013ec:	b580      	push	{r7, lr}
+ 80013ee:	b08a      	sub	sp, #40	@ 0x28
+ 80013f0:	af00      	add	r7, sp, #0
+ 80013f2:	60f8      	str	r0, [r7, #12]
+ 80013f4:	60b9      	str	r1, [r7, #8]
+ 80013f6:	607a      	str	r2, [r7, #4]
+
+	char digitText[12];
+	int digitCount = 0;
+ 80013f8:	2300      	movs	r3, #0
+ 80013fa:	627b      	str	r3, [r7, #36]	@ 0x24
+	unsigned int absoluteNumber = (number < 0) ? (0U - (unsigned int) number) : (unsigned int) number;
+ 80013fc:	687b      	ldr	r3, [r7, #4]
+ 80013fe:	2b00      	cmp	r3, #0
+ 8001400:	da02      	bge.n	8001408 <NumberAppender+0x1c>
+ 8001402:	687b      	ldr	r3, [r7, #4]
+ 8001404:	425b      	negs	r3, r3
+ 8001406:	e000      	b.n	800140a <NumberAppender+0x1e>
+ 8001408:	687b      	ldr	r3, [r7, #4]
+ 800140a:	623b      	str	r3, [r7, #32]
+
+	// rakamlari sondan basa dogru cikar
+	do {
+		digitText[digitCount] = (char) ('0' + (absoluteNumber % 10U));
+ 800140c:	6a3b      	ldr	r3, [r7, #32]
+ 800140e:	210a      	movs	r1, #10
+ 8001410:	0018      	movs	r0, r3
+ 8001412:	f7fe fefd 	bl	8000210 <__aeabi_uidivmod>
+ 8001416:	000b      	movs	r3, r1
+ 8001418:	b2db      	uxtb	r3, r3
+ 800141a:	3330      	adds	r3, #48	@ 0x30
+ 800141c:	b2d9      	uxtb	r1, r3
+ 800141e:	2314      	movs	r3, #20
+ 8001420:	18fa      	adds	r2, r7, r3
+ 8001422:	6a7b      	ldr	r3, [r7, #36]	@ 0x24
+ 8001424:	18d3      	adds	r3, r2, r3
+ 8001426:	1c0a      	adds	r2, r1, #0
+ 8001428:	701a      	strb	r2, [r3, #0]
+		absoluteNumber /= 10U;
+ 800142a:	6a3b      	ldr	r3, [r7, #32]
+ 800142c:	210a      	movs	r1, #10
+ 800142e:	0018      	movs	r0, r3
+ 8001430:	f7fe fe68 	bl	8000104 <__udivsi3>
+ 8001434:	0003      	movs	r3, r0
+ 8001436:	623b      	str	r3, [r7, #32]
+		digitCount++;
+ 8001438:	6a7b      	ldr	r3, [r7, #36]	@ 0x24
+ 800143a:	3301      	adds	r3, #1
+ 800143c:	627b      	str	r3, [r7, #36]	@ 0x24
+	} while (absoluteNumber > 0U);
+ 800143e:	6a3b      	ldr	r3, [r7, #32]
+ 8001440:	2b00      	cmp	r3, #0
+ 8001442:	d1e3      	bne.n	800140c <NumberAppender+0x20>
+
+	if (number < 0) {
+ 8001444:	687b      	ldr	r3, [r7, #4]
+ 8001446:	2b00      	cmp	r3, #0
+ 8001448:	da17      	bge.n	800147a <NumberAppender+0x8e>
+		position = TextAppender(buffer, position, "-");
+ 800144a:	4a11      	ldr	r2, [pc, #68]	@ (8001490 <NumberAppender+0xa4>)
+ 800144c:	68b9      	ldr	r1, [r7, #8]
+ 800144e:	68fb      	ldr	r3, [r7, #12]
+ 8001450:	0018      	movs	r0, r3
+ 8001452:	f7ff ffab 	bl	80013ac <TextAppender>
+ 8001456:	0003      	movs	r3, r0
+ 8001458:	60bb      	str	r3, [r7, #8]
+	}
+
+	// ters sirada yaz (en buyuk basamak once)
+	while (digitCount > 0 && position < UART_MESSAGE_SIZE) {
+ 800145a:	e00e      	b.n	800147a <NumberAppender+0x8e>
+		digitCount--;
+ 800145c:	6a7b      	ldr	r3, [r7, #36]	@ 0x24
+ 800145e:	3b01      	subs	r3, #1
+ 8001460:	627b      	str	r3, [r7, #36]	@ 0x24
+		buffer[position] = digitText[digitCount];
+ 8001462:	68bb      	ldr	r3, [r7, #8]
+ 8001464:	68fa      	ldr	r2, [r7, #12]
+ 8001466:	18d3      	adds	r3, r2, r3
+ 8001468:	2214      	movs	r2, #20
+ 800146a:	18b9      	adds	r1, r7, r2
+ 800146c:	6a7a      	ldr	r2, [r7, #36]	@ 0x24
+ 800146e:	188a      	adds	r2, r1, r2
+ 8001470:	7812      	ldrb	r2, [r2, #0]
+ 8001472:	701a      	strb	r2, [r3, #0]
+		position++;
+ 8001474:	68bb      	ldr	r3, [r7, #8]
+ 8001476:	3301      	adds	r3, #1
+ 8001478:	60bb      	str	r3, [r7, #8]
+	while (digitCount > 0 && position < UART_MESSAGE_SIZE) {
+ 800147a:	6a7b      	ldr	r3, [r7, #36]	@ 0x24
+ 800147c:	2b00      	cmp	r3, #0
+ 800147e:	dd02      	ble.n	8001486 <NumberAppender+0x9a>
+ 8001480:	68bb      	ldr	r3, [r7, #8]
+ 8001482:	2b2f      	cmp	r3, #47	@ 0x2f
+ 8001484:	ddea      	ble.n	800145c <NumberAppender+0x70>
+	}
+
+	return position;
+ 8001486:	68bb      	ldr	r3, [r7, #8]
+}
+ 8001488:	0018      	movs	r0, r3
+ 800148a:	46bd      	mov	sp, r7
+ 800148c:	b00a      	add	sp, #40	@ 0x28
+ 800148e:	bd80      	pop	{r7, pc}
+ 8001490:	080017f8 	.word	0x080017f8
+
+08001494 <UartMessageBuilder>:
+
+// "T=25.3 C VDDA=3291 mV up=42 s\r\n" satirini hazirlar, uzunlugunu dondurur
+static int UartMessageBuilder(char *buffer) {
+ 8001494:	b580      	push	{r7, lr}
+ 8001496:	b086      	sub	sp, #24
+ 8001498:	af00      	add	r7, sp, #0
+ 800149a:	6078      	str	r0, [r7, #4]
+
+	int temperatureDeciCelsius = TemperatureDeciCelsiusGet();
+ 800149c:	f7ff f920 	bl	80006e0 <TemperatureDeciCelsiusGet>
+ 80014a0:	0003      	movs	r3, r0
+ 80014a2:	613b      	str	r3, [r7, #16]
+	int absoluteTemperature = (temperatureDeciCelsius < 0) ? -temperatureDeciCelsius : temperatureDeciCelsius;
+ 80014a4:	693b      	ldr	r3, [r7, #16]
+ 80014a6:	17da      	asrs	r2, r3, #31
+ 80014a8:	189b      	adds	r3, r3, r2
+ 80014aa:	4053      	eors	r3, r2
+ 80014ac:	60fb      	str	r3, [r7, #12]
+	int messageLength = 0;
+ 80014ae:	2300      	movs	r3, #0
+ 80014b0:	617b      	str	r3, [r7, #20]
+
+	messageLength = TextAppender(buffer, messageLength, "T=");
+ 80014b2:	4a37      	ldr	r2, [pc, #220]	@ (8001590 <UartMessageBuilder+0xfc>)
+ 80014b4:	6979      	ldr	r1, [r7, #20]
+ 80014b6:	687b      	ldr	r3, [r7, #4]
+ 80014b8:	0018      	movs	r0, r3
+ 80014ba:	f7ff ff77 	bl	80013ac <TextAppender>
+ 80014be:	0003      	movs	r3, r0
+ 80014c0:	617b      	str	r3, [r7, #20]
+
+	if (temperatureDeciCelsius < 0) {
+ 80014c2:	693b      	ldr	r3, [r7, #16]
+ 80014c4:	2b00      	cmp	r3, #0
+ 80014c6:	da07      	bge.n	80014d8 <UartMessageBuilder+0x44>
+		messageLength = TextAppender(buffer, messageLength, "-");
+ 80014c8:	4a32      	ldr	r2, [pc, #200]	@ (8001594 <UartMessageBuilder+0x100>)
+ 80014ca:	6979      	ldr	r1, [r7, #20]
+ 80014cc:	687b      	ldr	r3, [r7, #4]
+ 80014ce:	0018      	movs	r0, r3
+ 80014d0:	f7ff ff6c 	bl	80013ac <TextAppender>
+ 80014d4:	0003      	movs	r3, r0
+ 80014d6:	617b      	str	r3, [r7, #20]
+	}
+
+	messageLength = NumberAppender(buffer, messageLength, absoluteTemperature / 10);
+ 80014d8:	68fb      	ldr	r3, [r7, #12]
+ 80014da:	210a      	movs	r1, #10
+ 80014dc:	0018      	movs	r0, r3
+ 80014de:	f7fe fe9b 	bl	8000218 <__divsi3>
+ 80014e2:	0003      	movs	r3, r0
+ 80014e4:	001a      	movs	r2, r3
+ 80014e6:	6979      	ldr	r1, [r7, #20]
+ 80014e8:	687b      	ldr	r3, [r7, #4]
+ 80014ea:	0018      	movs	r0, r3
+ 80014ec:	f7ff ff7e 	bl	80013ec <NumberAppender>
+ 80014f0:	0003      	movs	r3, r0
+ 80014f2:	617b      	str	r3, [r7, #20]
+	messageLength = TextAppender(buffer, messageLength, ".");
+ 80014f4:	4a28      	ldr	r2, [pc, #160]	@ (8001598 <UartMessageBuilder+0x104>)
+ 80014f6:	6979      	ldr	r1, [r7, #20]
+ 80014f8:	687b      	ldr	r3, [r7, #4]
+ 80014fa:	0018      	movs	r0, r3
+ 80014fc:	f7ff ff56 	bl	80013ac <TextAppender>
+ 8001500:	0003      	movs	r3, r0
+ 8001502:	617b      	str	r3, [r7, #20]
+	messageLength = NumberAppender(buffer, messageLength, absoluteTemperature % 10);
+ 8001504:	68fb      	ldr	r3, [r7, #12]
+ 8001506:	210a      	movs	r1, #10
+ 8001508:	0018      	movs	r0, r3
+ 800150a:	f7fe ff6b 	bl	80003e4 <__aeabi_idivmod>
+ 800150e:	000b      	movs	r3, r1
+ 8001510:	001a      	movs	r2, r3
+ 8001512:	6979      	ldr	r1, [r7, #20]
+ 8001514:	687b      	ldr	r3, [r7, #4]
+ 8001516:	0018      	movs	r0, r3
+ 8001518:	f7ff ff68 	bl	80013ec <NumberAppender>
+ 800151c:	0003      	movs	r3, r0
+ 800151e:	617b      	str	r3, [r7, #20]
+	messageLength = TextAppender(buffer, messageLength, " C VDDA=");
+ 8001520:	4a1e      	ldr	r2, [pc, #120]	@ (800159c <UartMessageBuilder+0x108>)
+ 8001522:	6979      	ldr	r1, [r7, #20]
+ 8001524:	687b      	ldr	r3, [r7, #4]
+ 8001526:	0018      	movs	r0, r3
+ 8001528:	f7ff ff40 	bl	80013ac <TextAppender>
+ 800152c:	0003      	movs	r3, r0
+ 800152e:	617b      	str	r3, [r7, #20]
+	messageLength = NumberAppender(buffer, messageLength, VddaMilliVoltGet());
+ 8001530:	f7ff f8b6 	bl	80006a0 <VddaMilliVoltGet>
+ 8001534:	0002      	movs	r2, r0
+ 8001536:	6979      	ldr	r1, [r7, #20]
+ 8001538:	687b      	ldr	r3, [r7, #4]
+ 800153a:	0018      	movs	r0, r3
+ 800153c:	f7ff ff56 	bl	80013ec <NumberAppender>
+ 8001540:	0003      	movs	r3, r0
+ 8001542:	617b      	str	r3, [r7, #20]
+	messageLength = TextAppender(buffer, messageLength, " mV up=");
+ 8001544:	4a16      	ldr	r2, [pc, #88]	@ (80015a0 <UartMessageBuilder+0x10c>)
+ 8001546:	6979      	ldr	r1, [r7, #20]
+ 8001548:	687b      	ldr	r3, [r7, #4]
+ 800154a:	0018      	movs	r0, r3
+ 800154c:	f7ff ff2e 	bl	80013ac <TextAppender>
+ 8001550:	0003      	movs	r3, r0
+ 8001552:	617b      	str	r3, [r7, #20]
+	messageLength = NumberAppender(buffer, messageLength, (int) (MillisGet() / 1000U));
+ 8001554:	f7ff fd66 	bl	8001024 <MillisGet>
+ 8001558:	0002      	movs	r2, r0
+ 800155a:	23fa      	movs	r3, #250	@ 0xfa
+ 800155c:	0099      	lsls	r1, r3, #2
+ 800155e:	0010      	movs	r0, r2
+ 8001560:	f7fe fdd0 	bl	8000104 <__udivsi3>
+ 8001564:	0003      	movs	r3, r0
+ 8001566:	001a      	movs	r2, r3
+ 8001568:	6979      	ldr	r1, [r7, #20]
+ 800156a:	687b      	ldr	r3, [r7, #4]
+ 800156c:	0018      	movs	r0, r3
+ 800156e:	f7ff ff3d 	bl	80013ec <NumberAppender>
+ 8001572:	0003      	movs	r3, r0
+ 8001574:	617b      	str	r3, [r7, #20]
+	messageLength = TextAppender(buffer, messageLength, " s\r\n");
+ 8001576:	4a0b      	ldr	r2, [pc, #44]	@ (80015a4 <UartMessageBuilder+0x110>)
+ 8001578:	6979      	ldr	r1, [r7, #20]
+ 800157a:	687b      	ldr	r3, [r7, #4]
+ 800157c:	0018      	movs	r0, r3
+ 800157e:	f7ff ff15 	bl	80013ac <TextAppender>
+ 8001582:	0003      	movs	r3, r0
+ 8001584:	617b      	str	r3, [r7, #20]
+
+	return messageLength;
+ 8001586:	697b      	ldr	r3, [r7, #20]
+}
+ 8001588:	0018      	movs	r0, r3
+ 800158a:	46bd      	mov	sp, r7
+ 800158c:	b006      	add	sp, #24
+ 800158e:	bd80      	pop	{r7, pc}
+ 8001590:	080017fc 	.word	0x080017fc
+ 8001594:	080017f8 	.word	0x080017f8
+ 8001598:	08001800 	.word	0x08001800
+ 800159c:	08001804 	.word	0x08001804
+ 80015a0:	08001810 	.word	0x08001810
+ 80015a4:	08001818 	.word	0x08001818
+
+080015a8 <ViewShower>:
+
+static void ViewShower(int view) {
+ 80015a8:	b580      	push	{r7, lr}
+ 80015aa:	b082      	sub	sp, #8
+ 80015ac:	af00      	add	r7, sp, #0
+ 80015ae:	6078      	str	r0, [r7, #4]
+
+	switch (view) {
+ 80015b0:	687b      	ldr	r3, [r7, #4]
+ 80015b2:	2b00      	cmp	r3, #0
+ 80015b4:	d003      	beq.n	80015be <ViewShower+0x16>
+ 80015b6:	687b      	ldr	r3, [r7, #4]
+ 80015b8:	2b01      	cmp	r3, #1
+ 80015ba:	d008      	beq.n	80015ce <ViewShower+0x26>
+ 80015bc:	e00f      	b.n	80015de <ViewShower+0x36>
+
+	case VIEW_TEMPERATURE:
+		NumberShower(TemperatureDeciCelsiusGet(), 1);
+ 80015be:	f7ff f88f 	bl	80006e0 <TemperatureDeciCelsiusGet>
+ 80015c2:	0003      	movs	r3, r0
+ 80015c4:	2101      	movs	r1, #1
+ 80015c6:	0018      	movs	r0, r3
+ 80015c8:	f7ff fb0e 	bl	8000be8 <NumberShower>
+		break;
+ 80015cc:	e015      	b.n	80015fa <ViewShower+0x52>
+	case VIEW_VDDA:
+		NumberShower(VddaMilliVoltGet(), 0);
+ 80015ce:	f7ff f867 	bl	80006a0 <VddaMilliVoltGet>
+ 80015d2:	0003      	movs	r3, r0
+ 80015d4:	2100      	movs	r1, #0
+ 80015d6:	0018      	movs	r0, r3
+ 80015d8:	f7ff fb06 	bl	8000be8 <NumberShower>
+		break;
+ 80015dc:	e00d      	b.n	80015fa <ViewShower+0x52>
+	default:
+		NumberShower((int) (MillisGet() / 1000U), 0);
+ 80015de:	f7ff fd21 	bl	8001024 <MillisGet>
+ 80015e2:	0002      	movs	r2, r0
+ 80015e4:	23fa      	movs	r3, #250	@ 0xfa
+ 80015e6:	0099      	lsls	r1, r3, #2
+ 80015e8:	0010      	movs	r0, r2
+ 80015ea:	f7fe fd8b 	bl	8000104 <__udivsi3>
+ 80015ee:	0003      	movs	r3, r0
+ 80015f0:	2100      	movs	r1, #0
+ 80015f2:	0018      	movs	r0, r3
+ 80015f4:	f7ff faf8 	bl	8000be8 <NumberShower>
+		break;
+ 80015f8:	46c0      	nop			@ (mov r8, r8)
+	}
+}
+ 80015fa:	46c0      	nop			@ (mov r8, r8)
+ 80015fc:	46bd      	mov	sp, r7
+ 80015fe:	b002      	add	sp, #8
+ 8001600:	bd80      	pop	{r7, pc}
+	...
+
+08001604 <main>:
 
 int main(void) {
- 8000734:	b580      	push	{r7, lr}
- 8000736:	af00      	add	r7, sp, #0
+ 8001604:	b580      	push	{r7, lr}
+ 8001606:	b08c      	sub	sp, #48	@ 0x30
+ 8001608:	af00      	add	r7, sp, #0
 
-	DigitControl(1, 1);
- 8000738:	2101      	movs	r1, #1
- 800073a:	2001      	movs	r0, #1
- 800073c:	f7ff ff3c 	bl	80005b8 <DigitControl>
-	DigitControl(2, 1);
- 8000740:	2101      	movs	r1, #1
- 8000742:	2002      	movs	r0, #2
- 8000744:	f7ff ff38 	bl	80005b8 <DigitControl>
-	DigitControl(3, 1);
- 8000748:	2101      	movs	r1, #1
- 800074a:	2003      	movs	r0, #3
- 800074c:	f7ff ff34 	bl	80005b8 <DigitControl>
-	DigitControl(4, 1);
- 8000750:	2101      	movs	r1, #1
- 8000752:	2004      	movs	r0, #4
- 8000754:	f7ff ff30 	bl	80005b8 <DigitControl>
+	static char uartMessage[UART_MESSAGE_SIZE];
+	static const char watchdogResetMessage[] = "RESET: watchdog\r\n";
 
-	CharacterShower('.');
- 8000758:	202e      	movs	r0, #46	@ 0x2e
- 800075a:	f7ff fcd3 	bl	8000104 <CharacterShower>
+	// reset sebebi en basta okunmali, sonra flag'ler temizleniyor
+	int resetByWatchdog = WatchdogResetCheck();
+ 800160a:	f7ff fe73 	bl	80012f4 <WatchdogResetCheck>
+ 800160e:	0003      	movs	r3, r0
+ 8001610:	617b      	str	r3, [r7, #20]
 
+	// TimeInit ADC'den once gelmeli, AdcTemperatureInit icindeki DelayMs SysTick'e bagli
+	TimeInit();
+ 8001612:	f7ff fcf5 	bl	8001000 <TimeInit>
+	DisplayInit();
+ 8001616:	f7ff fa75 	bl	8000b04 <DisplayInit>
+	TextShower("INIT");
+ 800161a:	4b47      	ldr	r3, [pc, #284]	@ (8001738 <main+0x134>)
+ 800161c:	0018      	movs	r0, r3
+ 800161e:	f7ff fb6f 	bl	8000d00 <TextShower>
+	UartDmaInit();
+ 8001622:	f7ff fdc5 	bl	80011b0 <UartDmaInit>
+	ButtonInit();
+ 8001626:	f7ff f94b 	bl	80008c0 <ButtonInit>
+	AdcTemperatureInit(ADC_SAMPLE_FREQUENCY_HZ);
+ 800162a:	200a      	movs	r0, #10
+ 800162c:	f7fe ff7e 	bl	800052c <AdcTemperatureInit>
 
-	DigitCloser(3);
- 800075e:	2003      	movs	r0, #3
- 8000760:	f7ff ffb2 	bl	80006c8 <DigitCloser>
- 8000764:	2300      	movs	r3, #0
-	 DigitOpener(4);
-	 delay(500);
+	if (resetByWatchdog != 0) {
+ 8001630:	697b      	ldr	r3, [r7, #20]
+ 8001632:	2b00      	cmp	r3, #0
+ 8001634:	d006      	beq.n	8001644 <main+0x40>
+		UartDmaSend(watchdogResetMessage, (uint16_t) (sizeof(watchdogResetMessage) - 1U));
+ 8001636:	4b41      	ldr	r3, [pc, #260]	@ (800173c <main+0x138>)
+ 8001638:	2111      	movs	r1, #17
+ 800163a:	0018      	movs	r0, r3
+ 800163c:	f7ff fe24 	bl	8001288 <UartDmaSend>
+	}
 
-	 return 0;
-	 }*/
-}
- 8000766:	0018      	movs	r0, r3
- 8000768:	46bd      	mov	sp, r7
- 800076a:	bd80      	pop	{r7, pc}
+	// ilk gecerli ornek gelene kadar bekle
+	while (AdcSampleCountGet() == 0U) {
+ 8001640:	e000      	b.n	8001644 <main+0x40>
+		__WFI();
+ 8001642:	bf30      	wfi
+	while (AdcSampleCountGet() == 0U) {
+ 8001644:	f7ff f822 	bl	800068c <AdcSampleCountGet>
+ 8001648:	1e03      	subs	r3, r0, #0
+ 800164a:	d0fa      	beq.n	8001642 <main+0x3e>
+	}
 
-0800076c <Reset_Handler>:
+	// watchdog en son aciliyor, baslatma sirasinda gereksiz reset atmasin
+	WatchdogInit();
+ 800164c:	f7ff fe6c 	bl	8001328 <WatchdogInit>
+
+	int currentView = VIEW_TEMPERATURE;
+ 8001650:	2300      	movs	r3, #0
+ 8001652:	62fb      	str	r3, [r7, #44]	@ 0x2c
+	uint32_t lastShownSampleCount = 0U;
+ 8001654:	2300      	movs	r3, #0
+ 8001656:	62bb      	str	r3, [r7, #40]	@ 0x28
+	uint32_t lastUartMillis = MillisGet();
+ 8001658:	f7ff fce4 	bl	8001024 <MillisGet>
+ 800165c:	0003      	movs	r3, r0
+ 800165e:	627b      	str	r3, [r7, #36]	@ 0x24
+	uint32_t lastWatchdogMillis = MillisGet();
+ 8001660:	f7ff fce0 	bl	8001024 <MillisGet>
+ 8001664:	0003      	movs	r3, r0
+ 8001666:	623b      	str	r3, [r7, #32]
+	uint32_t watchdogLastDisplayTick = DisplayTickCountGetter();
+ 8001668:	f7ff fb8a 	bl	8000d80 <DisplayTickCountGetter>
+ 800166c:	0003      	movs	r3, r0
+ 800166e:	61fb      	str	r3, [r7, #28]
+	uint32_t watchdogLastSampleCount = AdcSampleCountGet();
+ 8001670:	f7ff f80c 	bl	800068c <AdcSampleCountGet>
+ 8001674:	0003      	movs	r3, r0
+ 8001676:	61bb      	str	r3, [r7, #24]
+
+	while (1) {
+
+		// bir interrupt gelene kadar uyu
+		__WFI();
+ 8001678:	bf30      	wfi
+
+		if (ButtonPressedCheck() != 0) {
+ 800167a:	f7ff f965 	bl	8000948 <ButtonPressedCheck>
+ 800167e:	1e03      	subs	r3, r0, #0
+ 8001680:	d009      	beq.n	8001696 <main+0x92>
+
+			currentView = (currentView + 1) % VIEW_COUNT;
+ 8001682:	6afb      	ldr	r3, [r7, #44]	@ 0x2c
+ 8001684:	3301      	adds	r3, #1
+ 8001686:	2103      	movs	r1, #3
+ 8001688:	0018      	movs	r0, r3
+ 800168a:	f7fe feab 	bl	80003e4 <__aeabi_idivmod>
+ 800168e:	000b      	movs	r3, r1
+ 8001690:	62fb      	str	r3, [r7, #44]	@ 0x2c
+			lastShownSampleCount = 0U; // ekranin hemen yenilenmesi icin
+ 8001692:	2300      	movs	r3, #0
+ 8001694:	62bb      	str	r3, [r7, #40]	@ 0x28
+		}
+
+		// yeni ADC ornegi geldiyse ekrani guncelle
+		uint32_t sampleCount = AdcSampleCountGet();
+ 8001696:	f7fe fff9 	bl	800068c <AdcSampleCountGet>
+ 800169a:	0003      	movs	r3, r0
+ 800169c:	613b      	str	r3, [r7, #16]
+
+		if (sampleCount != lastShownSampleCount) {
+ 800169e:	693a      	ldr	r2, [r7, #16]
+ 80016a0:	6abb      	ldr	r3, [r7, #40]	@ 0x28
+ 80016a2:	429a      	cmp	r2, r3
+ 80016a4:	d005      	beq.n	80016b2 <main+0xae>
+			lastShownSampleCount = sampleCount;
+ 80016a6:	693b      	ldr	r3, [r7, #16]
+ 80016a8:	62bb      	str	r3, [r7, #40]	@ 0x28
+			ViewShower(currentView);
+ 80016aa:	6afb      	ldr	r3, [r7, #44]	@ 0x2c
+ 80016ac:	0018      	movs	r0, r3
+ 80016ae:	f7ff ff7b 	bl	80015a8 <ViewShower>
+		}
+
+		// 1 Hz UART log
+		// "-=" degil "+=": is gecikse bile ortalama hiz tam 1 Hz kalir (kayma olmaz)
+		if ((MillisGet() - lastUartMillis) >= UART_PERIOD_MS) {
+ 80016b2:	f7ff fcb7 	bl	8001024 <MillisGet>
+ 80016b6:	0002      	movs	r2, r0
+ 80016b8:	6a7b      	ldr	r3, [r7, #36]	@ 0x24
+ 80016ba:	1ad2      	subs	r2, r2, r3
+ 80016bc:	23fa      	movs	r3, #250	@ 0xfa
+ 80016be:	009b      	lsls	r3, r3, #2
+ 80016c0:	429a      	cmp	r2, r3
+ 80016c2:	d315      	bcc.n	80016f0 <main+0xec>
+
+			lastUartMillis += UART_PERIOD_MS;
+ 80016c4:	6a7b      	ldr	r3, [r7, #36]	@ 0x24
+ 80016c6:	22fa      	movs	r2, #250	@ 0xfa
+ 80016c8:	0092      	lsls	r2, r2, #2
+ 80016ca:	4694      	mov	ip, r2
+ 80016cc:	4463      	add	r3, ip
+ 80016ce:	627b      	str	r3, [r7, #36]	@ 0x24
+
+			int messageLength = UartMessageBuilder(uartMessage);
+ 80016d0:	4b1b      	ldr	r3, [pc, #108]	@ (8001740 <main+0x13c>)
+ 80016d2:	0018      	movs	r0, r3
+ 80016d4:	f7ff fede 	bl	8001494 <UartMessageBuilder>
+ 80016d8:	0003      	movs	r3, r0
+ 80016da:	60fb      	str	r3, [r7, #12]
+
+			// onceki gonderim hala suruyorsa bu satir atlanir
+			if (messageLength > 0) {
+ 80016dc:	68fb      	ldr	r3, [r7, #12]
+ 80016de:	2b00      	cmp	r3, #0
+ 80016e0:	dd06      	ble.n	80016f0 <main+0xec>
+				UartDmaSend(uartMessage, (uint16_t) messageLength);
+ 80016e2:	68fb      	ldr	r3, [r7, #12]
+ 80016e4:	b29a      	uxth	r2, r3
+ 80016e6:	4b16      	ldr	r3, [pc, #88]	@ (8001740 <main+0x13c>)
+ 80016e8:	0011      	movs	r1, r2
+ 80016ea:	0018      	movs	r0, r3
+ 80016ec:	f7ff fdcc 	bl	8001288 <UartDmaSend>
+			}
+		}
+
+		// watchdog kontrolu: display interrupt'i VE ADC DMA ikisi de ilerlediyse besle
+		if ((MillisGet() - lastWatchdogMillis) >= WATCHDOG_CHECK_PERIOD_MS) {
+ 80016f0:	f7ff fc98 	bl	8001024 <MillisGet>
+ 80016f4:	0002      	movs	r2, r0
+ 80016f6:	6a3b      	ldr	r3, [r7, #32]
+ 80016f8:	1ad2      	subs	r2, r2, r3
+ 80016fa:	23fa      	movs	r3, #250	@ 0xfa
+ 80016fc:	005b      	lsls	r3, r3, #1
+ 80016fe:	429a      	cmp	r2, r3
+ 8001700:	d3ba      	bcc.n	8001678 <main+0x74>
+
+			lastWatchdogMillis = MillisGet();
+ 8001702:	f7ff fc8f 	bl	8001024 <MillisGet>
+ 8001706:	0003      	movs	r3, r0
+ 8001708:	623b      	str	r3, [r7, #32]
+
+			uint32_t displayTick = DisplayTickCountGetter();
+ 800170a:	f7ff fb39 	bl	8000d80 <DisplayTickCountGetter>
+ 800170e:	0003      	movs	r3, r0
+ 8001710:	60bb      	str	r3, [r7, #8]
+			uint32_t adcSampleNow = AdcSampleCountGet();
+ 8001712:	f7fe ffbb 	bl	800068c <AdcSampleCountGet>
+ 8001716:	0003      	movs	r3, r0
+ 8001718:	607b      	str	r3, [r7, #4]
+
+			if (displayTick != watchdogLastDisplayTick && adcSampleNow != watchdogLastSampleCount) {
+ 800171a:	68ba      	ldr	r2, [r7, #8]
+ 800171c:	69fb      	ldr	r3, [r7, #28]
+ 800171e:	429a      	cmp	r2, r3
+ 8001720:	d005      	beq.n	800172e <main+0x12a>
+ 8001722:	687a      	ldr	r2, [r7, #4]
+ 8001724:	69bb      	ldr	r3, [r7, #24]
+ 8001726:	429a      	cmp	r2, r3
+ 8001728:	d001      	beq.n	800172e <main+0x12a>
+				WatchdogKick();
+ 800172a:	f7ff fe33 	bl	8001394 <WatchdogKick>
+			}
+
+			watchdogLastDisplayTick = displayTick;
+ 800172e:	68bb      	ldr	r3, [r7, #8]
+ 8001730:	61fb      	str	r3, [r7, #28]
+			watchdogLastSampleCount = adcSampleNow;
+ 8001732:	687b      	ldr	r3, [r7, #4]
+ 8001734:	61bb      	str	r3, [r7, #24]
+	while (1) {
+ 8001736:	e79f      	b.n	8001678 <main+0x74>
+ 8001738:	08001820 	.word	0x08001820
+ 800173c:	08001860 	.word	0x08001860
+ 8001740:	20000044 	.word	0x20000044
+
+08001744 <Reset_Handler>:
 
   .section .text.Reset_Handler
   .weak Reset_Handler
   .type Reset_Handler, %function
 Reset_Handler:
   ldr   r0, =_estack
- 800076c:	480d      	ldr	r0, [pc, #52]	@ (80007a4 <LoopForever+0x2>)
+ 8001744:	480d      	ldr	r0, [pc, #52]	@ (800177c <LoopForever+0x2>)
   mov   sp, r0          /* set stack pointer */
- 800076e:	4685      	mov	sp, r0
+ 8001746:	4685      	mov	sp, r0
 /* Call the clock system initialization function.*/
   bl  SystemInit
- 8000770:	e000      	b.n	8000774 <Reset_Handler+0x8>
- 8000772:	bf00      	nop
+ 8001748:	e000      	b.n	800174c <Reset_Handler+0x8>
+ 800174a:	bf00      	nop
 
 /* Copy the data segment initializers from flash to SRAM */
   ldr r0, =_sdata
- 8000774:	480c      	ldr	r0, [pc, #48]	@ (80007a8 <LoopForever+0x6>)
+ 800174c:	480c      	ldr	r0, [pc, #48]	@ (8001780 <LoopForever+0x6>)
   ldr r1, =_edata
- 8000776:	490d      	ldr	r1, [pc, #52]	@ (80007ac <LoopForever+0xa>)
+ 800174e:	490d      	ldr	r1, [pc, #52]	@ (8001784 <LoopForever+0xa>)
   ldr r2, =_sidata
- 8000778:	4a0d      	ldr	r2, [pc, #52]	@ (80007b0 <LoopForever+0xe>)
+ 8001750:	4a0d      	ldr	r2, [pc, #52]	@ (8001788 <LoopForever+0xe>)
   movs r3, #0
- 800077a:	2300      	movs	r3, #0
+ 8001752:	2300      	movs	r3, #0
   b LoopCopyDataInit
- 800077c:	e002      	b.n	8000784 <LoopCopyDataInit>
+ 8001754:	e002      	b.n	800175c <LoopCopyDataInit>
 
-0800077e <CopyDataInit>:
+08001756 <CopyDataInit>:
 
 CopyDataInit:
   ldr r4, [r2, r3]
- 800077e:	58d4      	ldr	r4, [r2, r3]
+ 8001756:	58d4      	ldr	r4, [r2, r3]
   str r4, [r0, r3]
- 8000780:	50c4      	str	r4, [r0, r3]
+ 8001758:	50c4      	str	r4, [r0, r3]
   adds r3, r3, #4
- 8000782:	3304      	adds	r3, #4
+ 800175a:	3304      	adds	r3, #4
 
-08000784 <LoopCopyDataInit>:
+0800175c <LoopCopyDataInit>:
 
 LoopCopyDataInit:
   adds r4, r0, r3
- 8000784:	18c4      	adds	r4, r0, r3
+ 800175c:	18c4      	adds	r4, r0, r3
   cmp r4, r1
- 8000786:	428c      	cmp	r4, r1
+ 800175e:	428c      	cmp	r4, r1
   bcc CopyDataInit
- 8000788:	d3f9      	bcc.n	800077e <CopyDataInit>
+ 8001760:	d3f9      	bcc.n	8001756 <CopyDataInit>
 
 /* Zero fill the bss segment. */
   ldr r2, =_sbss
- 800078a:	4a0a      	ldr	r2, [pc, #40]	@ (80007b4 <LoopForever+0x12>)
+ 8001762:	4a0a      	ldr	r2, [pc, #40]	@ (800178c <LoopForever+0x12>)
   ldr r4, =_ebss
- 800078c:	4c0a      	ldr	r4, [pc, #40]	@ (80007b8 <LoopForever+0x16>)
+ 8001764:	4c0a      	ldr	r4, [pc, #40]	@ (8001790 <LoopForever+0x16>)
   movs r3, #0
- 800078e:	2300      	movs	r3, #0
+ 8001766:	2300      	movs	r3, #0
   b LoopFillZerobss
- 8000790:	e001      	b.n	8000796 <LoopFillZerobss>
+ 8001768:	e001      	b.n	800176e <LoopFillZerobss>
 
-08000792 <FillZerobss>:
+0800176a <FillZerobss>:
 
 FillZerobss:
   str  r3, [r2]
- 8000792:	6013      	str	r3, [r2, #0]
+ 800176a:	6013      	str	r3, [r2, #0]
   adds r2, r2, #4
- 8000794:	3204      	adds	r2, #4
+ 800176c:	3204      	adds	r2, #4
 
-08000796 <LoopFillZerobss>:
+0800176e <LoopFillZerobss>:
 
 LoopFillZerobss:
   cmp r2, r4
- 8000796:	42a2      	cmp	r2, r4
+ 800176e:	42a2      	cmp	r2, r4
   bcc FillZerobss
- 8000798:	d3fb      	bcc.n	8000792 <FillZerobss>
+ 8001770:	d3fb      	bcc.n	800176a <FillZerobss>
 
 
 /* Call static constructors */
   bl __libc_init_array
- 800079a:	f000 f811 	bl	80007c0 <__libc_init_array>
+ 8001772:	f000 f811 	bl	8001798 <__libc_init_array>
 /* Call the application's entry point.*/
 
   bl main
- 800079e:	f7ff ffc9 	bl	8000734 <main>
+ 8001776:	f7ff ff45 	bl	8001604 <main>
 
-080007a2 <LoopForever>:
+0800177a <LoopForever>:
 
 LoopForever:
   b LoopForever
- 80007a2:	e7fe      	b.n	80007a2 <LoopForever>
+ 800177a:	e7fe      	b.n	800177a <LoopForever>
   ldr   r0, =_estack
- 80007a4:	20002000 	.word	0x20002000
+ 800177c:	20002000 	.word	0x20002000
   ldr r0, =_sdata
- 80007a8:	20000000 	.word	0x20000000
+ 8001780:	20000000 	.word	0x20000000
   ldr r1, =_edata
- 80007ac:	20000000 	.word	0x20000000
+ 8001784:	20000004 	.word	0x20000004
   ldr r2, =_sidata
- 80007b0:	08000980 	.word	0x08000980
+ 8001788:	0800187c 	.word	0x0800187c
   ldr r2, =_sbss
- 80007b4:	20000000 	.word	0x20000000
+ 800178c:	20000004 	.word	0x20000004
   ldr r4, =_ebss
- 80007b8:	2000001c 	.word	0x2000001c
+ 8001790:	20000074 	.word	0x20000074
 
-080007bc <ADC_COMP_IRQHandler>:
+08001794 <ADC_COMP_IRQHandler>:
  * @retval : None
 */
   .section .text.Default_Handler,"ax",%progbits
 Default_Handler:
 Infinite_Loop:
   b Infinite_Loop
- 80007bc:	e7fe      	b.n	80007bc <ADC_COMP_IRQHandler>
+ 8001794:	e7fe      	b.n	8001794 <ADC_COMP_IRQHandler>
 	...
 
-080007c0 <__libc_init_array>:
- 80007c0:	b570      	push	{r4, r5, r6, lr}
- 80007c2:	2600      	movs	r6, #0
- 80007c4:	4c0c      	ldr	r4, [pc, #48]	@ (80007f8 <__libc_init_array+0x38>)
- 80007c6:	4d0d      	ldr	r5, [pc, #52]	@ (80007fc <__libc_init_array+0x3c>)
- 80007c8:	1b64      	subs	r4, r4, r5
- 80007ca:	10a4      	asrs	r4, r4, #2
- 80007cc:	42a6      	cmp	r6, r4
- 80007ce:	d109      	bne.n	80007e4 <__libc_init_array+0x24>
- 80007d0:	2600      	movs	r6, #0
- 80007d2:	f000 f819 	bl	8000808 <_init>
- 80007d6:	4c0a      	ldr	r4, [pc, #40]	@ (8000800 <__libc_init_array+0x40>)
- 80007d8:	4d0a      	ldr	r5, [pc, #40]	@ (8000804 <__libc_init_array+0x44>)
- 80007da:	1b64      	subs	r4, r4, r5
- 80007dc:	10a4      	asrs	r4, r4, #2
- 80007de:	42a6      	cmp	r6, r4
- 80007e0:	d105      	bne.n	80007ee <__libc_init_array+0x2e>
- 80007e2:	bd70      	pop	{r4, r5, r6, pc}
- 80007e4:	00b3      	lsls	r3, r6, #2
- 80007e6:	58eb      	ldr	r3, [r5, r3]
- 80007e8:	4798      	blx	r3
- 80007ea:	3601      	adds	r6, #1
- 80007ec:	e7ee      	b.n	80007cc <__libc_init_array+0xc>
- 80007ee:	00b3      	lsls	r3, r6, #2
- 80007f0:	58eb      	ldr	r3, [r5, r3]
- 80007f2:	4798      	blx	r3
- 80007f4:	3601      	adds	r6, #1
- 80007f6:	e7f2      	b.n	80007de <__libc_init_array+0x1e>
- 80007f8:	08000978 	.word	0x08000978
- 80007fc:	08000978 	.word	0x08000978
- 8000800:	0800097c 	.word	0x0800097c
- 8000804:	08000978 	.word	0x08000978
+08001798 <__libc_init_array>:
+ 8001798:	b570      	push	{r4, r5, r6, lr}
+ 800179a:	2600      	movs	r6, #0
+ 800179c:	4c0c      	ldr	r4, [pc, #48]	@ (80017d0 <__libc_init_array+0x38>)
+ 800179e:	4d0d      	ldr	r5, [pc, #52]	@ (80017d4 <__libc_init_array+0x3c>)
+ 80017a0:	1b64      	subs	r4, r4, r5
+ 80017a2:	10a4      	asrs	r4, r4, #2
+ 80017a4:	42a6      	cmp	r6, r4
+ 80017a6:	d109      	bne.n	80017bc <__libc_init_array+0x24>
+ 80017a8:	2600      	movs	r6, #0
+ 80017aa:	f000 f819 	bl	80017e0 <_init>
+ 80017ae:	4c0a      	ldr	r4, [pc, #40]	@ (80017d8 <__libc_init_array+0x40>)
+ 80017b0:	4d0a      	ldr	r5, [pc, #40]	@ (80017dc <__libc_init_array+0x44>)
+ 80017b2:	1b64      	subs	r4, r4, r5
+ 80017b4:	10a4      	asrs	r4, r4, #2
+ 80017b6:	42a6      	cmp	r6, r4
+ 80017b8:	d105      	bne.n	80017c6 <__libc_init_array+0x2e>
+ 80017ba:	bd70      	pop	{r4, r5, r6, pc}
+ 80017bc:	00b3      	lsls	r3, r6, #2
+ 80017be:	58eb      	ldr	r3, [r5, r3]
+ 80017c0:	4798      	blx	r3
+ 80017c2:	3601      	adds	r6, #1
+ 80017c4:	e7ee      	b.n	80017a4 <__libc_init_array+0xc>
+ 80017c6:	00b3      	lsls	r3, r6, #2
+ 80017c8:	58eb      	ldr	r3, [r5, r3]
+ 80017ca:	4798      	blx	r3
+ 80017cc:	3601      	adds	r6, #1
+ 80017ce:	e7f2      	b.n	80017b6 <__libc_init_array+0x1e>
+ 80017d0:	08001874 	.word	0x08001874
+ 80017d4:	08001874 	.word	0x08001874
+ 80017d8:	08001878 	.word	0x08001878
+ 80017dc:	08001874 	.word	0x08001874
 
-08000808 <_init>:
- 8000808:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
- 800080a:	46c0      	nop			@ (mov r8, r8)
- 800080c:	bcf8      	pop	{r3, r4, r5, r6, r7}
- 800080e:	bc08      	pop	{r3}
- 8000810:	469e      	mov	lr, r3
- 8000812:	4770      	bx	lr
+080017e0 <_init>:
+ 80017e0:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 80017e2:	46c0      	nop			@ (mov r8, r8)
+ 80017e4:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 80017e6:	bc08      	pop	{r3}
+ 80017e8:	469e      	mov	lr, r3
+ 80017ea:	4770      	bx	lr
 
-08000814 <_fini>:
- 8000814:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
- 8000816:	46c0      	nop			@ (mov r8, r8)
- 8000818:	bcf8      	pop	{r3, r4, r5, r6, r7}
- 800081a:	bc08      	pop	{r3}
- 800081c:	469e      	mov	lr, r3
- 800081e:	4770      	bx	lr
+080017ec <_fini>:
+ 80017ec:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 80017ee:	46c0      	nop			@ (mov r8, r8)
+ 80017f0:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 80017f2:	bc08      	pop	{r3}
+ 80017f4:	469e      	mov	lr, r3
+ 80017f6:	4770      	bx	lr

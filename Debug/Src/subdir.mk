@@ -5,19 +5,40 @@
 
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS += \
-../Src/main.c \
-../Src/syscalls.c \
-../Src/sysmem.c 
+../Src/AdcTemperature.c \
+../Src/ButtonController.c \
+../Src/CharWriter.c \
+../Src/DisplayMultiplexer.c \
+../Src/SegmentController.c \
+../Src/SysTickTime.c \
+../Src/Syscalls.c \
+../Src/UartDma.c \
+../Src/WatchdogController.c \
+../Src/main.c 
 
 OBJS += \
-./Src/main.o \
-./Src/syscalls.o \
-./Src/sysmem.o 
+./Src/AdcTemperature.o \
+./Src/ButtonController.o \
+./Src/CharWriter.o \
+./Src/DisplayMultiplexer.o \
+./Src/SegmentController.o \
+./Src/SysTickTime.o \
+./Src/Syscalls.o \
+./Src/UartDma.o \
+./Src/WatchdogController.o \
+./Src/main.o 
 
 C_DEPS += \
-./Src/main.d \
-./Src/syscalls.d \
-./Src/sysmem.d 
+./Src/AdcTemperature.d \
+./Src/ButtonController.d \
+./Src/CharWriter.d \
+./Src/DisplayMultiplexer.d \
+./Src/SegmentController.d \
+./Src/SysTickTime.d \
+./Src/Syscalls.d \
+./Src/UartDma.d \
+./Src/WatchdogController.d \
+./Src/main.d 
 
 
 # Each subdirectory must supply rules for building sources it contributes
@@ -27,7 +48,7 @@ Src/%.o Src/%.su Src/%.cyclo: ../Src/%.c Src/subdir.mk
 clean: clean-Src
 
 clean-Src:
-	-$(RM) ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su ./Src/syscalls.cyclo ./Src/syscalls.d ./Src/syscalls.o ./Src/syscalls.su ./Src/sysmem.cyclo ./Src/sysmem.d ./Src/sysmem.o ./Src/sysmem.su
+	-$(RM) ./Src/AdcTemperature.cyclo ./Src/AdcTemperature.d ./Src/AdcTemperature.o ./Src/AdcTemperature.su ./Src/ButtonController.cyclo ./Src/ButtonController.d ./Src/ButtonController.o ./Src/ButtonController.su ./Src/CharWriter.cyclo ./Src/CharWriter.d ./Src/CharWriter.o ./Src/CharWriter.su ./Src/DisplayMultiplexer.cyclo ./Src/DisplayMultiplexer.d ./Src/DisplayMultiplexer.o ./Src/DisplayMultiplexer.su ./Src/SegmentController.cyclo ./Src/SegmentController.d ./Src/SegmentController.o ./Src/SegmentController.su ./Src/SysTickTime.cyclo ./Src/SysTickTime.d ./Src/SysTickTime.o ./Src/SysTickTime.su ./Src/Syscalls.cyclo ./Src/Syscalls.d ./Src/Syscalls.o ./Src/Syscalls.su ./Src/UartDma.cyclo ./Src/UartDma.d ./Src/UartDma.o ./Src/UartDma.su ./Src/WatchdogController.cyclo ./Src/WatchdogController.d ./Src/WatchdogController.o ./Src/WatchdogController.su ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su
 
 .PHONY: clean-Src
 

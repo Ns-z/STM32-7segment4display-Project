@@ -1,0 +1,7 @@
+C:/Users/enesg/Documents/Fork/STM32-Projects/STM32-7segment4display-Project/include/core_cm0plus.h:741:22:__NVIC_EnableIRQ	2
+C:/Users/enesg/Documents/Fork/STM32-Projects/STM32-7segment4display-Project/include/core_cm0plus.h:848:22:__NVIC_SetPriority	2
+../Src/AdcTemperature.c:27:6:DMA1_Channel1_IRQHandler	2
+../Src/AdcTemperature.c:37:6:AdcTemperatureInit	3
+../Src/AdcTemperature.c:103:10:AdcSampleCountGet	1
+../Src/AdcTemperature.c:108:5:VddaMilliVoltGet	2
+../Src/AdcTemperature.c:120:5:TemperatureDeciCelsiusGet	3

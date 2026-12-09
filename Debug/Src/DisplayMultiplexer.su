@@ -1,0 +1,7 @@
+C:/Users/enesg/Documents/Fork/STM32-Projects/STM32-7segment4display-Project/include/core_cm0plus.h:741:22:__NVIC_EnableIRQ	16	static
+C:/Users/enesg/Documents/Fork/STM32-Projects/STM32-7segment4display-Project/include/core_cm0plus.h:848:22:__NVIC_SetPriority	24	static
+../Src/DisplayMultiplexer.c:20:6:DisplayInit	8	static
+../Src/DisplayMultiplexer.c:55:6:TIM3_IRQHandler	8	static
+../Src/DisplayMultiplexer.c:78:6:NumberShower	40	static
+../Src/DisplayMultiplexer.c:123:6:TextShower	32	static
+../Src/DisplayMultiplexer.c:137:10:DisplayTickCountGetter	8	static

@@ -1,0 +1,4 @@
+../Src/SegmentController.c:40:6:DisplayGpioInit	16	static
+../Src/SegmentController.c:71:6:SegmentMaskWriter	24	static
+../Src/SegmentController.c:79:6:DigitAllCloser	8	static
+../Src/SegmentController.c:85:6:DigitOpener	16	static

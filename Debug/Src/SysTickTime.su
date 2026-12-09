@@ -1,0 +1,6 @@
+C:/Users/enesg/Documents/Fork/STM32-Projects/STM32-7segment4display-Project/include/core_cm0plus.h:848:22:__NVIC_SetPriority	24	static
+C:/Users/enesg/Documents/Fork/STM32-Projects/STM32-7segment4display-Project/include/core_cm0plus.h:1054:26:SysTick_Config	16	static
+../Src/SysTickTime.c:21:6:SysTick_Handler	8	static
+../Src/SysTickTime.c:26:6:TimeInit	8	static
+../Src/SysTickTime.c:32:10:MillisGet	8	static
+../Src/SysTickTime.c:37:6:DelayMs	24	static,ignoring_inline_asm

@@ -1,1 +1,1 @@
-Src/syscalls.o: ../Src/syscalls.c
+Src/Syscalls.o: ../Src/Syscalls.c
